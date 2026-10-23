@@ -1,8 +1,7 @@
+import { Calendar, Clock } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { CONSULTATION_CALENDLY_URL } from "@/lib/constant/consultant";
-import { Calendar, Clock } from "lucide-react";
-
 
 export default function ConsultBooking() {
   return (
@@ -29,7 +28,7 @@ export default function ConsultBooking() {
               rel="noreferrer"
               className={buttonVariants({ variant: "default", size: "lg" })}
             >
-              Pick a time <Calendar  className="size-4 ml-2" />
+              Pick a time <Calendar className="size-4 ml-2" />
             </Link>
             <span className="text-sm text-muted-foreground">
               Opens Calendly in a new tab.

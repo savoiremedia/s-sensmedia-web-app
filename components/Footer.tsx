@@ -170,7 +170,7 @@ export default function Footer({ year }: { year: number }) {
         className="pointer-events-none overflow-hidden px-6 select-none"
       >
         <p className="translate-y-[18%] bg-linear-to-b from-background/20 to-transparent bg-clip-text text-center text-[clamp(2.5rem,13vw,11rem)] leading-none font-black tracking-tighter text-transparent">
-          S-SENSMEDIA
+          S-SENSEMEDIA
         </p>
       </div>
 

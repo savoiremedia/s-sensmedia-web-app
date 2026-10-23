@@ -48,7 +48,6 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.212 0.07 255.1);
@@ -142,4 +141,55 @@
   to {
     transform: translateX(-50%);
   }
+}
+
+/* Dotted backdrop behind every hero. The dots read straight from the theme
+   tokens (--foreground / --primary), so they follow the palette in light and
+   dark without shipping a second set of colours. */
+.hero-dots {
+  --dot-color: color-mix(in oklab, var(--foreground) 14%, transparent);
+  --dot-size: 1.125rem;
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1.4px);
+  background-size: var(--dot-size) var(--dot-size);
+}
+
+.hero-dots--sm {
+  --dot-size: 0.875rem;
+}
+
+.hero-dots--primary {
+  --dot-color: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+.hero-dots--light {
+  --dot-color: color-mix(in oklab, var(--background) 45%, transparent);
+}
+
+/* Brand-coloured cluster tucked into the top-right corner. */
+.hero-dots--accent {
+  --dot-color: color-mix(in oklab, var(--primary) 60%, transparent);
+  -webkit-mask-image: radial-gradient(
+    ellipse 50% 65% at 88% 4%,
+    #000 0%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    ellipse 50% 65% at 88% 4%,
+    #000 0%,
+    transparent 72%
+  );
+}
+
+/* Dissolve the field instead of ending it on a hard edge. */
+.hero-dots--fade {
+  -webkit-mask-image: radial-gradient(
+    ellipse 95% 90% at 72% 0%,
+    #000 30%,
+    transparent 80%
+  );
+  mask-image: radial-gradient(
+    ellipse 95% 90% at 72% 0%,
+    #000 30%,
+    transparent 80%
+  );
 }

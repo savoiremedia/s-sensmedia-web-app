@@ -10,6 +10,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Carousel,
@@ -72,7 +73,7 @@ export default function HomeHero() {
   if (!slide) return null;
 
   return (
-    <div className="pt-6 pb-4 md:pt-8">
+    <div className="pb-4 ">
       <Carousel
         setApi={setApi}
         plugins={[autoplay]}
@@ -108,6 +109,9 @@ export default function HomeHero() {
           className="absolute inset-0 bg-foreground/30 md:bg-transparent"
           aria-hidden="true"
         />
+        {/* Dots ride above the photo/gradient layers - the content block below
+            is positioned, so it still paints over them. */}
+        <HeroBackdrop tone="primary" stack="flow" />
 
         <div className="relative flex min-h-[38rem] flex-col justify-end px-6 pt-16 pb-6 sm:px-8 md:min-h-[44rem] md:px-14 md:pt-20 md:pb-8 lg:min-h-[46rem]">
           <h1 className="max-w-lg text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.06] font-semibold tracking-tight text-balance text-background">

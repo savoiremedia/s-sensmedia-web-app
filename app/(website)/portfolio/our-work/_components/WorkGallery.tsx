@@ -1,18 +1,20 @@
+import { X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 import { firstSearchParam } from "@/lib/constant/blogs";
 import {
   getProjects,
   getServiceBySlug,
-  getServicesWithCounts,
   type Project,
 } from "@/lib/constant/portfolio";
 import { cn } from "@/lib/utils";
-import ServiceSelect from "./ServiceSelect";
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
-const FEATURE_EVERY = 5;
+/* Feature tiles span 2x2, so a group is one feature + two singles: 3 items
+   fill two rows exactly on the 3-column grid. */
+const FEATURE_EVERY = 3;
 
 export default async function WorkGallery({
   searchParams,
@@ -22,35 +24,16 @@ export default async function WorkGallery({
   const query = await searchParams;
   const service = firstSearchParam(query.service);
   const projects = getProjects(service);
-  const services = getServicesWithCounts();
-  const total = getProjects().length;
   const activeService = service ? getServiceBySlug(service) : undefined;
 
-  return (
-    <div>
-      <div className="mb-6 flex flex-wrap items-center gap-3">
-        {service ? (
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            Showing {projects.length}{" "}
-            {projects.length === 1 ? "project" : "projects"} in
-            <Link
-              href="/portfolio/our-work"
-              aria-label="Clear service filter"
-              className="inline-flex items-center gap-1.5 rounded-full border border-foreground bg-foreground px-3 py-1 text-xs font-medium text-background"
-            >
-              {activeService?.name ?? service}
-              <span aria-hidden="true" className="text-[0.9rem] leading-none">
-                ×
-              </span>
-            </Link>
-          </p>
-        ) : null}
-        <span className="ml-auto">
-          <ServiceSelect services={services} total={total} active={service} />
-        </span>
-      </div>
-
-      {projects.length === 0 ? (
+  if (projects.length === 0) {
+    return (
+      <div>
+        <FilterBar
+          count={0}
+          label={activeService?.name ?? service}
+          clearHref="/portfolio/our-work"
+        />
         <div className="rounded-4xl border border-dashed border-border px-6 py-14 text-center">
           <p className="text-lg font-medium tracking-tight">
             No projects here yet.
@@ -61,22 +44,67 @@ export default async function WorkGallery({
           </p>
           <Link
             href="/portfolio/our-work"
-            className="mt-6 inline-flex h-8 items-center justify-center rounded-4xl border border-border bg-background px-4 text-sm font-medium transition-colors hover:border-foreground hover:text-foreground"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "mt-6",
+            )}
           >
             Show all work
           </Link>
         </div>
-      ) : (
-        <ul className="grid grid-cols-2 auto-rows-48 gap-3 sm:auto-rows-56 md:gap-4 lg:grid-cols-4 lg:auto-rows-52">
-          {projects.map((project, index) => (
-            <WorkTile
-              key={project.slug}
-              project={project}
-              feature={index % FEATURE_EVERY === 0}
-            />
-          ))}
-        </ul>
-      )}
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <FilterBar
+        count={projects.length}
+        label={activeService?.name ?? service}
+        clearHref="/portfolio/our-work"
+      />
+
+      <ul className="grid grid-cols-2 auto-rows-48 gap-3 sm:auto-rows-56 md:grid-cols-3 md:gap-4">
+        {projects.map((project, index) => (
+          <WorkTile
+            key={project.slug}
+            project={project}
+            feature={index % FEATURE_EVERY === 0}
+          />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function FilterBar({
+  count,
+  label,
+  clearHref,
+}: {
+  count: number;
+  label?: string;
+  clearHref: string;
+}) {
+  if (!label) return null;
+
+  return (
+    <div className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+      <p className="text-sm text-muted-foreground">
+        Showing{" "}
+        <span className="font-medium tabular-nums text-foreground">
+          {count}
+        </span>{" "}
+        {count === 1 ? "project" : "projects"} in
+      </p>
+      <Link
+        href={clearHref}
+        aria-label="Clear service filter"
+        className="inline-flex items-center gap-1.5 rounded-full border border-foreground bg-foreground px-3 py-1 text-xs font-medium text-background"
+      >
+        {label}
+        <X aria-hidden="true" className="size-3.5" />
+      </Link>
     </div>
   );
 }
@@ -100,8 +128,8 @@ function WorkTile({
           fill
           sizes={
             feature
-              ? "(min-width: 1024px) 50vw, 100vw"
-              : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 50vw"
+              ? "(min-width: 1024px) 40vw, (min-width: 768px) 60vw, 100vw"
+              : "(min-width: 1024px) 20vw, (min-width: 768px) 30vw, 50vw"
           }
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
         />

@@ -1,12 +1,14 @@
 import { ArrowDown } from "lucide-react";
 import Link from "next/link";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import { buttonVariants } from "@/components/ui/button";
 import { COMMISSION_LABEL } from "@/lib/constant/refer";
 
 export default function ReferHero() {
   return (
-    <section className=" pt-16 pb-14 md:px-10 md:pt-24">
-      <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-12">
+    <section className="relative isolate overflow-hidden pb-14 md:px-10">
+      <HeroBackdrop accent />
+      <div className="relative grid gap-8 lg:grid-cols-12 lg:gap-x-12">
         <div className="lg:col-span-7 lg:row-start-1">
           <h1 className="max-w-xl text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.05] font-semibold tracking-tight">
             Know someone who needs better marketing?

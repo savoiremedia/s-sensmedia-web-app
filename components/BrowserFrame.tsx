@@ -7,7 +7,6 @@ type BrowserFrameProps = {
   className?: string;
 };
 
-
 export default function BrowserFrame({
   url,
   children,

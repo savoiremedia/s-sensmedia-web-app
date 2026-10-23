@@ -1,19 +1,13 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import { buttonVariants } from "@/components/ui/button";
 import { CAREER_STATS } from "@/lib/constant/careers";
 
 export default function CareersHero() {
   return (
-    <section className="relative overflow-hidden px-6 pt-16 pb-14 md:px-10 md:pt-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 size-[42rem] -translate-x-1/2 rounded-full bg-muted blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -left-32 size-96 rounded-full bg-muted blur-3xl"
-      />
+    <section className="relative isolate overflow-hidden px-6 pt-16 pb-14 md:px-10 md:pt-24">
+      <HeroBackdrop accent />
 
       <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">

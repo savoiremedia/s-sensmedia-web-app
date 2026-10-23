@@ -91,7 +91,7 @@ export default function Navbar() {
         </nav>
 
         <div className="lg:hidden">
-          <Sheet open={isToggle} onOpenChange={setIsToggle} >
+          <Sheet open={isToggle} onOpenChange={setIsToggle}>
             <SheetTrigger
               aria-label="Open menu"
               render={
@@ -100,7 +100,11 @@ export default function Navbar() {
                 </Button>
               }
             />
-            <SheetContent side="left" className="gap-0 p-0 "  showCloseButton={false}>
+            <SheetContent
+              side="left"
+              className="gap-0 p-0 "
+              showCloseButton={false}
+            >
               <SheetHeader className="border-b border-border px-4 py-0">
                 <SheetTitle>
                   <Link href="/" onClick={() => setIsToggle(false)}>

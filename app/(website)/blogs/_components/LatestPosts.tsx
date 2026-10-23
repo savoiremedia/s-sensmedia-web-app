@@ -25,11 +25,11 @@ export default function LatestPosts({ posts }: { posts: BlogPost[] }) {
               <span className="block min-w-0">
                 <time
                   dateTime={post.date}
-                  className="block text-[0.7rem] tabular-nums text-muted-foreground"
+                  className="block text-xs tabular-nums text-muted-foreground"
                 >
                   {formatBlogDate(post.date)}
                 </time>
-                <span className="mt-1 block text-sm leading-snug font-medium group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+                <span className="mt-1 block text-[15px] leading-snug font-medium group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
                   {post.title}
                 </span>
               </span>

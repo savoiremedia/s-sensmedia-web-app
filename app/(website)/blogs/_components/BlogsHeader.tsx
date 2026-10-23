@@ -1,3 +1,4 @@
+import HeroBackdrop from "@/components/HeroBackdrop";
 import { formatBlogDate } from "@/lib/constant/blogs";
 
 export default function BlogsHeader({
@@ -8,8 +9,9 @@ export default function BlogsHeader({
   latestDate: string;
 }) {
   return (
-    <header>
-      <div className="grid gap-6 md:grid-cols-2 md:items-end md:gap-12">
+    <header className="relative isolate">
+      <HeroBackdrop accent />
+      <div className="relative grid gap-6 md:grid-cols-2 md:items-end md:gap-12">
         <h1 className="text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.06] font-semibold tracking-tight text-balance">
           Ideas we test, then write down.
         </h1>

@@ -1,11 +1,13 @@
 import { ArrowUpRight, Send } from "lucide-react";
 import Link from "next/link";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import { buttonVariants } from "@/components/ui/button";
 
 export default function AboutHero() {
   return (
-    <section className="pt-16 pb-14 md:px-10 md:pt-24 md:pb-16">
-      <div className="max-w-5xl">
+    <section className="relative isolate overflow-hidden pb-14 md:px-10 md:pb-16">
+      <HeroBackdrop accent />
+      <div className="relative max-w-5xl">
         <h1 className="text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.04] font-semibold tracking-tight">
           We make brands impossible to ignore.
         </h1>

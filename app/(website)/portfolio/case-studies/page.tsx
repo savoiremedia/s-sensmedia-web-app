@@ -14,7 +14,7 @@ export default function CaseStudies() {
   const projects = getProjects();
 
   return (
-    <section className="py-14 md:px-10 md:py-20">
+    <section className="pb-14 md:px-10 md:pb-20">
       <WorkHeader
         title="Case studies"
         lede="The written record - what the client walked in with, what we changed, and what the numbers did afterwards. Same projects as Our Work, at reading length."

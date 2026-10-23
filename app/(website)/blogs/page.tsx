@@ -23,7 +23,7 @@ export default function Blogs({
   const latest = getLatestPosts(3);
 
   return (
-    <section className="py-14 md:px-10 md:py-20">
+    <section className="pb-14 md:px-10 md:pb-20">
       <BlogsHeader total={posts.length} latestDate={posts[0].date} />
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-14">

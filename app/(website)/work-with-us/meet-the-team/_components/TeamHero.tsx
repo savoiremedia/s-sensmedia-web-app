@@ -1,10 +1,9 @@
+import HeroBackdrop from "@/components/HeroBackdrop";
+
 export default function TeamHero() {
   return (
-    <section className="relative overflow-hidden px-6  pt-16 pb-10 md:px-10 md:pt-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 -right-24 size-96 rounded-full bg-muted blur-3xl"
-      />
+    <section className="relative isolate overflow-hidden px-6 pb-10 md:px-10">
+      <HeroBackdrop accent />
       <div className="relative">
         <p className="text-xs font-semibold tracking-[0.2em] uppercase text-muted-foreground">
           Work with us

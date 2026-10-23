@@ -51,7 +51,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
     : "/portfolio/our-work";
 
   return (
-    <article className="py-14 md:px-10 md:py-20">
+    <article className="pb-14 md:px-10 md:pb-20">
       <div className="mx-auto max-w-3xl">
         <Link
           href="/portfolio/our-work"

@@ -1,6 +1,6 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { NAVBAR_MENU, type NavbarItem } from "@/lib/constant";
-import { ArrowUpRight } from "lucide-react";
 
 type RelatedServicesGroup = {
   prefix: string;

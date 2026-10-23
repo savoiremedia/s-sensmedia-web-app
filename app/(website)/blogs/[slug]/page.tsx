@@ -13,7 +13,6 @@ import {
 
 type Params = Promise<{ slug: string }>;
 
-/** One template renders every post in BLOG_POSTS. */
 export async function generateStaticParams() {
   return getBlogPosts().map(({ slug }) => ({ slug }));
 }
@@ -49,7 +48,7 @@ export default async function BlogPost({ params }: { params: Params }) {
   const related = getRelatedPosts(post, 3);
 
   return (
-    <article className="py-14 md:px-10 md:py-20">
+    <article className="pb-14 md:px-10 md:pb-20">
       <div className="mx-auto max-w-3xl">
         <Link
           href="/blogs"

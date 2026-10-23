@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import { SOCIALS } from "@/lib/constant";
 import {
   CONTACT_EMAIL,
@@ -31,8 +32,9 @@ const linkClassName =
 
 export default function ContactSection() {
   return (
-    <section className=" py-16 md:px-10 md:py-20">
-      <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-x-14">
+    <section className="relative isolate overflow-hidden pb-16 md:px-10 md:pb-20">
+      <HeroBackdrop accent />
+      <div className="relative grid items-start gap-10 lg:grid-cols-12 lg:gap-x-14">
         <div className="lg:col-span-5">
           <h1 className="max-w-xl text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.05] font-semibold tracking-tight">
             Tell us what you need.
