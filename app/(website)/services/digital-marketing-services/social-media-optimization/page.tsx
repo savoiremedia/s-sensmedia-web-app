@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import CtaBand from "@/components/CtaBand";
+import RelatedServices from "@/components/RelatedServices";
+import ServiceHero from "@/components/ServiceHero";
+import ContentCalendar from "./_components/ContentCalendar";
+import SmoOutcomes from "./_components/SmoOutcomes";
+import WhyChooseSmo from "./_components/WhyChooseSmo";
+
+export const metadata: Metadata = {
+  title: "Social Media Optimization - S-Sense Media",
+  description:
+    "A strong social presence is essential, not an extravagance - SMO that grows your reach, engagement and conversions with data-driven optimization.",
+};
+
+export default function SocialMediaOptimization() {
+  return (
+    <>
+      <ServiceHero
+        title="Grow reach with social media optimization."
+        description="A strong social media presence is essential, not an extravagance. We navigate the changing landscape with data-driven optimization - so your reach keeps growing."
+        primary={{ label: "Get a free audit", href: "/contact-us" }}
+        secondary={{
+          label: "See our case studies",
+          href: "/portfolio/case-studies",
+        }}
+      />
+      <ContentCalendar />
+      <WhyChooseSmo />
+      <SmoOutcomes />
+      <RelatedServices
+        current="/services/digital-marketing-services/social-media-optimization"
+        group={{
+          prefix: "/services/digital-marketing-services/",
+          label: "Other digital marketing services",
+        }}
+      />
+      <CtaBand
+        heading="Ready to make every week count?"
+        description="Tell us what you're posting today - we'll tell you what we'd schedule instead. The first conversation is free."
+        primary={{ label: "Get a free audit", href: "/contact-us" }}
+      />
+    </>
+  );
+}

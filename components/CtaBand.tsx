@@ -1,0 +1,66 @@
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
+
+type CtaBandAction = {
+  label: string;
+  href: string;
+};
+
+type CtaBandProps = {
+  heading: string;
+  description?: string;
+  primary: CtaBandAction;
+  secondary?: CtaBandAction;
+};
+
+/** The site's navy closing band - the dark moment before the footer. */
+export default function CtaBand({
+  heading,
+  description,
+  primary,
+  secondary,
+}: CtaBandProps) {
+  return (
+    <section className="border-t py-16 md:px-10 md:py-20">
+      <div className="relative overflow-hidden rounded-4xl bg-foreground px-6 py-14 text-center md:px-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-primary/30 blur-3xl"
+        />
+
+        <div className="relative">
+          <h2 className="mx-auto max-w-2xl text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight text-background">
+            {heading}
+          </h2>
+          {description ? (
+            <p className="mx-auto mt-3 max-w-xl leading-relaxed text-background/70">
+              {description}
+            </p>
+          ) : null}
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href={primary.href}
+              className={buttonVariants({ variant: "default", size: "lg" })}
+            >
+              {primary.label}
+            </Link>
+            {secondary ? (
+              <Link
+                href={secondary.href}
+                className={buttonVariants({
+                  variant: "outline",
+                  size: "lg",
+                  className:
+                    "border-background/20 bg-background/5 text-background hover:bg-background/10 hover:text-background",
+                })}
+              >
+                {secondary.label}
+              </Link>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
