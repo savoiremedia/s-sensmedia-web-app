@@ -2,14 +2,23 @@ import { Calendar, Clock } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { CONSULTATION_CALENDLY_URL } from "@/lib/constant/consultant";
+import { DoodleLayer, PlusGrid, Sparkle } from "./Doodles";
 
 export default function ConsultBooking() {
   return (
     <section
-      className="border-t py-16 md:px-10 md:py-20"
+      className="relative border-t py-16 md:px-10 md:py-20"
       aria-label="Book a consultation"
     >
-      <div className="grid items-end gap-8 md:grid-cols-[1fr_1.15fr] md:gap-14">
+      <DoodleLayer>
+        <PlusGrid className="doodle-drift absolute top-8 left-0 hidden size-14 text-primary/20 md:block" />
+        <Sparkle className="doodle-drift absolute top-1/3 right-1/4 hidden size-4 text-primary/40 md:block" />
+        <Sparkle
+          className="doodle-drift absolute bottom-10 left-1/3 hidden size-3 text-foreground/20 lg:block"
+          style={{ animationDelay: "2.8s" }}
+        />
+      </DoodleLayer>
+      <div className="relative grid items-end gap-8 md:grid-cols-[1fr_1.15fr] md:gap-14">
         <h2 className="max-w-sm text-[clamp(1.875rem,4.5vw,3.25rem)] leading-[1.08] font-semibold tracking-tight text-balance">
           Thirty minutes, no pitch deck.
         </h2>

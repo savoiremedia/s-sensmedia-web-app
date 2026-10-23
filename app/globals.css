@@ -165,6 +165,40 @@
   --dot-color: color-mix(in oklab, var(--background) 45%, transparent);
 }
 
+/* Slow idle drift for the hero sticker pills. Transform-only, so it
+   composes with Tailwind's standalone `rotate` property. */
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-0.4rem);
+  }
+}
+
+.hero-sticker {
+  animation: hero-float 6s ease-in-out infinite;
+}
+
+/* Second, slower float phase for scattered doodles, so sparkles on a page
+   don't bob in lockstep with the sticker pills. */
+@keyframes doodle-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-0.375rem);
+  }
+}
+
+.doodle-drift {
+  animation: doodle-drift 7.5s ease-in-out infinite;
+}
+
 /* Brand-coloured cluster tucked into the top-right corner. */
 .hero-dots--accent {
   --dot-color: color-mix(in oklab, var(--primary) 60%, transparent);

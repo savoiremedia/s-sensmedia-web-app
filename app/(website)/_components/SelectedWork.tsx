@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { getProject, type Project } from "@/lib/constant/portfolio";
+import { DoodleLayer, Halftone, Sparkle } from "./Doodles";
 
 const FEATURED_SLUGS = [
   "aurelia-jewels-search",
@@ -17,8 +18,16 @@ export default function SelectedWork() {
   if (!lead) return null;
 
   return (
-    <section className="border-t py-16 md:px-10 md:py-20">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <section className="relative border-t py-16 md:px-10 md:py-20">
+      <DoodleLayer>
+        <Halftone className="absolute top-6 right-0 hidden size-16 text-foreground/15 lg:block" />
+        <Sparkle className="doodle-drift absolute top-1/2 left-[46%] hidden size-5 text-primary/45 xl:block" />
+        <Sparkle
+          className="doodle-drift absolute bottom-24 right-8 hidden size-4 text-primary/40 md:block"
+          style={{ animationDelay: "1.8s" }}
+        />
+      </DoodleLayer>
+      <div className="relative flex flex-wrap items-end justify-between gap-4">
         <h2 className="text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight font-semibold tracking-tight text-balance">
           Work that had to perform.
         </h2>

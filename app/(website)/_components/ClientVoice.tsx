@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/carousel";
 import { BRAND_NAMES, TESTIMONIALS } from "@/lib/constant/story";
 import { cn } from "@/lib/utils";
+import { DoodleLayer, PlusGrid, Sparkle } from "./Doodles";
 
 const QUOTE_MS = 4000;
 
@@ -56,9 +57,17 @@ export default function ClientVoice() {
 
   return (
     <section
-      className="border-t py-16 md:px-10 md:py-20"
+      className="relative border-t py-16 md:px-10 md:py-20"
       aria-label="Client testimonials"
     >
+      <DoodleLayer>
+        <Sparkle className="doodle-drift absolute top-6 right-4 hidden size-5 text-primary/40 md:block" />
+        <Sparkle
+          className="doodle-drift absolute bottom-28 left-6 hidden size-4 text-foreground/20 lg:block"
+          style={{ animationDelay: "2.2s" }}
+        />
+        <PlusGrid className="absolute bottom-4 right-0 hidden size-14 text-primary/15 lg:block" />
+      </DoodleLayer>
       <Carousel
         setApi={setApi}
         plugins={[autoplay]}

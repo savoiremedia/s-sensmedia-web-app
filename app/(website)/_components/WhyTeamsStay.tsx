@@ -1,9 +1,15 @@
 import { WHY_CHOOSE_US } from "@/lib/constant/story";
+import { DoodleLayer, Orbit, PlusGrid, Sparkle } from "./Doodles";
 
 export default function WhyTeamsStay() {
   return (
-    <section className="border-t py-16 md:px-10 md:py-20">
-      <div className="max-w-2xl">
+    <section className="relative border-t py-16 md:px-10 md:py-20">
+      <DoodleLayer>
+        <Orbit className="doodle-drift absolute -top-6 -right-10 size-32 text-primary/20 md:size-44" />
+        <PlusGrid className="absolute bottom-4 left-0 hidden size-16 text-foreground/15 md:block" />
+        <Sparkle className="doodle-drift absolute top-1/3 right-[38%] hidden size-4 text-primary/40 lg:block" />
+      </DoodleLayer>
+      <div className="relative max-w-2xl">
         <h2 className="text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight font-semibold tracking-tight">
           Why teams stay.
         </h2>

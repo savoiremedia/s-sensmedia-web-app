@@ -1,12 +1,21 @@
 import Link from "next/link";
 import { formatBlogDate, getLatestPosts } from "@/lib/constant/blogs";
+import { DoodleLayer, Orbit, Sparkle } from "./Doodles";
 
 export default function LatestThinking() {
   const posts = getLatestPosts(3);
 
   return (
-    <section className="border-t py-16 md:px-10 md:py-20">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <section className="relative border-t py-16 md:px-10 md:py-20">
+      <DoodleLayer>
+        <Orbit className="doodle-drift absolute -top-8 right-4 hidden size-24 text-primary/20 lg:block" />
+        <Sparkle className="doodle-drift absolute top-1/2 left-[42%] hidden size-4 text-primary/40 md:block" />
+        <Sparkle
+          className="doodle-drift absolute bottom-8 right-1/3 hidden size-3 text-foreground/20 md:block"
+          style={{ animationDelay: "1.2s" }}
+        />
+      </DoodleLayer>
+      <div className="relative flex flex-wrap items-end justify-between gap-4">
         <h2 className="text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight font-semibold tracking-tight">
           Latest thinking.
         </h2>

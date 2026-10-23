@@ -1,11 +1,20 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { PROCESS_STEPS } from "@/lib/constant/story";
+import { DoodleLayer, Orbit, Sparkle } from "./Doodles";
 
 export default function HowWeWork() {
   return (
-    <section className="border-t py-16 md:px-10 md:py-20">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <section className="relative border-t py-16 md:px-10 md:py-20">
+      <DoodleLayer>
+        <Orbit className="doodle-drift absolute -top-8 right-6 hidden size-28 text-primary/20 lg:block" />
+        <Sparkle className="doodle-drift absolute bottom-10 left-2 hidden size-5 text-primary/45 md:block" />
+        <Sparkle
+          className="doodle-drift absolute right-1/4 bottom-2 hidden size-3 text-foreground/25 lg:block"
+          style={{ animationDelay: "2.4s" }}
+        />
+      </DoodleLayer>
+      <div className="relative flex flex-wrap items-end justify-between gap-4">
         <h2 className="text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight font-semibold tracking-tight text-balance">
           How the work runs.
         </h2>

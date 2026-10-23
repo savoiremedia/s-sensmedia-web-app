@@ -1,16 +1,25 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { OPEN_POSITIONS } from "@/lib/constant/careers";
+import { DoodleLayer, PlusGrid, Sparkle } from "./Doodles";
 
 const FEATURED_ROLES = OPEN_POSITIONS.slice(0, 3);
 
 export default function HiringTeaser() {
   return (
     <section
-      className="border-t py-16 md:px-10 md:py-20"
+      className="relative border-t py-16 md:px-10 md:py-20"
       aria-label="Open positions"
     >
-      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+      <DoodleLayer>
+        <PlusGrid className="doodle-drift absolute top-8 right-2 hidden size-16 text-primary/20 lg:block" />
+        <Sparkle className="doodle-drift absolute top-1/3 right-[30%] hidden size-4 text-primary/40 md:block" />
+        <Sparkle
+          className="doodle-drift absolute bottom-10 left-1/2 hidden size-3 text-foreground/20 lg:block"
+          style={{ animationDelay: "3s" }}
+        />
+      </DoodleLayer>
+      <div className="relative flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
         <div>
           <h2 className="text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight font-semibold tracking-tight">
             We&rsquo;re hiring.
