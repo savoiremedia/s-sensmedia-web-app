@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Figtree } from "next/font/google";
+import { Figtree, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import InitialLoadingScreen from "@/components/InitialLoadingScreen";
 import SmoothScroll from "@/components/SmoothScroll";
 import { cn } from "@/lib/utils";
 
-const figtree = Figtree({subsets:['latin'],variable:'--font-sans'});
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,11 +26,35 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", figtree.variable)}
+      className={cn(
+        "h-full",
+        "antialiased",
+        geistSans.variable,
+        geistMono.variable,
+        "font-sans",
+        figtree.variable,
+      )}
     >
       <link rel="noopener" href="/logo.avif" />
       <body className="min-h-full 2xl:max-w-[1800px] mx-auto flex flex-col">
-        <SmoothScroll>{children}</SmoothScroll>
+        {/* Locks scrolling before hydration: the loading screen is part of the
+            server HTML, so nothing else can seal the page until React runs.
+            InitialLoadingScreen restores the values saved on these attributes. */}
+        <script id="pre-hydration-scroll-lock">
+          {`(function(){
+  var h = document.documentElement;
+  var b = document.body;
+  h.setAttribute("data-prev-overflow", h.style.overflow || "");
+  h.style.overflow = "hidden";
+  h.setAttribute("data-prev-scrollbar-gutter", h.style.scrollbarGutter || "");
+  h.style.scrollbarGutter = "stable";
+  b.setAttribute("data-prev-overflow", b.style.overflow || "");
+  b.style.overflow = "hidden";
+})()`}
+        </script>
+        <SmoothScroll>
+          <InitialLoadingScreen>{children}</InitialLoadingScreen>
+        </SmoothScroll>
       </body>
     </html>
   );

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import { getProjects, getServicesWithCounts } from "@/lib/constant/portfolio";
-import { cn } from "@/lib/utils";
 import WorkGallery from "./_components/WorkGallery";
 import WorkSidebar from "./_components/WorkSidebar";
 
@@ -86,30 +85,15 @@ export default function OurWork({
 }
 
 function GallerySkeleton() {
-  const cells = [
-    { id: "a", feature: true },
-    { id: "b", feature: false },
-    { id: "c", feature: false },
-    { id: "d", feature: false },
-    { id: "e", feature: false },
-    { id: "f", feature: true },
-    { id: "g", feature: false },
-    { id: "h", feature: false },
-  ];
+  const cells = ["a", "b", "c", "d", "e", "f", "g", "h", "i"];
   return (
     <div
       aria-hidden="true"
-      className="animate-pulse motion-reduce:animate-none"
+      className="animate-pulse motion-reduce:animate-none fine-pointer:aspect-[3/2] fine-pointer:overflow-hidden fine-pointer:rounded-4xl fine-pointer:border fine-pointer:border-border fine-pointer:bg-muted/20"
     >
-      <div className="grid grid-cols-2 auto-rows-48 gap-3 sm:auto-rows-56 md:grid-cols-3 md:gap-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
         {cells.map((cell) => (
-          <div
-            key={cell.id}
-            className={cn(
-              "rounded-3xl bg-muted",
-              cell.feature && "col-span-2 row-span-2",
-            )}
-          />
+          <div key={cell} className="aspect-4/5 rounded-3xl bg-muted" />
         ))}
       </div>
     </div>
@@ -122,29 +106,15 @@ function SidebarSkeleton() {
       aria-hidden="true"
       className="animate-pulse motion-reduce:animate-none"
     >
-      <div className="h-4 w-28 rounded-full bg-muted" />
-      <div className="mt-4 space-y-4">
-        {[0, 1, 2].map((row) => (
-          <div key={row} className="flex gap-4">
-            <div className="aspect-4/3 w-[4.5rem] shrink-0 rounded-xl bg-muted" />
-            <div className="min-w-0 flex-1 space-y-2 pt-1">
-              <div className="h-3 w-24 rounded-full bg-muted" />
-              <div className="h-4 w-2/3 rounded-full bg-muted" />
-            </div>
+      <div className="h-4 w-24 rounded-full bg-muted" />
+      <div className="mt-4 space-y-3">
+        {[0, 1, 2, 3, 4].map((row) => (
+          <div key={row} className="flex items-center gap-3">
+            <div className="h-4 w-28 rounded-full bg-muted" />
+            <div className="h-px flex-1 bg-border" />
+            <div className="h-4 w-5 rounded-full bg-muted" />
           </div>
         ))}
-      </div>
-      <div className="mt-8 border-t border-border pt-6">
-        <div className="h-4 w-24 rounded-full bg-muted" />
-        <div className="mt-4 space-y-3">
-          {[0, 1, 2, 3, 4].map((row) => (
-            <div key={row} className="flex items-center gap-3">
-              <div className="h-4 w-28 rounded-full bg-muted" />
-              <div className="h-px flex-1 bg-border" />
-              <div className="h-4 w-5 rounded-full bg-muted" />
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );

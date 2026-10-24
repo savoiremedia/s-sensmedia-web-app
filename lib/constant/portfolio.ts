@@ -348,8 +348,8 @@ export const PROJECTS: Project[] = [
     excerpt:
       "A neighbourhood pet store with a posting problem. We gave the account a reason to exist daily.",
     cover: {
-      src: "https://images.unsplash.com/photo-1609921141831-710b7fa6e438?auto=format&fit=crop&w=1600&q=75",
-      alt: "A phone showing a social feed",
+      src: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1600&q=75",
+      alt: "A golden retriever puppy holding a flower",
     },
     stats: [
       { value: "+54k", label: "followers in a year" },
