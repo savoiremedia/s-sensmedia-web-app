@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import HeroBackdrop from "@/components/HeroBackdrop";
+import Reveal from "@/components/Reveal";
 import { getProjects, getServicesWithCounts } from "@/lib/constant/portfolio";
 import WorkGallery from "./_components/WorkGallery";
 import WorkSidebar from "./_components/WorkSidebar";
@@ -25,44 +26,48 @@ export default function OurWork({
     <section className="pb-14 md:px-10 md:pb-20">
       <header className="relative isolate">
         <HeroBackdrop accent />
-        <div className="grid gap-6 md:grid-cols-2 md:items-end md:gap-12">
-          <h1 className="relative inline-block text-[clamp(2.1rem,5vw,3.5rem)] leading-[1.05] font-semibold tracking-tight text-balance">
-            Clients and our work.
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 200 14"
-              preserveAspectRatio="none"
-              className="absolute -bottom-2 left-0 h-3 w-full text-primary"
-            >
-              <path
-                d="M5 8.5C42 4 86 2.2 126 4.6c25 1.5 49 4.1 69 7"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M18 11.5C55 7.8 100 6.4 138 8.4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                opacity="0.5"
-              />
-            </svg>
-          </h1>
+        <Reveal y={20}>
+          <div className="grid gap-6 md:grid-cols-2 md:items-end md:gap-12">
+            <h1 className="relative inline-block text-[clamp(2.1rem,5vw,3.5rem)] leading-[1.05] font-semibold tracking-tight text-balance">
+              Clients and our work.
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 200 14"
+                preserveAspectRatio="none"
+                className="absolute -bottom-2 left-0 h-3 w-full text-primary"
+              >
+                <path
+                  d="M5 8.5C42 4 86 2.2 126 4.6c25 1.5 49 4.1 69 7"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M18 11.5C55 7.8 100 6.4 138 8.4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  opacity="0.5"
+                />
+              </svg>
+            </h1>
 
-          <p className="max-w-xl leading-relaxed text-muted-foreground">
-            Every project below ran across one of our twelve service lines.
-            Filter by service in the sidebar, or open a project to read the
-            problem, the approach, and the numbers that moved.
-          </p>
-        </div>
+            <p className="max-w-xl leading-relaxed text-muted-foreground">
+              Every project below ran across one of our twelve service lines.
+              Filter by service in the sidebar, or open a project to read the
+              problem, the approach, and the numbers that moved.
+            </p>
+          </div>
+        </Reveal>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-border pt-4 text-xs text-muted-foreground">
-          <p className="tabular-nums">{total} projects</p>
-          <p>Across {services.length} service lines</p>
-        </div>
+        <Reveal delay={0.08}>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-border pt-4 text-xs text-muted-foreground">
+            <p className="tabular-nums">{total} projects</p>
+            <p>Across {services.length} service lines</p>
+          </div>
+        </Reveal>
       </header>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-14">

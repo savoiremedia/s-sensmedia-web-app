@@ -1,3 +1,4 @@
+import Reveal from "@/components/Reveal";
 import { MISSION, VISION } from "@/lib/constant/story";
 
 function Pillar({
@@ -25,29 +26,31 @@ function Pillar({
 export default function MissionVision() {
   return (
     <section className="border-t py-16 md:px-10 md:py-20">
-      <Pillar
-        label="Our mission"
-        statement={MISSION.statement}
-        detail={MISSION.detail}
-      />
-
-      <div
-        aria-hidden="true"
-        className="mx-auto mt-14 flex items-center justify-center gap-2"
-      >
-        {[0, 1, 2].map((dot) => (
-          <span key={dot} className="size-1.5 rounded-full bg-foreground" />
-        ))}
-        <span className="h-px w-14 bg-foreground/40" />
-      </div>
-
-      <div className="mt-14">
+      <Reveal>
         <Pillar
-          label="Our vision"
-          statement={VISION.statement}
-          detail={VISION.detail}
+          label="Our mission"
+          statement={MISSION.statement}
+          detail={MISSION.detail}
         />
-      </div>
+
+        <div
+          aria-hidden="true"
+          className="mx-auto mt-14 flex items-center justify-center gap-2"
+        >
+          {[0, 1, 2].map((dot) => (
+            <span key={dot} className="size-1.5 rounded-full bg-foreground" />
+          ))}
+          <span className="h-px w-14 bg-foreground/40" />
+        </div>
+
+        <div className="mt-14">
+          <Pillar
+            label="Our vision"
+            statement={VISION.statement}
+            detail={VISION.detail}
+          />
+        </div>
+      </Reveal>
     </section>
   );
 }

@@ -3,6 +3,7 @@
 import { Check, ChevronDown, Paperclip, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import Reveal from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
 import {
   CAREERS_EMAIL,
@@ -77,36 +78,38 @@ export default function ApplyForm({
   if (submitted) {
     return (
       <section id="apply-form" className="border-t bg-muted/30  py-16 md:px-10">
-        <div className="mx-auto max-w-xl rounded-3xl border border-border bg-background p-6 text-center sm:p-10">
-          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-foreground text-background">
-            <Check aria-hidden="true" className="size-6" />
-          </span>
-          <h2 className="mt-5 text-2xl font-semibold tracking-tight">
-            Application received!
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Thanks{name ? `, ${name.split(" ")[0]}` : ""} - we&rsquo;ve got your
-            application
-            {position === OTHER_OPTION
-              ? otherRole
-                ? ` for “${otherRole}”`
-                : ""
-              : position
-                ? ` for ${position}`
-                : ""}
-            . We&rsquo;ll review it and get back to you by email.
-          </p>
-          <p className="mt-4 text-xs text-muted-foreground">
-            In a hurry? Email your resume directly to{" "}
-            <Link
-              href={`mailto:${CAREERS_EMAIL}`}
-              className="underline underline-offset-4 hover:text-foreground"
-            >
-              {CAREERS_EMAIL}
-            </Link>
-            .
-          </p>
-        </div>
+        <Reveal>
+          <div className="mx-auto max-w-xl rounded-3xl border border-border bg-background p-6 text-center sm:p-10">
+            <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-foreground text-background">
+              <Check aria-hidden="true" className="size-6" />
+            </span>
+            <h2 className="mt-5 text-2xl font-semibold tracking-tight">
+              Application received!
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Thanks{name ? `, ${name.split(" ")[0]}` : ""} - we&rsquo;ve got
+              your application
+              {position === OTHER_OPTION
+                ? otherRole
+                  ? ` for “${otherRole}”`
+                  : ""
+                : position
+                  ? ` for ${position}`
+                  : ""}
+              . We&rsquo;ll review it and get back to you by email.
+            </p>
+            <p className="mt-4 text-xs text-muted-foreground">
+              In a hurry? Email your resume directly to{" "}
+              <Link
+                href={`mailto:${CAREERS_EMAIL}`}
+                className="underline underline-offset-4 hover:text-foreground"
+              >
+                {CAREERS_EMAIL}
+              </Link>
+              .
+            </p>
+          </div>
+        </Reveal>
       </section>
     );
   }

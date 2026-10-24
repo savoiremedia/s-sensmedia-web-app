@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import { NAVBAR_MENU, type NavbarItem } from "@/lib/constant";
 
 type RelatedServicesGroup = {
@@ -44,29 +45,33 @@ export default function RelatedServices({
 
   return (
     <section className="border-t py-16 md:px-10 md:py-20">
-      <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
-        {group.label}
-      </h2>
+      <Reveal y={20}>
+        <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
+          {group.label}
+        </h2>
+      </Reveal>
 
-      <div className="mt-8 ">
-        {siblings.map((sibling) => (
-          <Link
-            key={sibling.link}
-            href={sibling.link ?? "#"}
-            className="group flex items-baseline justify-between rounded-sm border-t border-border py-5 transition-colors outline-none hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          >
-            <span className="text-xl font-medium tracking-tight">
-              {sibling.name}
-            </span>
-            <span className="flex flex-col ">
-              <span className="text-sm text-muted-foreground flex items-center gap-2">
-                View service <ArrowUpRight size={16} />
+      <Reveal delay={0.08}>
+        <div className="mt-8 ">
+          {siblings.map((sibling) => (
+            <Link
+              key={sibling.link}
+              href={sibling.link ?? "#"}
+              className="group flex items-baseline justify-between rounded-sm border-t border-border py-5 transition-colors outline-none hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            >
+              <span className="text-xl font-medium tracking-tight">
+                {sibling.name}
               </span>
-              <span className="w-0 bg-primary transition-all duration-300 ease-in group-hover:w-full h-px" />
-            </span>
-          </Link>
-        ))}
-      </div>
+              <span className="flex flex-col ">
+                <span className="text-sm text-muted-foreground flex items-center gap-2">
+                  View service <ArrowUpRight size={16} />
+                </span>
+                <span className="w-0 bg-primary transition-all duration-300 ease-in group-hover:w-full h-px" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }

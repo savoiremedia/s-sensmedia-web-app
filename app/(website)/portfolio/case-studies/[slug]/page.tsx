@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Reveal from "@/components/Reveal";
 import {
   getNextProject,
   getProject,
@@ -75,39 +76,45 @@ export default async function CaseStudy({ params }: { params: Params }) {
           </Link>
         </div>
 
-        <h1 className="mt-4 text-[clamp(1.9rem,4.5vw,3rem)] leading-[1.08] font-semibold tracking-tight text-balance">
-          {project.title}
-        </h1>
-        <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-muted-foreground">
-          {project.excerpt}
-        </p>
+        <Reveal y={20}>
+          <h1 className="mt-4 text-[clamp(1.9rem,4.5vw,3rem)] leading-[1.08] font-semibold tracking-tight text-balance">
+            {project.title}
+          </h1>
+          <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-muted-foreground">
+            {project.excerpt}
+          </p>
+        </Reveal>
       </div>
 
-      <div className="relative mx-auto mt-10 aspect-video max-w-5xl overflow-hidden rounded-4xl bg-muted">
-        <Image
-          src={project.cover.src}
-          alt={project.cover.alt}
-          fill
-          priority
-          sizes="(min-width: 1024px) 80vw, 100vw"
-          className="object-cover"
-        />
-      </div>
+      <Reveal delay={0.08}>
+        <div className="relative mx-auto mt-10 aspect-video max-w-5xl overflow-hidden rounded-4xl bg-muted">
+          <Image
+            src={project.cover.src}
+            alt={project.cover.alt}
+            fill
+            priority
+            sizes="(min-width: 1024px) 80vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      </Reveal>
 
       {project.stats.length > 0 ? (
-        <dl className="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-px overflow-hidden rounded-4xl border border-border bg-border sm:grid-cols-2">
-          {project.stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex flex-col items-center gap-1 bg-background px-4 py-6 text-center"
-            >
-              <dt className="text-3xl font-semibold tabular-nums tracking-tight">
-                {stat.value}
-              </dt>
-              <dd className="text-sm text-muted-foreground">{stat.label}</dd>
-            </div>
-          ))}
-        </dl>
+        <Reveal delay={0.08}>
+          <dl className="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-px overflow-hidden rounded-4xl border border-border bg-border sm:grid-cols-2">
+            {project.stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="flex flex-col items-center gap-1 bg-background px-4 py-6 text-center"
+              >
+                <dt className="text-3xl font-semibold tabular-nums tracking-tight">
+                  {stat.value}
+                </dt>
+                <dd className="text-sm text-muted-foreground">{stat.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       ) : null}
 
       <div className="mx-auto mt-12 max-w-[65ch]">
@@ -158,28 +165,32 @@ export default async function CaseStudy({ params }: { params: Params }) {
       </div>
 
       <section className="mx-auto mt-16 max-w-5xl border-t border-border pt-10">
-        <h2 className="text-lg font-semibold tracking-tight">Next project</h2>
-        <ul className="mt-4">
-          <li>
-            <Link
-              href={`/portfolio/case-studies/${next.slug}`}
-              className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6"
-            >
-              <span className="flex shrink-0 items-center gap-2 text-xs tabular-nums text-muted-foreground sm:w-28">
-                <span>{next.client}</span>
-                <span aria-hidden="true" className="h-3 w-px bg-border" />
-                <span>{next.year}</span>
-              </span>
-              <span className="text-base leading-snug font-medium tracking-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
-                {next.title}
-              </span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="hidden size-4 shrink-0 self-center text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:block motion-reduce:transition-none"
-              />
-            </Link>
-          </li>
-        </ul>
+        <Reveal y={20}>
+          <h2 className="text-lg font-semibold tracking-tight">Next project</h2>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <ul className="mt-4">
+            <li>
+              <Link
+                href={`/portfolio/case-studies/${next.slug}`}
+                className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6"
+              >
+                <span className="flex shrink-0 items-center gap-2 text-xs tabular-nums text-muted-foreground sm:w-28">
+                  <span>{next.client}</span>
+                  <span aria-hidden="true" className="h-3 w-px bg-border" />
+                  <span>{next.year}</span>
+                </span>
+                <span className="text-base leading-snug font-medium tracking-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+                  {next.title}
+                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="hidden size-4 shrink-0 self-center text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:block motion-reduce:transition-none"
+                />
+              </Link>
+            </li>
+          </ul>
+        </Reveal>
       </section>
     </article>
   );

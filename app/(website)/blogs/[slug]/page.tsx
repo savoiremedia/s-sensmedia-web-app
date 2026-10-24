@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Reveal from "@/components/Reveal";
 import {
   formatBlogDate,
   getBlogPost,
@@ -74,24 +75,28 @@ export default async function BlogPost({ params }: { params: Params }) {
           <span className="text-xs text-muted-foreground">{post.readTime}</span>
         </div>
 
-        <h1 className="mt-4 text-[clamp(1.9rem,4.5vw,3rem)] leading-[1.08] font-semibold tracking-tight text-balance">
-          {post.title}
-        </h1>
-        <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-muted-foreground">
-          {post.excerpt}
-        </p>
+        <Reveal y={20}>
+          <h1 className="mt-4 text-[clamp(1.9rem,4.5vw,3rem)] leading-[1.08] font-semibold tracking-tight text-balance">
+            {post.title}
+          </h1>
+          <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-muted-foreground">
+            {post.excerpt}
+          </p>
+        </Reveal>
       </div>
 
-      <div className="relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-4xl bg-muted">
-        <Image
-          src={post.cover.src}
-          alt={post.cover.alt}
-          fill
-          priority
-          sizes="(min-width: 1024px) 80vw, 100vw"
-          className="object-cover"
-        />
-      </div>
+      <Reveal delay={0.08}>
+        <div className="relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-4xl bg-muted">
+          <Image
+            src={post.cover.src}
+            alt={post.cover.alt}
+            fill
+            priority
+            sizes="(min-width: 1024px) 80vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      </Reveal>
 
       <div className="mx-auto mt-12 max-w-[65ch]">
         {post.body.map((block) => {
@@ -143,34 +148,38 @@ export default async function BlogPost({ params }: { params: Params }) {
       </div>
 
       <section className="mx-auto mt-16 max-w-5xl border-t border-border pt-10">
-        <h2 className="text-lg font-semibold tracking-tight">Keep reading</h2>
-        <ul className="mt-4">
-          {related.map((item) => (
-            <li
-              key={item.slug}
-              className="border-b border-border last:border-b-0"
-            >
-              <Link
-                href={`/blogs/${item.slug}`}
-                className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6"
+        <Reveal y={20}>
+          <h2 className="text-lg font-semibold tracking-tight">Keep reading</h2>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <ul className="mt-4">
+            {related.map((item) => (
+              <li
+                key={item.slug}
+                className="border-b border-border last:border-b-0"
               >
-                <time
-                  dateTime={item.date}
-                  className="shrink-0 text-xs tabular-nums text-muted-foreground sm:w-24"
+                <Link
+                  href={`/blogs/${item.slug}`}
+                  className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6"
                 >
-                  {formatBlogDate(item.date)}
-                </time>
-                <span className="text-base leading-snug font-medium tracking-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
-                  {item.title}
-                </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="hidden size-4 shrink-0 self-center text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:block motion-reduce:transition-none"
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
+                  <time
+                    dateTime={item.date}
+                    className="shrink-0 text-xs tabular-nums text-muted-foreground sm:w-24"
+                  >
+                    {formatBlogDate(item.date)}
+                  </time>
+                  <span className="text-base leading-snug font-medium tracking-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+                    {item.title}
+                  </span>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="hidden size-4 shrink-0 self-center text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:block motion-reduce:transition-none"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </section>
     </article>
   );

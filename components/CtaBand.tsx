@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import { buttonVariants } from "@/components/ui/button";
 
 type CtaBandAction = {
@@ -28,38 +29,40 @@ export default function CtaBand({
           className="pointer-events-none absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-primary/30 blur-3xl"
         />
 
-        <div className="relative">
-          <h2 className="mx-auto max-w-2xl text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight text-background">
-            {heading}
-          </h2>
-          {description ? (
-            <p className="mx-auto mt-3 max-w-xl leading-relaxed text-background/70">
-              {description}
-            </p>
-          ) : null}
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href={primary.href}
-              className={buttonVariants({ variant: "default", size: "lg" })}
-            >
-              {primary.label}
-            </Link>
-            {secondary ? (
-              <Link
-                href={secondary.href}
-                className={buttonVariants({
-                  variant: "outline",
-                  size: "lg",
-                  className:
-                    "border-background/20 bg-background/5 text-background hover:bg-background/10 hover:text-background",
-                })}
-              >
-                {secondary.label}
-              </Link>
+        <Reveal delay={0.08}>
+          <div className="relative">
+            <h2 className="mx-auto max-w-2xl text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight text-background">
+              {heading}
+            </h2>
+            {description ? (
+              <p className="mx-auto mt-3 max-w-xl leading-relaxed text-background/70">
+                {description}
+              </p>
             ) : null}
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href={primary.href}
+                className={buttonVariants({ variant: "default", size: "lg" })}
+              >
+                {primary.label}
+              </Link>
+              {secondary ? (
+                <Link
+                  href={secondary.href}
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "lg",
+                    className:
+                      "border-background/20 bg-background/5 text-background hover:bg-background/10 hover:text-background",
+                  })}
+                >
+                  {secondary.label}
+                </Link>
+              ) : null}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

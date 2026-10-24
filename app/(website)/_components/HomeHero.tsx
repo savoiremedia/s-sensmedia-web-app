@@ -45,7 +45,6 @@ export default function HomeHero() {
           <Halftone className="absolute bottom-[2%] left-[4%] size-14 text-primary/20 md:size-20" />
         </DoodleLayer>
 
-      
         <div
           className="relative mt-8 w-full"
           onMouseEnter={() => setHeadlineActive(true)}
