@@ -1,5 +1,6 @@
 "use client";
 
+import { useLenis } from "lenis/react";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -8,12 +9,20 @@ import ApplyForm from "./ApplyForm";
 
 export default function OpenPositions() {
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
+  const lenis = useLenis();
 
   const handleApply = (job: Job) => {
     setSelectedJob(job);
-    document
-      .getElementById("apply-form")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const target = document.getElementById("apply-form");
+
+    if (!target) return;
+
+    if (lenis) {
+      lenis.scrollTo(target);
+      return;
+    }
+
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (

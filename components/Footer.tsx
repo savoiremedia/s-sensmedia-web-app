@@ -2,6 +2,7 @@
 
 import { Button } from "@base-ui/react";
 import { cn } from "cn";
+import { useLenis } from "lenis/react";
 import { ArrowUp, ArrowUpRight, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -38,6 +39,15 @@ const FOOTER_COLUMNS = [
 
 export default function Footer({ year }: { year: number }) {
   const [subscribed, setSubscribed] = useState(false);
+  const lenis = useLenis();
+
+  const scrollToTop = () => {
+    if (lenis) {
+      lenis.scrollTo(0);
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <footer className="mt-auto rounded-t-4xl bg-foreground text-background">
@@ -183,7 +193,7 @@ export default function Footer({ year }: { year: number }) {
           </span>
           <Button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={scrollToTop}
             className="inline-flex items-center gap-1.5 transition-colors hover:text-background cursor-pointer"
           >
             Back to top

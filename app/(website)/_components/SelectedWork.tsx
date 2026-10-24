@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { getProject, type Project } from "@/lib/constant/portfolio";
+import CountUp from "./CountUp";
 import { DoodleLayer, Halftone, Sparkle } from "./Doodles";
 
 const FEATURED_SLUGS = [
@@ -68,10 +69,10 @@ export default function SelectedWork() {
             {lead.excerpt}
           </p>
           <dl className="mt-6 flex gap-10 border-t border-border pt-5">
-            {lead.stats.map((stat) => (
+            {lead.stats.map((stat, index) => (
               <div key={stat.label}>
                 <dd className="text-xl font-semibold tabular-nums tracking-tight">
-                  {stat.value}
+                  <CountUp value={stat.value} delay={index * 0.12} />
                 </dd>
                 <dt className="mt-0.5 text-xs text-muted-foreground">
                   {stat.label}
@@ -112,10 +113,10 @@ export default function SelectedWork() {
               {project.excerpt}
             </p>
             <dl className="mt-4 flex gap-10 border-t border-border pt-4">
-              {project.stats.map((stat) => (
+              {project.stats.map((stat, index) => (
                 <div key={stat.label}>
                   <dd className="text-lg font-semibold tabular-nums tracking-tight">
-                    {stat.value}
+                    <CountUp value={stat.value} delay={index * 0.12} />
                   </dd>
                   <dt className="mt-0.5 text-xs text-muted-foreground">
                     {stat.label}

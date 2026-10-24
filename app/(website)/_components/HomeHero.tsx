@@ -40,21 +40,19 @@ export default function HomeHero() {
             className="hero-sticker absolute top-[10%] right-[9%] size-3 text-foreground/40 md:size-5"
             style={{ animationDelay: "1.2s" }}
           />
-          <Orbit className="absolute -top-[6%] -left-[7%] size-32 text-primary/30 md:size-44" />
+          <Orbit className="absolute top-[-6%] left-[-7%] size-32 text-primary/30 md:size-44" />
           <PlusGrid className="absolute right-[3%] bottom-[10%] size-14 text-foreground/20 md:size-20" />
           <Halftone className="absolute bottom-[2%] left-[4%] size-14 text-primary/20 md:size-20" />
         </DoodleLayer>
 
-        {/* Decorative mouse-only effect: nothing operable or announced, so no
-            role/tabindex. */}
-        {/* biome-ignore lint/a11y/noStaticElementInteractions: cosmetic hover only */}
+      
         <div
           className="relative mt-8 w-full"
           onMouseEnter={() => setHeadlineActive(true)}
           onMouseLeave={() => setHeadlineActive(false)}
         >
           <Sticker
-            nearClass="top-[14%] left-[8%] -rotate-6"
+            nearClass="top-[14%] left-[10%] -rotate-20"
             farClass="top-0 left-[2%] -rotate-12"
             className="bg-primary text-primary-foreground shadow-primary/25"
             delay="0s"
@@ -63,7 +61,7 @@ export default function HomeHero() {
             Strategy
           </Sticker>
           <Sticker
-            nearClass="top-[16%] right-[7%] rotate-3"
+            nearClass="top-[16%] right-[7%] rotate-20"
             farClass="top-[2%] right-[1%] rotate-6"
             className="bg-foreground text-background shadow-foreground/20"
             delay="1.4s"

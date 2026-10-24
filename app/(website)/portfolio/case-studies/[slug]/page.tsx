@@ -83,7 +83,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
         </p>
       </div>
 
-      <div className="relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-4xl bg-muted">
+      <div className="relative mx-auto mt-10 aspect-video max-w-5xl overflow-hidden rounded-4xl bg-muted">
         <Image
           src={project.cover.src}
           alt={project.cover.alt}
