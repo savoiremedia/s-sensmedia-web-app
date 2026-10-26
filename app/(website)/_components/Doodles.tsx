@@ -3,6 +3,9 @@ import type { ReactNode, SVGProps } from "react";
 type DoodleProps = SVGProps<SVGSVGElement>;
 
 export function Sparkle({ className, ...props }: DoodleProps) {
+  
+  const petals = [0, 72, 144, 216, 288];
+
   return (
     <svg
       viewBox="0 0 24 24"
@@ -11,7 +14,17 @@ export function Sparkle({ className, ...props }: DoodleProps) {
       className={className}
       {...props}
     >
-      <path d="M12 0c.4 5.7 4.7 10.3 12 12-7.3 1.7-11.6 6.3-12 12-.4-5.7-4.7-10.3-12-12C7.3 10.3 11.6 5.7 12 0Z" />
+      {petals.map((angle) => (
+        <ellipse
+          key={angle}
+          cx="12"
+          cy="6.8"
+          rx="3.1"
+          ry="4.3"
+          fill="currentColor"
+          transform={`rotate(${angle} 12 12)`}
+        />
+      ))}
     </svg>
   );
 }

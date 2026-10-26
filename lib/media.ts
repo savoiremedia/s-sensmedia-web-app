@@ -10,3 +10,13 @@ export const HOME_MEDIA = {
   },
   ribbonWords: ["STRATEGY", "CREATE", "DESIGN", "AMPLIFY", "GROW", "REPEAT"],
 } as const;
+
+/** Placeholders for the our-story page (our-story/_components). */
+export const STORY_MEDIA = {
+  founder: {
+    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=75",
+    alt: "Portrait of the studio founder",
+  },
+  /** Public asset (public/bg-1.webp) - chevron wallpaper for the dark band. */
+  pattern: "/bg-1.webp",
+} as const;
