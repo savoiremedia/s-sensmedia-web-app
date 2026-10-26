@@ -75,7 +75,6 @@ const LoadingScreen = () => {
                   height={LOGO_SIZE}
                   sizes={`${LOGO_SIZE}px`}
                   loading="eager"
-                  preload={id === "row-0" && logoId === "logo-0-first"}
                   className="mr-10 h-28 w-28 shrink-0 object-contain"
                 />
               ))}

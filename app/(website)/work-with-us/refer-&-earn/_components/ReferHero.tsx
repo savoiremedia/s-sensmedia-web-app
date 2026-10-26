@@ -4,6 +4,7 @@ import HeroBackdrop from "@/components/HeroBackdrop";
 import Reveal from "@/components/Reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { COMMISSION_LABEL } from "@/lib/constant/refer";
+import CountUp from "@/app/(website)/_components/CountUp";
 
 export default function ReferHero() {
   return (
@@ -19,7 +20,7 @@ export default function ReferHero() {
 
           <div className="lg:col-span-5 lg:row-span-2 lg:row-start-1 lg:self-end lg:text-right">
             <p className="text-[clamp(5.5rem,18vw,11rem)] leading-[0.78] font-black tracking-tighter lg:text-[clamp(6rem,9vw,13rem)]">
-              {COMMISSION_LABEL}
+              <CountUp value={COMMISSION_LABEL} duration={7} />
             </p>
             <p className="mt-4 max-w-[30ch] text-sm leading-snug text-muted-foreground lg:ml-auto">
               of the first project they book with us - paid to you once the work

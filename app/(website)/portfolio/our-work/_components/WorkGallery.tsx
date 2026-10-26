@@ -13,7 +13,6 @@ import type { GalleryProject } from "./WorkTile";
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
-/** Trim the project down to the fields the gallery cards render. */
 function toGalleryProject(project: Project): GalleryProject {
   return {
     slug: project.slug,

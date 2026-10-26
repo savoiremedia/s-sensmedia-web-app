@@ -4,13 +4,12 @@ import { useLenis } from "lenis/react";
 import { type ReactNode, useEffect, useLayoutEffect, useState } from "react";
 import LoadingScreen from "@/components/LoadingScreen";
 
-const MINIMUM_LOADING_DURATION = 3000;
-
-/**
- * The scroll lock must land in the same paint as the loading screen: after
- * hydration there is a stretch where the screen is visible but the regular
- * effect has not run, and the page is still freely scrollable in it.
- */
+const MINIMUM_LOADING_DURATION = 1500;
+// Hard cap on the screen. The `load` event waits for every subresource on
+// the page (including the loading screen's own logo images), so a single
+// hanging request - mostly seen in dev while assets compile on demand -
+// can otherwise leave the screen covering the page forever.
+const MAXIMUM_LOADING_DURATION = 5000;
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -29,17 +28,33 @@ export default function InitialLoadingScreen({
       () => setMinimumDurationElapsed(true),
       MINIMUM_LOADING_DURATION,
     );
+    // Belt and braces: the `load` event alone is not reliable enough to gate
+    // the screen on. It may already have fired before this effect ran (the
+    // readyState check covers that), and it can also be missed in edge cases
+    // such as restoring from the back/forward cache, where readystatechange
+    // still reflects "complete". The hard cap above guarantees the screen is
+    // never stuck waiting.
+    const maximumDurationTimeout = window.setTimeout(
+      () => setPageLoaded(true),
+      MAXIMUM_LOADING_DURATION,
+    );
     const handlePageLoad = () => setPageLoaded(true);
+    const handlePageStateChange = () => {
+      if (document.readyState === "complete") handlePageLoad();
+    };
 
     if (document.readyState === "complete") {
       handlePageLoad();
     } else {
       window.addEventListener("load", handlePageLoad, { once: true });
+      document.addEventListener("readystatechange", handlePageStateChange);
     }
 
     return () => {
       window.clearTimeout(minimumDurationTimeout);
+      window.clearTimeout(maximumDurationTimeout);
       window.removeEventListener("load", handlePageLoad);
+      document.removeEventListener("readystatechange", handlePageStateChange);
     };
   }, []);
 

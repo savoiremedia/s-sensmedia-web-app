@@ -3,6 +3,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { STORY_PARAGRAPHS, STORY_STATS } from "@/lib/constant/story";
+import CountUp from "../../_components/CountUp";
 
 export default function ExperienceStory() {
   return (
@@ -30,14 +31,14 @@ export default function ExperienceStory() {
           </div>
 
           <dl className="border-b border-border">
-            {STORY_STATS.map(({ value, label }) => (
+            {STORY_STATS.map(({ value, label }, i) => (
               <div
                 key={label}
                 className="flex items-baseline justify-between gap-6 border-t border-border py-5"
               >
                 <dt className="text-sm text-muted-foreground">{label}</dt>
                 <dd className="text-3xl font-semibold tracking-tight">
-                  {value}
+                  <CountUp value={value} delay={i * 0.1}  duration={3} />
                 </dd>
               </div>
             ))}

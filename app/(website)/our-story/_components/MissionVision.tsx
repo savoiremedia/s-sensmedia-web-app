@@ -16,7 +16,7 @@ function Pillar({
       <h2 className="mt-4 text-balance text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.15] font-medium tracking-tight">
         {statement}
       </h2>
-      <p className="mx-auto mt-5 max-w-[52ch] leading-relaxed text-muted-foreground">
+      <p className="mx-auto mt-5 max-w-md leading-relaxed text-muted-foreground">
         {detail}
       </p>
     </div>

@@ -11,14 +11,12 @@ export default function WorkProcess() {
         <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
           How we work
         </h2>
-        <p className="mt-4 max-w-[58ch] leading-relaxed text-muted-foreground">
+        <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
           Four steps from first call to real results - the same path whether
           it&rsquo;s a logo or a full launch.
         </p>
 
-        {/* One vertical path: the rail runs behind the oversized station numbers
-          (each number knocks it out), keeps going past the last phase and
-          points down at the CTA - the process ends where your message begins. */}
+      
         <div className="relative mt-12 max-w-3xl">
           <span
             aria-hidden="true"

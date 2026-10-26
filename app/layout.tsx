@@ -26,6 +26,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // The pre-hydration scroll-lock script in this layout mutates these
+      // two elements (saved attributes and inline overflow styles) before
+      // React can hydrate, so its per-load mismatch warning is expected
+      // noise; suppress it one level, the elements themselves only.
+      suppressHydrationWarning
       className={cn(
         "h-full",
         "antialiased",
@@ -35,8 +40,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         figtree.variable,
       )}
     >
-      <link rel="noopener" href="/logo.avif" />
-      <body className="min-h-full 2xl:max-w-[1800px] mx-auto flex flex-col">
+      <link rel="preload" href="/logo.avif" as="image" />
+      <body
+        suppressHydrationWarning
+        className="min-h-full 2xl:max-w-[1800px] mx-auto flex flex-col"
+      >
         {/* Locks scrolling before hydration: the loading screen is part of the
             server HTML, so nothing else can seal the page until React runs.
             InitialLoadingScreen restores the values saved on these attributes. */}

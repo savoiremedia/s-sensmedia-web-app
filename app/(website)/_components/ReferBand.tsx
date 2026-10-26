@@ -3,6 +3,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { COMMISSION_LABEL, REFERRAL_STEPS } from "@/lib/constant/refer";
 import { DoodleLayer, Halftone, Sparkle } from "./Doodles";
+import CountUp from "./CountUp";
 
 export default function ReferBand() {
   return (
@@ -25,7 +26,7 @@ export default function ReferBand() {
           </h2>
           <p className="mt-5 max-w-xl text-[clamp(1.375rem,2.4vw,1.75rem)] leading-snug font-normal tracking-tight text-balance">
             Send them our way. When they sign their first project, you earn{" "}
-            {COMMISSION_LABEL} of it.
+            <CountUp value={COMMISSION_LABEL} duration={2}/> of it.
           </p>
         </div>
       </Reveal>

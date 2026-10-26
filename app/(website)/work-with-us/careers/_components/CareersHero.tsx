@@ -4,6 +4,7 @@ import HeroBackdrop from "@/components/HeroBackdrop";
 import Reveal from "@/components/Reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { CAREER_STATS } from "@/lib/constant/careers";
+import CountUp from "@/app/(website)/_components/CountUp";
 
 export default function CareersHero() {
   return (
@@ -53,7 +54,7 @@ export default function CareersHero() {
               className="flex flex-col items-center gap-1 bg-background px-4 py-6 text-center"
             >
               <dt className="text-3xl font-semibold tracking-tight">
-                {stat.value}
+               <CountUp value={stat.value} delay={0} duration={5} />
               </dt>
               <dd className="text-sm text-muted-foreground">{stat.label}</dd>
             </div>

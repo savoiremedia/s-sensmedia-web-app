@@ -23,7 +23,7 @@ export default function HowItWorks() {
                     index < lastIndex ? "md:-mr-10" : ""
                   }`}
                 >
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full  text-sm font-semibold text-background bg-primary">
                     {index + 1}
                   </span>
                   {index < lastIndex && (

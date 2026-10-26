@@ -1,3 +1,4 @@
+import CountUp from "@/app/(website)/_components/CountUp";
 import Reveal from "@/components/Reveal";
 import { RANK_CLIMB } from "@/lib/constant/search-engine-optimization";
 import { cn } from "@/lib/utils";
@@ -44,7 +45,7 @@ export default function RankClimb() {
                     reachedTop ? "text-foreground" : "text-muted-foreground/50",
                   )}
                 >
-                  {position}
+                  <CountUp value={position} duration={2} />
                 </span>
                 <span className="min-w-0 flex-1 text-sm leading-relaxed text-muted-foreground md:text-base">
                   {note}

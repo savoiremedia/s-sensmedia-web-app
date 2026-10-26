@@ -119,7 +119,7 @@ function StaticGrid({
     <div
       className={cn(
         windowed &&
-          "fine-pointer:aspect-[3/2] fine-pointer:overflow-y-auto fine-pointer:rounded-4xl fine-pointer:border fine-pointer:border-border fine-pointer:bg-muted/20 [scrollbar-width:thin]",
+          "fine-pointer:aspect-3/2 fine-pointer:overflow-y-auto fine-pointer:rounded-4xl fine-pointer:border fine-pointer:border-border fine-pointer:bg-muted/20 [scrollbar-width:thin]",
       )}
     >
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
@@ -163,25 +163,12 @@ function PanGallery({ projects }: { projects: GalleryProject[] }) {
   return (
     <div
       ref={containerRef}
-      className="relative aspect-[3/2] w-full overflow-hidden rounded-4xl border border-border bg-muted/20"
+      className="relative aspect-3/2 w-full overflow-hidden rounded-4xl border border-border bg-muted/20"
     >
       {size ? (
         <PanPlane projects={projects} size={size} autoPlay={autoPlay} />
       ) : null}
 
-      <button
-        type="button"
-        onClick={() => setAutoPlay((playing) => !playing)}
-        aria-pressed={autoPlay}
-        className="absolute top-3 right-3 z-20 flex size-8 items-center justify-center rounded-full border border-border bg-background/85 text-muted-foreground opacity-70 shadow-sm backdrop-blur transition hover:text-foreground hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-      >
-        {autoPlay ? (
-          <Pause aria-hidden="true" className="size-3.5" />
-        ) : (
-          <Play aria-hidden="true" className="size-3.5" />
-        )}
-        <span className="sr-only">Auto-pan the gallery</span>
-      </button>
     </div>
   );
 }
@@ -231,16 +218,9 @@ function PanPlane({
   const blockHeight = periodY - GAP;
   const planeWidth = BLOCKS_X * blockWidth + (BLOCKS_X - 1) * GAP;
   const planeHeight = BLOCKS_Y * blockHeight + (BLOCKS_Y - 1) * GAP;
-  /** Offsets past these leave the window uncovered. */
   const minX = size.width - planeWidth;
   const minY = size.height - planeHeight;
 
-  /**
-   * Wrapping is invisible while the plane drifts, but it would slide the card
-   * the user is tabbing through out of the window and leave an aria-hidden
-   * clone in its place. While a card holds focus, stay put inside the coverage
-   * limits instead; the drift re-wraps as soon as focus leaves.
-   */
   const commit = (value: number, period: number, limit: number) =>
     cardFocusRef.current
       ? Math.min(0, Math.max(limit, value))
@@ -356,9 +336,6 @@ function PanPlane({
 
   const handlePointerDown = (event: React.PointerEvent<HTMLElement>) => {
     if (event.button !== 0 || event.pointerType === "touch") return;
-
-    // A drag needs the wrapping offsets; a card focused by the mousedown must
-    // not pin the plane in place.
     cardFocusRef.current = false;
 
     stopAnimations();
@@ -399,7 +376,6 @@ function PanPlane({
       if (elapsed > 0) {
         const velocityX = ((moveEvent.clientX - state.lastX) / elapsed) * 1000;
         const velocityY = ((moveEvent.clientY - state.lastY) / elapsed) * 1000;
-        // Smooth the fling, but drop momentum if the pointer paused.
         const blend = elapsed > 64 ? 1 : 0.35;
         state.velocityX += (velocityX - state.velocityX) * blend;
         state.velocityY += (velocityY - state.velocityY) * blend;
@@ -479,13 +455,7 @@ function PanPlane({
 
   const handleFocus = (event: React.FocusEvent<HTMLElement>) => {
     const target = event.target;
-    // A mouse drag focuses the card it started on. Only keyboard focus should
-    // hold the drift, otherwise one drag would stop the motion for good.
     setFocused(target instanceof Element && target.matches(":focus-visible"));
-
-    // Tabbing to a card outside the window makes the browser scroll the window
-    // itself. Fold that scroll into the plane offset, so the transform stays in
-    // charge and the next wrap starts from the right place.
     const viewport = regionRef.current?.parentElement;
     if (viewport && (viewport.scrollLeft || viewport.scrollTop)) {
       const scrolledX = viewport.scrollLeft;
@@ -501,8 +471,6 @@ function PanPlane({
       target.getAttribute("aria-hidden") !== "true"
     ) {
       cardFocusRef.current = true;
-      // Measure on the next frame: the fold above only lands in the DOM then,
-      // and measuring now reads the old geometry and pans the card back out.
       requestAnimationFrame(() => {
         if (document.activeElement === target) bringIntoView(target);
       });
@@ -521,7 +489,6 @@ function PanPlane({
     <section
       ref={regionRef}
       aria-label="Project gallery"
-      aria-describedby="work-gallery-help"
       // biome-ignore lint/a11y/noNoninteractiveTabindex: focusable so keyboard users can pan with the arrow keys
       tabIndex={0}
       onKeyDown={handleKeyDown}
@@ -557,20 +524,12 @@ function PanPlane({
                 style={{ width: tileWidth, height: tileHeight }}
                 className="relative"
               >
-                {/* Only 14 unique files, so load them all rather than letting
-                    cards pop in as they drift into the window. */}
                 <WorkTile project={tile.project} clone={tile.clone} eager />
               </div>
             ))}
           </div>
         ))}
       </motion.div>
-
-      <p id="work-gallery-help" className="sr-only">
-        An automatically panning gallery. Drag to pan it yourself, use the arrow
-        keys, or pause the motion with the auto-pan button. Tab through the
-        projects and press Enter to open one.
-      </p>
 
       <span
         aria-hidden="true"

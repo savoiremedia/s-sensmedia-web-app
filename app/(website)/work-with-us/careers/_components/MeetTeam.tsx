@@ -20,7 +20,7 @@ export default function MeetTeam() {
           </p>
         </div>
 
-        <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-4xl border border-border bg-muted sm:aspect-[16/9] lg:aspect-[21/9]">
+        <div className="relative mt-10 aspect-16/10 overflow-hidden rounded-4xl border border-border bg-muted sm:aspect-[16/9] lg:aspect-[21/9]">
           <Image
             src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1800&q=75"
             alt="The S-Sense Media team collaborating around a desk in the studio"
@@ -28,7 +28,6 @@ export default function MeetTeam() {
             sizes="(max-width: 768px) 100vw, 90vw"
             className="object-cover"
           />
-          {/* Subtle scrim so the photo sits calmly against the page */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-linear-to-t from-foreground/10 to-transparent"

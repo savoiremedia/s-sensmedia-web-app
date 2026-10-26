@@ -59,8 +59,8 @@ export default function OpenPositions() {
                 </p>
                 <Button
                   type="button"
-                  variant="outline"
-                  className="mt-6 self-start"
+                  
+                  className="mt-6 self-start cursor-pointer"
                   onClick={() => handleApply(job)}
                 >
                   Apply for this role

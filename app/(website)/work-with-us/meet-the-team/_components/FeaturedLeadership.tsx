@@ -26,7 +26,7 @@ export default function FeaturedLeadership() {
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div
                     aria-hidden="true"
-                    className="absolute top-16 sm:right-20 sm:bottom-32 size-64 rounded-[60%_40%_55%_45%/55%_45%_60%_40%] bg-foreground/90 blur-[0.5px] md:size-72"
+                    className="absolute top-16 md:top-32 sm:right-20 sm:bottom-32 size-64 rounded-[60%_40%_55%_45%/55%_45%_60%_40%] bg-foreground/90 blur-[0.5px] md:size-72"
                   />
                   <span className="relative text-[7rem] leading-none font-black text-background md:text-[8.5rem]">
                     {initials}
