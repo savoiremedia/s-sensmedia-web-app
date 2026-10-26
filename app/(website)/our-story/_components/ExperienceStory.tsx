@@ -11,12 +11,7 @@ import { cn } from "@/lib/utils";
 import { DoodleLayer, PlusGrid, Sparkle } from "../../_components/Doodles";
 import CountUp from "../../_components/CountUp";
 
-/**
- * "How we got here" + the stats break, built to pixelfrog's /about
- * moment: a cream full-bleed band where the four stats are vivid
- * sticker-style cards with giant count-up numbers, straightening on
- * hover. Fixed ink per card colour, so it is safe in any mode.
- */
+
 
 const STAT_CARDS = [
   { card: "bg-primary", ink: "text-primary-foreground", rotate: "-rotate-2" },

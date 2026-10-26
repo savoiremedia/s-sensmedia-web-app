@@ -39,7 +39,7 @@ function Pillar({
   return (
     <figure
       className={cn(
-        "motion-safe:hover:rotate-0 hover:skew-6 mx-auto max-w-2xl rounded-[1.75rem] p-8 shadow-2xl transition-transform duration-300 ease-out md:p-10",
+        "motion-safe:hover:rotate-0 hover:skew-3 mx-auto max-w-2xl rounded-[1.75rem] p-8 shadow-2xl transition-transform duration-300 ease-out md:p-10",
         style.card,
         style.rotate,
       )}

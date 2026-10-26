@@ -1,23 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import RollingText from "@/components/RollingText";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { OPEN_POSITIONS } from "@/lib/constant/careers";
 import { cn } from "@/lib/utils";
 import { DoodleLayer, PlusGrid, Sparkle } from "./Doodles";
-
-/**
- * Open-positions teaser, built to pixelfrog's sun-yellow band treatment:
- * full-bleed vivid yellow with navy ink, the featured roles as rotated
- * white sticker cards with fixed-ink department chips, and a rotated
- * location tag. Straightens on hover, inks are fixed per colour so it
- * is safe in any mode. Sits between two white sections, so the band
- * carries the rhythm flip.
- */
 
 const FEATURED_ROLES = OPEN_POSITIONS.slice(0, 3);
 
@@ -27,11 +15,7 @@ const DEPARTMENT_CHIP: Record<string, string> = {
   Technology: "bg-[#132B3F] text-[#FFF4DE]",
 };
 
-const CARD_ROTATIONS = [
-  "md:-rotate-2",
-  "md:rotate-1.5",
-  "md:-rotate-1",
-];
+const CARD_ROTATIONS = ["md:-rotate-2", "md:rotate-1.5", "md:-rotate-1"];
 
 export default function HiringTeaser() {
   return (
@@ -89,7 +73,6 @@ export default function HiringTeaser() {
           </ScrollStaggerItem>
         </ScrollStagger>
 
-        {/* Featured roles as a hand of dealt sticker cards */}
         <ScrollStagger gap={0.12}>
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
             {FEATURED_ROLES.map((role, index) => (
@@ -124,9 +107,12 @@ export default function HiringTeaser() {
                   </div>
                   <p className="flex items-center justify-between border-t border-[#132B3F]/10 pt-4 text-xs font-semibold tracking-wide text-[#132B3F]/80 uppercase">
                     <span>{`${role.experience} · ${role.location.split(",")[0]}`}</span>
-                    <span className="flex size-9 items-center justify-center rounded-full bg-[#FFD84D] text-[#132B3F] shadow-sm transition-transform duration-300 ease-out group-hover:rotate-45 motion-reduce:transition-none">
+                    <Link
+                      href="/work-with-us/careers"
+                      className="flex size-9 items-center cursor-pointer justify-center rounded-full bg-[#FFD84D] text-[#132B3F] shadow-sm transition-transform duration-300 ease-out group-hover:rotate-45 motion-reduce:transition-none"
+                    >
                       <ArrowUpRight aria-hidden="true" className="size-4" />
-                    </span>
+                    </Link>
                   </p>
                 </li>
               </ScrollStaggerItem>

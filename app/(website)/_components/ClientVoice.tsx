@@ -64,17 +64,9 @@ export default function ClientVoice() {
           </ScrollShape>
         </DoodleLayer>
 
-        {/* Giant "trusted by" headline, visonaria-style */}
         <Reveal y={20}>
           <div className="relative max-w-3xl">
-            <p
-              className={cn(
-                "text-xs font-semibold tracking-[0.22em] uppercase opacity-70",
-                CREAM.ink,
-              )}
-            >
-              Testimonials
-            </p>
+          
             <h2
               className={cn(
                 "mt-2 text-[clamp(2.5rem,7vw,5.25rem)] leading-[0.95] font-black tracking-tight uppercase",

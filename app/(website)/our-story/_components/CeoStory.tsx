@@ -64,7 +64,7 @@ export default function CeoStory() {
             <p className="text-xs font-semibold tracking-[0.22em] text-primary uppercase">
               From the founder
             </p>
-            <blockquote className="mt-4 flex items-start gap-3 text-[clamp(1.3rem,2.6vw,2rem)] leading-[1.25] font-black tracking-tight text-[#FF8A5C] uppercase">
+            <blockquote className="mt-4 flex items-start gap-3 text-[clamp(1.3rem,2.6vw,2rem)] leading-tight font-black tracking-tight text-[#FF8A5C] uppercase">
               
                &ldquo;
               {opening}
