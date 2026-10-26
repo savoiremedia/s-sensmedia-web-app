@@ -28,3 +28,23 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+<!-- BEGIN:project-design-notes (user-written, keep) -->
+
+## Animation & design references (user-approved, apply project-wide)
+
+For any animation or visual design work on this site, always use these two
+Framer templates as the reference standard:
+
+- https://pixelfrog.framer.website/
+- https://visonaria.framer.website/
+
+Match their motion language: ~50px slide-up + fade reveals, pinned equal-and-opposite
+sections that SETTLE into a readable side-by-side layout (no fly-through), rotated
+marquee ribbons, rotated sticker cards on deep color bands, scroll-linked rotating
+decorative shapes, time-driven marquees, and per-word rolling-text hovers. Keep
+`prefers-reduced-motion` respected everywhere. Shared components in `components/`
+(`ScrollReveal`, `SplitScroll`, `ParallaxImage`, `CrossedRibbons`, `RollingText`,
+`ScrollShape`, `Reveal`, `MediaParallax*`) embody these specs — prefer reusing them.
+
+<!-- END:project-design-notes -->

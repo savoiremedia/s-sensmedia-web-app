@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import ScrollReveal from "@/components/ScrollReveal";
 import {
   Accordion,
   AccordionContent,
@@ -23,13 +24,13 @@ export default function CommonQuestions() {
           <h2 className="max-w-xl text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight font-semibold tracking-tight">
             Questions, answered.
           </h2>
-          <p className="max-w-[42ch] text-muted-foreground">
+          <p className="max-w-lg text-muted-foreground">
             The ones we hear most, before the first call.
           </p>
         </div>
       </Reveal>
 
-      <Reveal delay={0.08}>
+      <ScrollReveal y={40} delay={0.08}>
         <div className="mt-10 md:mt-12">
           <Accordion className="border-t border-border">
             {HOME_FAQS.map(({ question, answer }, index) => (
@@ -56,9 +57,9 @@ export default function CommonQuestions() {
             ))}
           </Accordion>
         </div>
-      </Reveal>
+      </ScrollReveal>
 
-      <Reveal>
+      <ScrollReveal>
         <p className="mt-8 text-sm text-muted-foreground">
           Something else on your mind?{" "}
           <Link
@@ -69,7 +70,7 @@ export default function CommonQuestions() {
           </Link>{" "}
           and we&rsquo;ll answer directly.
         </p>
-      </Reveal>
+      </ScrollReveal>
     </section>
   );
 }

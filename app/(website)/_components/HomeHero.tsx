@@ -3,8 +3,11 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useRef, useState, type ReactNode } from "react";
+import RollingText from "@/components/RollingText";
+import ScrollShape from "@/components/ScrollShape";
+import { SCROLL_EASE } from "@/components/ScrollReveal";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import { buttonVariants } from "@/components/ui/button";
 import { getProject } from "@/lib/constant/portfolio";
@@ -13,11 +16,33 @@ import { DoodleLayer, Halftone, Orbit, PlusGrid, Sparkle } from "./Doodles";
 
 const TILE_PROJECT = getProject("urban-tadka-influencers");
 
+const HERO_LINE = {
+  hidden: { opacity: 0, y: 56 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.9, ease: SCROLL_EASE },
+  },
+};
+
 export default function HomeHero() {
   const [headlineActive, setHeadlineActive] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  // The hero content slides up and fades a touch faster than the scroll
+  // while the section leaves (the reference templates' hero treatment).
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35]);
 
   return (
-    <section className="relative isolate overflow-hidden px-2 pt-6 pb-14 md:px-6 md:pt-10 md:pb-20">
+    <section
+      ref={sectionRef}
+      className="relative isolate overflow-hidden px-2 pt-6 pb-14 md:px-6 md:pt-10 md:pb-20"
+    >
       <HeroBackdrop accent />
 
       <div
@@ -29,26 +54,44 @@ export default function HomeHero() {
         className="pointer-events-none absolute -right-32 -bottom-40 -z-10 size-96 rounded-full bg-primary/10 blur-3xl"
       />
 
-      <div className="relative mx-auto flex max-w-6xl flex-col items-center text-center">
-        <p className="text-xs font-semibold tracking-[0.22em] text-primary uppercase sm:text-sm">
+      <motion.div
+        className="relative mx-auto flex max-w-6xl flex-col items-center text-center"
+        style={{ y: reduced ? 0 : contentY, opacity: reduced ? 1 : contentOpacity }}
+      >
+        <motion.p
+          variants={HERO_LINE}
+          initial="hidden"
+          animate="show"
+          className="text-xs font-semibold tracking-[0.22em] text-primary uppercase sm:text-sm"
+        >
           Digital marketing Agency - Mumbai
-        </p>
+        </motion.p>
 
         <DoodleLayer className="z-10">
-          <Sparkle className="hero-sticker absolute top-[2%] left-[6%] size-5 text-primary/70 md:size-7" />
-          <Sparkle
-            className="hero-sticker absolute top-[10%] right-[9%] size-3 text-foreground/40 md:size-5"
-            style={{ animationDelay: "1.2s" }}
-          />
-          <Orbit className="absolute top-[-6%] left-[-7%] size-32 text-primary/30 md:size-44" />
-          <PlusGrid className="absolute right-[3%] bottom-[10%] size-14 text-foreground/20 md:size-20" />
-          <Halftone className="absolute bottom-[2%] left-[4%] size-14 text-primary/20 md:size-20" />
+          <ScrollShape rotate={-48} drift={0.16} className="absolute top-[2%] left-[6%] size-5 text-primary/70 md:size-7">
+            <Sparkle className="hero-sticker size-full" />
+          </ScrollShape>
+          <ScrollShape rotate={36} drift={-0.1} className="absolute top-[10%] right-[9%] size-3 text-foreground/40 md:size-5">
+            <Sparkle className="hero-sticker size-full" style={{ animationDelay: "1.2s" }} />
+          </ScrollShape>
+          <ScrollShape rotate={-64} drift={0.12} className="absolute top-[-6%] left-[-7%] size-32 text-primary/30 md:size-44">
+            <Orbit className="size-full" />
+          </ScrollShape>
+          <ScrollShape rotate={44} drift={-0.14} className="absolute right-[3%] bottom-[10%] size-14 text-foreground/20 md:size-20">
+            <PlusGrid className="size-full" />
+          </ScrollShape>
+          <ScrollShape rotate={30} drift={0.1} className="absolute bottom-[2%] left-[4%] size-14 text-primary/20 md:size-20">
+            <Halftone className="size-full" />
+          </ScrollShape>
         </DoodleLayer>
 
-        <div
+        <motion.div
           className="relative mt-8 w-full"
           onMouseEnter={() => setHeadlineActive(true)}
           onMouseLeave={() => setHeadlineActive(false)}
+          initial="hidden"
+          animate="show"
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.25 } } }}
         >
           <Sticker
             nearClass="top-[14%] left-[10%] -rotate-20"
@@ -79,11 +122,16 @@ export default function HomeHero() {
           </Sticker>
 
           <h1 className="text-[clamp(2.5rem,8.6vw,6.5rem)] leading-[0.92] font-black tracking-tighter uppercase text-balance">
-            <span className="block">Transforming</span>
-            <span className="block">
+            <motion.span variants={HERO_LINE} className="block">
+              Transforming
+            </motion.span>
+            <motion.span variants={HERO_LINE} className="block">
               <span className="text-primary">Ideas</span> into real world
-            </span>
-            <span className="mt-3 flex items-center justify-center gap-4 md:gap-6">
+            </motion.span>
+            <motion.span
+              variants={HERO_LINE}
+              className="mt-3 flex items-center justify-center gap-4 md:gap-6"
+            >
               {TILE_PROJECT ? (
                 <Link
                   href={`/portfolio/case-studies/${TILE_PROJECT.slug}`}
@@ -124,17 +172,29 @@ export default function HomeHero() {
                   />
                 </svg>
               </span>
-            </span>
+            </motion.span>
           </h1>
-        </div>
+        </motion.div>
 
-        <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <motion.p
+          variants={HERO_LINE}
+          initial="hidden"
+          animate="show"
+          transition={{ ...HERO_LINE.show.transition, delay: 0.55 }}
+          className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+        >
           S-Sense Media is a creative and marketing studio in Mumbai. We build
           the brand, run the campaigns behind it, and design the website it
           lives in - one team for the whole journey.
-        </p>
+        </motion.p>
 
-        <div className="mt-10 inline-flex rounded-full p-2 ring-1 ring-foreground/10">
+        <motion.div
+          variants={HERO_LINE}
+          initial="hidden"
+          animate="show"
+          transition={{ ...HERO_LINE.show.transition, delay: 0.68 }}
+          className="mt-10 inline-flex rounded-full p-2 ring-1 ring-foreground/10"
+        >
           <Link
             href="/contact-us"
             className={cn(
@@ -145,19 +205,26 @@ export default function HomeHero() {
             Book a call
             <ArrowRight className="size-4 sm:size-5" />
           </Link>
-        </div>
+        </motion.div>
 
-        <Link
-          href="/portfolio/case-studies"
-          className="group mt-6 inline-flex items-center gap-2 text-sm font-medium"
+        <motion.div
+          variants={HERO_LINE}
+          initial="hidden"
+          animate="show"
+          transition={{ ...HERO_LINE.show.transition, delay: 0.8 }}
         >
-          See the work behind it
-          <ArrowUpRight
-            aria-hidden="true"
-            className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
-          />
-        </Link>
-      </div>
+          <Link
+            href="/portfolio/case-studies"
+            className="group mt-6 inline-flex items-center gap-2 text-sm font-medium"
+          >
+            <RollingText>See the work behind it</RollingText>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+            />
+          </Link>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

@@ -1,56 +1,73 @@
 "use client";
 
-import Autoplay from "embla-carousel-autoplay";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Star } from "lucide-react";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import Reveal from "@/components/Reveal";
-import { Button } from "@/components/ui/button";
 import {
-  Carousel,
-  type CarouselApi,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
-import { BRAND_NAMES, TESTIMONIALS } from "@/lib/constant/story";
+  ScrollStagger,
+} from "@/components/ScrollReveal";
+import ScrollShape from "@/components/ScrollShape";
+import {
+  BRAND_NAMES,
+  STORY_STATS,
+  TESTIMONIALS,
+} from "@/lib/constant/story";
 import { cn } from "@/lib/utils";
 import { DoodleLayer, PlusGrid, Sparkle } from "./Doodles";
 
-const QUOTE_MS = 4000;
+/**
+ * Review section restyled after the visonaria /about treatment measured
+ * on the reference site: a cream band, a giant uppercase "trusted by"
+ * headline, and a fanned hand of yellow/white review cards that "deal"
+ * into place once (staggered spring from an over-rotated position) and
+ * then sit still. No carousel - every quote is on the table.
+ */
+
+const CREAM = { band: "bg-[#FFF4DE]", ink: "text-[#132B3F]" };
+const CARD_YELLOW = "bg-[#FFD84D] text-[#132B3F]";
+const CARD_WHITE = "bg-white text-foreground";
+
+/** Resting tilts per card position (md+ only, via CSS `rotate` so it
+ * composes with framer-motion's animated transform without doubling). */
+const RESTING_TILT = [
+  "md:-rotate-8 md:z-0",
+  "md:rotate-2 md:z-10 md:-mx-8 md:translate-y-3",
+  "md:rotate-9 md:z-0",
+];
+
+/** Extra starting rotation while the card "deals in", per position. */
+const ENTRY_TILT = [-18, 12, 20];
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((part) => part[0])
+    .join("");
 
 export default function ClientVoice() {
-  const [api, setApi] = useState<CarouselApi>();
-  const [index, setIndex] = useState(0);
+  const reduced = useReducedMotion();
   const count = TESTIMONIALS.length;
+  const projectStat =
+    STORY_STATS.find((stat) => /project/i.test(stat.label))?.value ?? "120+";
 
-  const autoplay = useRef(
-    Autoplay({
-      delay: QUOTE_MS,
-      stopOnInteraction: false,
-      stopOnMouseEnter: true,
-      stopOnFocusIn: true,
-      playOnInit:
-        typeof window === "undefined" ||
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    }),
-  ).current;
-
-  // Keep active index in sync on scroll and on re-init
-  useEffect(() => {
-    if (!api) return;
-    const onSelect = () => setIndex(api.selectedScrollSnap());
-    api.on("select", onSelect);
-    api.on("reInit", onSelect);
-    onSelect();
-    return () => {
-      api.off("select", onSelect);
-      api.off("reInit", onSelect);
-    };
-  }, [api]);
+  const cardVariants = (index: number): Variants => ({
+    hidden: reduced
+      ? { opacity: 0 }
+      : { opacity: 0, y: 60, rotate: ENTRY_TILT[index % ENTRY_TILT.length] },
+    show: reduced
+      ? { opacity: 1, transition: { duration: 0 } }
+      : {
+          opacity: 1,
+          y: 0,
+          rotate: 0,
+          transition: { type: "spring", stiffness: 120, damping: 14 },
+        },
+  });
 
   const names = BRAND_NAMES.map((name) => (
     <li
       key={name}
-      className="font-medium tracking-tight text-muted-foreground/60"
+      className="font-medium tracking-tight text-[#132B3F]/50"
     >
       {name}
     </li>
@@ -58,147 +75,148 @@ export default function ClientVoice() {
 
   return (
     <section
-      className="relative border-t py-16 md:px-10 md:py-20"
+      className="relative border-t py-16 md:px-4 md:py-20"
       aria-label="Client testimonials"
     >
-      <DoodleLayer>
-        <Sparkle className="doodle-drift absolute top-6 right-4 hidden size-5 text-primary/40 md:block" />
-        <Sparkle
-          className="doodle-drift absolute bottom-28 left-6 hidden size-4 text-foreground/20 lg:block"
-          style={{ animationDelay: "2.2s" }}
-        />
-        <PlusGrid className="absolute bottom-4 right-0 hidden size-14 text-primary/15 lg:block" />
-      </DoodleLayer>
-      <Carousel
-        setApi={setApi}
-        plugins={[autoplay]}
-        opts={{
-          align: "center",
-          loop: true,
-        }}
-        className="w-full"
+      <div
+        className={cn(
+          "relative overflow-hidden rounded-4xl px-6 py-14 md:px-10 md:py-20",
+          CREAM.band,
+        )}
       >
+        <DoodleLayer>
+          <PlusGrid className="absolute bottom-8 right-4 hidden size-14 text-[#132B3F]/10 lg:block" />
+          <ScrollShape
+            rotate={40}
+            drift={0.05}
+            className="absolute top-8 right-[12%] hidden size-5 text-[#132B3F]/25 md:block"
+          >
+            <Sparkle className="doodle-drift size-full" />
+          </ScrollShape>
+          <ScrollShape
+            rotate={-34}
+            drift={-0.07}
+            className="absolute bottom-24 left-6 hidden size-4 text-[#132B3F]/20 lg:block"
+          >
+            <Sparkle className="doodle-drift size-full" />
+          </ScrollShape>
+        </DoodleLayer>
+
+        {/* Giant "trusted by" headline, visonaria-style */}
         <Reveal y={20}>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Testimonials
-              </p>
-              <h2 className="mt-1 text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight font-semibold tracking-tight">
-                In their words.
-              </h2>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <p
-                aria-hidden="true"
-                className="mr-1 text-sm tabular-nums text-muted-foreground"
-              >
-                <span className="font-semibold text-foreground">
-                  {String(index + 1).padStart(2, "0")}
-                </span>{" "}
-                / {String(count).padStart(2, "0")}
-              </p>
-
-              <div className="flex items-center gap-1.5">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="size-9 rounded-full hover:bg-accent cursor-pointer"
-                  onClick={() => api?.scrollPrev()}
-                  aria-label="Previous testimonial"
-                >
-                  <ChevronLeftIcon className="size-4" />
-                </Button>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="size-9 rounded-full hover:bg-accent cursor-pointer"
-                  onClick={() => api?.scrollNext()}
-                  aria-label="Next testimonial"
-                >
-                  <ChevronRightIcon className="size-4" />
-                </Button>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <div className="mt-10 md:mt-14">
-            <CarouselContent>
-              {TESTIMONIALS.map(({ quote, name, role }) => {
-                const initials = name
-                  .split(" ")
-                  .map((part) => part[0])
-                  .join("");
-
-                return (
-                  <CarouselItem key={name} className="basis-full">
-                    <div className="mx-auto flex max-w-3xl flex-col items-center text-center px-4 py-2">
-                      <blockquote className="min-h-28 md:min-h-32 flex items-center justify-center text-[clamp(1.35rem,2.8vw,2.15rem)] leading-snug font-normal tracking-tight text-foreground">
-                        &ldquo;{quote}&rdquo;
-                      </blockquote>
-
-                      <figcaption className="mt-8 flex flex-col items-center gap-3">
-                        <div
-                          aria-hidden="true"
-                          className="flex size-10 shrink-0 items-center justify-center rounded-2xl border border-border bg-muted font-semibold text-sm tracking-tight text-foreground"
-                        >
-                          {initials}
-                        </div>
-                        <div>
-                          <cite className="not-italic block font-semibold text-base text-foreground">
-                            {name}
-                          </cite>
-                          <span className="block text-sm text-muted-foreground mt-0.5">
-                            {role}
-                          </span>
-                        </div>
-                      </figcaption>
-                    </div>
-                  </CarouselItem>
-                );
-              })}
-            </CarouselContent>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <div className="mt-8 flex items-center justify-center gap-2">
-            {TESTIMONIALS.map((item, i) => (
-              <button
-                key={item.name}
-                type="button"
-                onClick={() => api?.scrollTo(i)}
-                aria-label={`Go to testimonial ${i + 1} (${item.name})`}
-                className={cn(
-                  "h-1.5 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  index === i
-                    ? "w-8 bg-foreground"
-                    : "w-2 bg-muted-foreground/25 hover:bg-muted-foreground/50",
-                )}
-              />
-            ))}
-          </div>
-        </Reveal>
-      </Carousel>
-
-      <Reveal>
-        <div className="group mt-14 overflow-hidden text-base md:text-lg mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <div className="flex w-max animate-[brand-marquee_40s_linear_infinite] group-hover:paused motion-reduce:animate-none">
-            <ul className="flex shrink-0 items-center gap-10 pr-10 md:gap-14 md:pr-14">
-              {names}
-            </ul>
-            <ul
-              aria-hidden="true"
-              className="flex shrink-0 items-center gap-10 pr-10 md:gap-14 md:pr-14"
+          <div className="relative max-w-3xl">
+            <p
+              className={cn(
+                "text-xs font-semibold tracking-[0.22em] uppercase opacity-70",
+                CREAM.ink,
+              )}
             >
-              {names}
-            </ul>
+              Testimonials
+            </p>
+            <h2
+              className={cn(
+                "mt-2 text-[clamp(2.5rem,7vw,5.25rem)] leading-[0.95] font-black tracking-tight uppercase",
+                CREAM.ink,
+              )}
+            >
+              <span className="block">Trusted by</span>
+              <span className="block">
+                {projectStat} brands
+              </span>
+            </h2>
           </div>
-        </div>
-      </Reveal>
+        </Reveal>
+
+        {/* Fanned hand of review cards - dealt in once, then sit still */}
+        <ScrollStagger className="mt-10 md:mt-16">
+          <ul className="flex flex-col items-stretch gap-5 md:flex-row md:items-center md:justify-center">
+            {TESTIMONIALS.map((testimonial, index) => (
+              <motion.li
+                key={testimonial.name}
+                variants={cardVariants(index)}
+                className="mx-auto w-full max-w-md md:mx-0 md:w-[23rem]"
+              >
+                <figure
+                  className={cn(
+                    "group flex h-full flex-col rounded-3xl p-6 shadow-xl transition-transform duration-300 ease-out motion-safe:hover:shadow-2xl md:p-7",
+                    index % 2 === 0 ? CARD_YELLOW : CARD_WHITE,
+                    RESTING_TILT[index % RESTING_TILT.length],
+                    "md:hover:rotate-0",
+                  )}
+                >
+                  <div
+                    aria-label="Rated 5 out of 5"
+                    className={cn(
+                      "flex gap-1",
+                      index % 2 === 0
+                        ? "text-[#132B3F]"
+                        : "text-[#132B3F]",
+                    )}
+                  >
+                    {Array.from({ length: 5 }).map((_, star) => (
+                      <Star
+                        key={star}
+                        aria-hidden="true"
+                        className="size-5 fill-current"
+                      />
+                    ))}
+                  </div>
+
+                  <blockquote className="mt-4 flex-1 text-[0.95rem] leading-relaxed font-medium md:text-base">
+                    &ldquo;{testimonial.quote}&rdquo;
+                  </blockquote>
+
+                  <figcaption className="mt-6 flex items-center gap-3">
+                    <span
+                      className={cn(
+                        "flex size-11 shrink-0 items-center justify-center rounded-full text-sm font-bold tracking-tight",
+                        index % 2 === 0
+                          ? "bg-white text-[#132B3F]"
+                          : "bg-[#132B3F] text-white",
+                      )}
+                      aria-hidden="true"
+                    >
+                      {initials(testimonial.name)}
+                    </span>
+                    <span className="min-w-0">
+                      <cite
+                        className={cn(
+                          "block text-base font-extrabold tracking-wide uppercase",
+                          index % 2 === 0
+                            ? "text-[#132B3F]"
+                            : "text-foreground",
+                        )}
+                      >
+                        {testimonial.name}
+                      </cite>
+                      <span className="mt-0.5 block text-sm opacity-75">
+                        {testimonial.role}
+                      </span>
+                    </span>
+                  </figcaption>
+                </figure>
+              </motion.li>
+            ))}
+          </ul>
+        </ScrollStagger>
+
+        {/* Brand marquee, kept inside the cream band */}
+        <Reveal>
+          <div className="group mt-12 overflow-hidden text-base mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] md:text-lg">
+            <div className="flex w-max animate-[brand-marquee_40s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+              <ul className="flex shrink-0 items-center gap-10 pr-10 md:gap-14 md:pr-14">
+                {names}
+              </ul>
+              <ul
+                aria-hidden="true"
+                className="flex shrink-0 items-center gap-10 pr-10 md:gap-14 md:pr-14"
+              >
+                {names}
+              </ul>
+            </div>
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }

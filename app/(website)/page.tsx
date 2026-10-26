@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CrossedRibbons from "@/components/CrossedRibbons";
 import CtaBand from "@/components/CtaBand";
 import ClientVoice from "./_components/ClientVoice";
 import CommonQuestions from "./_components/CommonQuestions";
@@ -7,6 +8,7 @@ import HiringTeaser from "./_components/HiringTeaser";
 import HomeHero from "./_components/HomeHero";
 import HowWeWork from "./_components/HowWeWork";
 import LatestThinking from "./_components/LatestThinking";
+import ParallaxBreak from "./_components/ParallaxBreak";
 import ReferBand from "./_components/ReferBand";
 import SelectedWork from "./_components/SelectedWork";
 import StatsBand from "./_components/StatsBand";
@@ -22,10 +24,12 @@ export default function Home() {
   return (
     <>
       <HomeHero />
+      <CrossedRibbons />
       <StatsBand />
       <SelectedWork />
       <WhyTeamsStay />
       <HowWeWork />
+      <ParallaxBreak />
       <CommonQuestions />
       <ClientVoice />
       <ConsultBooking />
@@ -33,6 +37,7 @@ export default function Home() {
       <HiringTeaser />
       <LatestThinking />
       <CtaBand
+        decor
         heading="Ready to start something?"
         description="Tell us where you want to take the brand - we'll tell you how we'd get there. The first conversation is free."
         primary={{ label: "Send us a message", href: "/contact-us" }}

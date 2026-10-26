@@ -1,5 +1,8 @@
 import Link from "next/link";
+import ScrollShape from "@/components/ScrollShape";
 import Reveal from "@/components/Reveal";
+import RollingText from "@/components/RollingText";
+import { Sparkle } from "@/app/(website)/_components/Doodles";
 import { buttonVariants } from "@/components/ui/button";
 
 type CtaBandAction = {
@@ -12,6 +15,8 @@ type CtaBandProps = {
   description?: string;
   primary: CtaBandAction;
   secondary?: CtaBandAction;
+  /** Adds the scroll-rotating stars (opt-in, used by the home page). */
+  decor?: boolean;
 };
 
 /** The site's navy closing band - the dark moment before the footer. */
@@ -20,10 +25,29 @@ export default function CtaBand({
   description,
   primary,
   secondary,
+  decor = false,
 }: CtaBandProps) {
   return (
     <section className="border-t py-16 md:px-10 md:py-20">
       <div className="relative overflow-hidden rounded-4xl bg-foreground px-6 py-14 text-center md:px-10">
+        {decor ? (
+          <>
+            <ScrollShape
+              rotate={70}
+              drift={0.18}
+              className="absolute top-8 left-8 size-16 text-primary/50 md:size-24"
+            >
+              <Sparkle className="size-full" />
+            </ScrollShape>
+            <ScrollShape
+              rotate={-56}
+              drift={-0.14}
+              className="absolute right-10 bottom-10 size-10 text-background/30 md:size-16"
+            >
+              <Sparkle className="size-full" />
+            </ScrollShape>
+          </>
+        ) : null}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-primary/30 blur-3xl"
@@ -45,7 +69,7 @@ export default function CtaBand({
                 href={primary.href}
                 className={buttonVariants({ variant: "default", size: "lg" })}
               >
-                {primary.label}
+                <RollingText>{primary.label}</RollingText>
               </Link>
               {secondary ? (
                 <Link

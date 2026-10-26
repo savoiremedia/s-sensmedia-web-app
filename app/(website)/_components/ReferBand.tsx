@@ -1,6 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import RollingText from "@/components/RollingText";
+import {
+  ScrollStagger,
+  ScrollStaggerItem,
+} from "@/components/ScrollReveal";
+import ScrollShape from "@/components/ScrollShape";
 import { COMMISSION_LABEL, REFERRAL_STEPS } from "@/lib/constant/refer";
 import { DoodleLayer, Halftone, Sparkle } from "./Doodles";
 import CountUp from "./CountUp";
@@ -13,7 +19,13 @@ export default function ReferBand() {
     >
       <DoodleLayer>
         <Halftone className="doodle-drift absolute top-8 right-2 hidden size-20 text-primary/20 lg:block" />
-        <Sparkle className="doodle-drift absolute top-1/2 right-1/3 hidden size-5 text-primary/45 md:block" />
+        <ScrollShape
+          rotate={40}
+          drift={0.05}
+          className="absolute top-1/2 right-1/3 hidden size-5 text-primary/45 md:block"
+        >
+          <Sparkle className="doodle-drift size-full" />
+        </ScrollShape>
         <Sparkle
           className="doodle-drift absolute bottom-12 left-1/4 hidden size-3 text-foreground/25 lg:block"
           style={{ animationDelay: "1.6s" }}
@@ -31,26 +43,28 @@ export default function ReferBand() {
         </div>
       </Reveal>
 
-      <Reveal delay={0.08}>
-        <ol className="mt-10 grid gap-x-12 gap-y-8 md:mt-12 md:grid-cols-3">
+      <ScrollStagger className="mt-10 md:mt-12">
+        <ol className="grid gap-x-12 gap-y-8 md:grid-cols-3">
           {REFERRAL_STEPS.map((step, index) => (
-            <li key={step.title} className="border-t border-border pt-5">
-              <p
-                aria-hidden="true"
-                className="text-sm tabular-nums text-muted-foreground/70"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-3 text-lg font-semibold tracking-tight">
-                {step.title}
-              </h3>
-              <p className="mt-2 max-w-xl leading-relaxed text-muted-foreground">
-                {step.description}
-              </p>
+            <li key={step.title}>
+              <ScrollStaggerItem className="border-t border-border pt-5">
+                <p
+                  aria-hidden="true"
+                  className="text-sm tabular-nums text-muted-foreground/70"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-3 text-lg font-semibold tracking-tight">
+                  {step.title}
+                </h3>
+                <p className="mt-2 max-w-xl leading-relaxed text-muted-foreground">
+                  {step.description}
+                </p>
+              </ScrollStaggerItem>
             </li>
           ))}
         </ol>
-      </Reveal>
+      </ScrollStagger>
 
       <Reveal>
         <div className="mt-8">
@@ -58,7 +72,9 @@ export default function ReferBand() {
             href="/work-with-us/refer-&-earn"
             className="group inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
           >
-            How the referral programme works
+            <RollingText className="w-auto">
+              How the referral programme works
+            </RollingText>
             <ArrowRight
               aria-hidden="true"
               className="size-4 transition-transform "
