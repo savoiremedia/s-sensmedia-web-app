@@ -70,7 +70,7 @@ export default function MissionVision() {
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 opacity-90"
+        className="absolute inset-0 "
         style={{
           backgroundImage: `url(${STORY_MEDIA.pattern})`,
           backgroundRepeat: "repeat",

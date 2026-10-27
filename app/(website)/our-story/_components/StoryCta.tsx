@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Send } from "lucide-react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
@@ -59,7 +59,7 @@ export default function StoryCta() {
                 href="/contact-us"
                 className={buttonVariants({ variant: "default", size: "lg" })}
               >
-                Send us a message
+                Send us a message <Send />
               </Link>
               <Link
                 href="/portfolio/case-studies"
@@ -73,7 +73,6 @@ export default function StoryCta() {
           </ScrollStaggerItem>
         </ScrollStagger>
 
-        {/* Rotated sticker chips, pixelfrog-style */}
         <Reveal y={24} className="absolute top-24 left-[8%] hidden lg:block">
           <span
             className={cn(

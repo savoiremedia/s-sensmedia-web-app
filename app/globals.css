@@ -141,7 +141,6 @@
   }
 }
 
-
 @keyframes brand-marquee {
   from {
     transform: translateX(0);
@@ -171,7 +170,6 @@
   --dot-color: color-mix(in oklab, var(--background) 45%, transparent);
 }
 
-
 @keyframes hero-float {
   0%,
   100% {
@@ -186,7 +184,6 @@
 .hero-sticker {
   animation: hero-float 6s ease-in-out infinite;
 }
-
 
 @keyframes doodle-drift {
   0%,
@@ -217,7 +214,6 @@
   );
 }
 
-
 .hero-dots--fade {
   -webkit-mask-image: radial-gradient(
     ellipse 95% 90% at 72% 0%,
@@ -230,7 +226,6 @@
     transparent 80%
   );
 }
-
 
 @keyframes marquee-left {
   from {

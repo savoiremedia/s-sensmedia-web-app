@@ -15,9 +15,9 @@ import CountUp from "../../_components/CountUp";
 
 const STAT_CARDS = [
   { card: "bg-primary", ink: "text-primary-foreground", rotate: "-rotate-2" },
-  { card: "bg-[#FFD84D]", ink: "text-[#132B3F]", rotate: "rotate-1.5" },
+  { card: "bg-[#FFD84D]", ink: "text-[#132B3F]", rotate: "rotate-2" },
   { card: "bg-[#FF8A5C]", ink: "text-white", rotate: "rotate-1" },
-  { card: "bg-[#FFF0D1]", ink: "text-[#132B3F]", rotate: "-rotate-1.5" },
+  { card: "bg-[#FFF0D1]", ink: "text-[#132B3F]", rotate: "-rotate-1" },
 ];
 
 export default function ExperienceStory() {
@@ -50,7 +50,7 @@ export default function ExperienceStory() {
             <ScrollStaggerItem key={paragraph.slice(0, 40)}>
               <p
                 className={cn(
-                  "max-w-[65ch] leading-relaxed",
+                  "max-w-xl leading-relaxed",
                   index === 0
                     ? "mt-6 text-lg font-medium text-[#132B3F]"
                     : "mt-5 text-[#132B3F]/75",
@@ -64,7 +64,7 @@ export default function ExperienceStory() {
             <div className="mt-8">
               <Link
                 href="/work-with-us/meet-the-team"
-                className={buttonVariants({ variant: "outline", size: "lg" })}
+                className={buttonVariants({  size: "lg" })}
               >
                 Meet the team <ArrowUpRight />
               </Link>

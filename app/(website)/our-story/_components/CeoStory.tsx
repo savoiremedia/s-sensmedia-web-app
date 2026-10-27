@@ -44,7 +44,7 @@ export default function CeoStory() {
               alt={STORY_MEDIA.founder.alt}
               amount={10}
               sizes="(min-width: 1024px) 30rem, 90vw"
-              className="aspect-4/5 rounded-3xl border-4 border-white shadow-xl"
+              className="aspect-2/2 rounded-3xl border-4 border-white shadow-xl"
             />
             <span
               className="absolute -bottom-6 -left-3 inline-flex -rotate-6 flex-col gap-0.5 bg-[#FF8A5C] px-5 py-3 shadow-lg md:-left-8"
@@ -64,7 +64,7 @@ export default function CeoStory() {
             <p className="text-xs font-semibold tracking-[0.22em] text-primary uppercase">
               From the founder
             </p>
-            <blockquote className="mt-4 flex items-start gap-3 text-[clamp(1.3rem,2.6vw,2rem)] leading-tight font-black tracking-tight text-[#FF8A5C] uppercase">
+            <blockquote className="mt-4 flex items-start gap-3 text-[clamp(1.3rem,2.6vw,1.6rem)] leading-tight font-black tracking-tight text-[#FF8A5C] uppercase">
               
                &ldquo;
               {opening}

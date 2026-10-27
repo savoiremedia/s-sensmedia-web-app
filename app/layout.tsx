@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import InitialLoadingScreen from "@/components/InitialLoadingScreen";
 import SmoothScroll from "@/components/SmoothScroll";
 import { cn } from "@/lib/utils";
 
@@ -26,10 +25,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      // The pre-hydration scroll-lock script in this layout mutates these
-      // two elements (saved attributes and inline overflow styles) before
-      // React can hydrate, so its per-load mismatch warning is expected
-      // noise; suppress it one level, the elements themselves only.
       suppressHydrationWarning
       className={cn(
         "h-full",
@@ -45,24 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         suppressHydrationWarning
         className="min-h-full 2xl:max-w-[1800px] mx-auto flex flex-col"
       >
-        {/* Locks scrolling before hydration: the loading screen is part of the
-            server HTML, so nothing else can seal the page until React runs.
-            InitialLoadingScreen restores the values saved on these attributes. */}
-        <script id="pre-hydration-scroll-lock">
-          {`(function(){
-  var h = document.documentElement;
-  var b = document.body;
-  h.setAttribute("data-prev-overflow", h.style.overflow || "");
-  h.style.overflow = "hidden";
-  h.setAttribute("data-prev-scrollbar-gutter", h.style.scrollbarGutter || "");
-  h.style.scrollbarGutter = "stable";
-  b.setAttribute("data-prev-overflow", b.style.overflow || "");
-  b.style.overflow = "hidden";
-})()`}
-        </script>
-        <SmoothScroll>
-          <InitialLoadingScreen>{children}</InitialLoadingScreen>
-        </SmoothScroll>
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

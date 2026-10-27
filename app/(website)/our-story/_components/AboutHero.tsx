@@ -1,10 +1,8 @@
 import { ArrowUpRight, Send } from "lucide-react";
 import Link from "next/link";
 import HeroBackdrop from "@/components/HeroBackdrop";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import TypingText from "@/components/TypingText";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { buttonVariants } from "@/components/ui/button";
 import { DoodleLayer, Sparkle } from "../../_components/Doodles";
@@ -32,12 +30,14 @@ export default function AboutHero() {
       <ScrollStagger className="relative max-w-5xl">
         <ScrollStaggerItem>
           <h1 className="text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.04] font-semibold tracking-tight">
-            We make brands impossible to ignore.
+            <TypingText speed={0.025}>
+              We make brands impossible to ignore.
+            </TypingText>
           </h1>
         </ScrollStaggerItem>
 
         <ScrollStaggerItem>
-          <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             S-Sense Media is a creative and marketing studio in Mumbai. We build
             brands, run the campaigns behind them, and design the websites they
             live in - one team for the whole journey.

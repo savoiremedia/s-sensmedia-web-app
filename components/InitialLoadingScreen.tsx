@@ -4,12 +4,6 @@ import { useLenis } from "lenis/react";
 import { type ReactNode, useEffect, useLayoutEffect, useState } from "react";
 import LoadingScreen from "@/components/LoadingScreen";
 
-const MINIMUM_LOADING_DURATION = 1500;
-// Hard cap on the screen. The `load` event waits for every subresource on
-// the page (including the loading screen's own logo images), so a single
-// hanging request - mostly seen in dev while assets compile on demand -
-// can otherwise leave the screen covering the page forever.
-const MAXIMUM_LOADING_DURATION = 5000;
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -18,43 +12,65 @@ export default function InitialLoadingScreen({
 }: {
   children: ReactNode;
 }) {
-  const [minimumDurationElapsed, setMinimumDurationElapsed] = useState(false);
-  const [pageLoaded, setPageLoaded] = useState(false);
-  const isLoading = !minimumDurationElapsed || !pageLoaded;
+  const [isLoading, setIsLoading] = useState(true);
+  const [progress, setProgress] = useState(1);
   const lenis = useLenis();
 
   useEffect(() => {
-    const minimumDurationTimeout = window.setTimeout(
-      () => setMinimumDurationElapsed(true),
-      MINIMUM_LOADING_DURATION,
-    );
-    // Belt and braces: the `load` event alone is not reliable enough to gate
-    // the screen on. It may already have fired before this effect ran (the
-    // readyState check covers that), and it can also be missed in edge cases
-    // such as restoring from the back/forward cache, where readystatechange
-    // still reflects "complete". The hard cap above guarantees the screen is
-    // never stuck waiting.
-    const maximumDurationTimeout = window.setTimeout(
-      () => setPageLoaded(true),
-      MAXIMUM_LOADING_DURATION,
-    );
-    const handlePageLoad = () => setPageLoaded(true);
-    const handlePageStateChange = () => {
-      if (document.readyState === "complete") handlePageLoad();
+    let animationFrame = 0;
+    let dismissTimer = 0;
+    let pageLoaded = document.readyState === "complete";
+    let firstHalfComplete = false;
+    let finalHalfStarted = false;
+    let cancelled = false;
+
+    const animateCount = (
+      from: number,
+      to: number,
+      duration: number,
+      onComplete: () => void,
+    ) => {
+      const startedAt = performance.now();
+      const tick = (now: number) => {
+        if (cancelled) return;
+        const elapsed = Math.min(1, (now - startedAt) / duration);
+        const eased = 1 - (1 - elapsed) ** 3;
+        setProgress(from + (to - from) * eased);
+        if (elapsed < 1) animationFrame = window.requestAnimationFrame(tick);
+        else onComplete();
+      };
+      animationFrame = window.requestAnimationFrame(tick);
     };
 
-    if (document.readyState === "complete") {
-      handlePageLoad();
-    } else {
+    const startFinalHalf = () => {
+      if (finalHalfStarted) return;
+      finalHalfStarted = true;
+      animateCount(50, 100, 950, () => {
+        dismissTimer = window.setTimeout(() => setIsLoading(false), 180);
+      });
+    };
+
+    const handlePageLoad = () => {
+      pageLoaded = true;
+      if (firstHalfComplete) startFinalHalf();
+    };
+
+    // The loader always counts its first half. If the page takes longer, it
+    // rests naturally at 50%; if it is already ready, the second half begins
+    // as soon as this first stage finishes.
+    animateCount(1, 50, 1300, () => {
+      firstHalfComplete = true;
+      if (pageLoaded) startFinalHalf();
+    });
+
+    if (!pageLoaded)
       window.addEventListener("load", handlePageLoad, { once: true });
-      document.addEventListener("readystatechange", handlePageStateChange);
-    }
 
     return () => {
-      window.clearTimeout(minimumDurationTimeout);
-      window.clearTimeout(maximumDurationTimeout);
+      cancelled = true;
+      window.cancelAnimationFrame(animationFrame);
+      window.clearTimeout(dismissTimer);
       window.removeEventListener("load", handlePageLoad);
-      document.removeEventListener("readystatechange", handlePageStateChange);
     };
   }, []);
 
@@ -62,9 +78,6 @@ export default function InitialLoadingScreen({
     if (!isLoading) return;
 
     const { body, documentElement } = document;
-    // The pre-hydration script in the root layout has already sealed the page
-    // and saved the previous values on these attributes, so restore those; if
-    // it has not run, fall back to the current inline styles.
     const documentOverflow =
       documentElement.getAttribute("data-prev-overflow") ??
       documentElement.style.overflow;
@@ -76,8 +89,6 @@ export default function InitialLoadingScreen({
 
     body.style.overflow = "hidden";
     documentElement.style.overflow = "hidden";
-    // Keep the scrollbar gutter reserved so the page behind the screen does
-    // not jump sideways when the scrollbar disappears, and reappears.
     documentElement.style.scrollbarGutter = "stable";
     lenis?.stop();
 
@@ -98,10 +109,12 @@ export default function InitialLoadingScreen({
       {isLoading && (
         <output
           aria-live="polite"
-          className="fixed inset-0 z-[100] touch-none overflow-hidden overscroll-none bg-background"
+          className="fixed inset-0 z-[100] touch-none overflow-hidden overscroll-none"
         >
-          <span className="sr-only">Loading the site</span>
-          <LoadingScreen />
+          <span className="sr-only">
+            Loading the site: {Math.round(progress)}%
+          </span>
+          <LoadingScreen progress={progress} />
         </output>
       )}
     </>
