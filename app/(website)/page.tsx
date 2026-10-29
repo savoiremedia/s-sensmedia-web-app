@@ -37,7 +37,7 @@ export default function Home() {
       <HiringTeaser />
       <LatestThinking />
       <CtaBand
-        decor
+        // decor
         heading="Ready to start something?"
         description="Tell us where you want to take the brand - we'll tell you how we'd get there. The first conversation is free."
         primary={{ label: "Send us a message", href: "/contact-us" }}

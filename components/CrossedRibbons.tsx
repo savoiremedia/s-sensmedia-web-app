@@ -41,10 +41,10 @@ export default function CrossedRibbons({
       className={cn("relative overflow-hidden py-16 md:py-20", className)}
     >
       <div className="relative h-32 md:h-44">
-        <div className="absolute top-1/2 left-1/2 w-[130vw] -translate-x-1/2 -translate-y-1/2 rotate-2 overflow-hidden border-y-4 border-foreground bg-foreground text-background shadow-xl">
+        <div className="absolute top-1/2 left-1/2 w-[130vw] -translate-x-1/2 -translate-y-1/2 rotate-3 overflow-hidden border-y-4 border-foreground bg-foreground text-background shadow-xl">
           {strip(false, "46s")}
         </div>
-        <div className="absolute top-1/2 left-1/2 w-[130vw] -translate-x-1/2 -translate-y-1/2 -rotate-2 overflow-hidden border-y-4 border-foreground bg-primary text-primary-foreground shadow-xl">
+        <div className="absolute top-1/2 left-1/2 w-[130vw] -translate-x-1/2 -translate-y-1/2 -rotate-3 overflow-hidden border-y-4 border-foreground bg-primary text-primary-foreground shadow-xl">
           {strip(true, "38s")}
         </div>
       </div>

@@ -4,6 +4,7 @@ import { Check, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Squiggle, Sparkle } from "../../_components/Doodles";
 import {
   CONTACT_EMAIL,
   RESPONSE_TIME,
@@ -11,9 +12,12 @@ import {
 } from "@/lib/constant/contact";
 
 const inputClassName =
-  "w-full rounded-2xl border border-background/20 bg-background/5 px-4 py-3 text-base text-background outline-none transition-colors placeholder:text-background/40 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50";
+  "w-full rounded-2xl border-2 border-[#132B3F]/15 bg-[#FFF4DE] px-4 py-3 text-base text-[#132B3F] outline-none transition-colors placeholder:text-[#132B3F]/35 focus-visible:border-[#132B3F]/50 focus-visible:ring-[3px] ";
 
-const labelClassName = "text-sm font-medium text-background";
+const labelClassName =
+  "text-[0.65rem] font-bold tracking-[0.18em] text-[#132B3F]/70 uppercase";
+
+const asteriskClassName = "text-[#FF8A5C]";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -44,28 +48,28 @@ export default function ContactForm() {
     return (
       <div
         id="contact-form"
-        className="relative overflow-hidden rounded-4xl bg-foreground p-6 sm:p-10"
+        className="relative overflow-hidden rounded-[2rem] border-2 border-[#132B3F]/10 bg-white p-6 shadow-xl shadow-[#132B3F]/10 sm:p-10"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -right-20 size-80 rounded-full bg-primary/30 blur-3xl"
+          className="hero-dots hero-dots--fade absolute inset-0"
         />
         <div className="relative flex min-h-96 flex-col items-center justify-center text-center">
-          <span className="flex size-12 items-center justify-center rounded-full bg-background text-foreground">
+          <span className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md">
             <Check aria-hidden="true" className="size-6" />
           </span>
-          <h2 className="mt-5 text-2xl font-semibold tracking-tight text-background">
+          <h2 className="mt-5 text-2xl font-semibold tracking-tight text-[#132B3F]">
             Message sent.
           </h2>
-          <p className="mt-2 max-w-[46ch] text-sm leading-relaxed text-background/60">
+          <p className="mt-2 max-w-[46ch] text-sm leading-relaxed text-[#132B3F]/70">
             Thanks{name ? `, ${name.split(" ")[0]}` : ""} - we&rsquo;ve got your
             message. Expect a reply {RESPONSE_TIME}.
           </p>
-          <p className="mt-4 text-xs text-background/50">
+          <p className="mt-4 text-xs text-[#132B3F]/50">
             In a hurry? Email us directly at{" "}
             <Link
               href={`mailto:${CONTACT_EMAIL}`}
-              className="underline underline-offset-4 hover:text-background"
+              className="underline underline-offset-4 hover:text-[#132B3F]"
             >
               {CONTACT_EMAIL}
             </Link>
@@ -73,8 +77,7 @@ export default function ContactForm() {
           </p>
           <Button
             type="button"
-            variant="outline"
-            className="mt-6 border-background/15 bg-background/5 text-background hover:bg-background/10 hover:text-background"
+            className="mt-6 cursor-pointer  hover:bg-transparent py-2 px-4 bg-transparent hover:-rotate-3 active:scale-95 transition-all duration-300 text-[#132B3F]  border-4 border-dashed border-[#FF8A5C] "
             onClick={resetForm}
           >
             Send another message
@@ -87,27 +90,31 @@ export default function ContactForm() {
   return (
     <div
       id="contact-form"
-      className="relative overflow-hidden rounded-4xl bg-foreground p-6 sm:p-10"
+      className="relative overflow-hidden rounded-[2rem] border-2 border-[#132B3F]/10 bg-white p-6 shadow-xl shadow-[#132B3F]/10 sm:p-10"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -right-20 size-80 rounded-full bg-primary/30 blur-3xl"
+        className="hero-dots hero-dots--fade absolute inset-0"
       />
 
       <div className="relative">
-        <h2 className="text-[clamp(1.75rem,3vw,2.25rem)] leading-tight font-semibold tracking-tight text-background">
-          Send us a message
+        <h2 className="text-[clamp(1.75rem,3vw,2.25rem)] leading-tight font-black tracking-tight text-[#132B3F]">
+          Begin the conversation
         </h2>
-        <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-background/60 md:text-base">
+        <Squiggle aria-hidden="true" className="mt-3 w-32 text-[#FF8A5C]" />
+        <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-[#132B3F]/70 md:text-base">
           Tell us a little about what you need - we usually reply{" "}
           {RESPONSE_TIME}. Fields marked{" "}
-          <span className="text-destructive">*</span> are required.
+          <span className={asteriskClassName}>*</span> are required.
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
+        <form
+          onSubmit={handleSubmit}
+          className="mt-8 grid gap-5 sm:grid-cols-2"
+        >
           <div>
             <label htmlFor="contact-name" className={labelClassName}>
-              Full name <span className="text-destructive">*</span>
+              Full name <span className={asteriskClassName}>*</span>
             </label>
             <input
               id="contact-name"
@@ -122,7 +129,7 @@ export default function ContactForm() {
           </div>
           <div>
             <label htmlFor="contact-email" className={labelClassName}>
-              Email <span className="text-destructive">*</span>
+              Email <span className={asteriskClassName}>*</span>
             </label>
             <input
               id="contact-email"
@@ -151,7 +158,7 @@ export default function ContactForm() {
           </div>
           <div>
             <label htmlFor="contact-subject" className={labelClassName}>
-              What is this about? <span className="text-destructive">*</span>
+              What is this about? <span className={asteriskClassName}>*</span>
             </label>
             <div className="relative mt-2">
               <select
@@ -180,13 +187,13 @@ export default function ContactForm() {
               </select>
               <ChevronDown
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-background/50"
+                className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-[#132B3F]/50"
               />
             </div>
           </div>
-          <div>
+          <div className="sm:col-span-2">
             <label htmlFor="contact-message" className={labelClassName}>
-              Message <span className="text-destructive">*</span>
+              Message <span className={asteriskClassName}>*</span>
             </label>
             <textarea
               id="contact-message"
@@ -199,12 +206,19 @@ export default function ContactForm() {
             />
           </div>
 
-          <Button
-            type="submit"
-            className="mt-auto cursor-pointer h-12 w-full px-6 text-base"
-          >
-            Send message
-          </Button>
+          <div className="sm:col-span-2 flex flex-wrap items-center gap-4">
+            <Button
+              type="submit"
+              className="h-12 flex-1 cursor-pointer bg-[#132B3F] px-8 text-sm font-bold tracking-[0.14em] text-[#FFF4DE] uppercase shadow-lg transition-colors hover:bg-[#FF8A5C] sm:flex-none"
+            >
+              Send message
+            </Button>
+
+            <Sparkle
+              aria-hidden="true"
+              className="doodle-drift ml-auto hidden size-4 text-[#FF8A5C]/70 sm:block"
+            />
+          </div>
         </form>
       </div>
     </div>

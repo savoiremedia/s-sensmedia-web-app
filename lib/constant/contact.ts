@@ -3,7 +3,7 @@
 export const CONTACT_EMAIL = "info@s-sensemedia.com";
 export const CONTACT_PHONE = "+91 844666 1417";
 export const CONTACT_TEL = "tel:+918446661417";
-export const RESPONSE_TIME = "within 1 working day";
+export const RESPONSE_TIME = "within hours";
 export const OFFICE_HOURS = "Monday – Friday, 09:00 AM – 06:00 PM";
 
 
@@ -11,7 +11,6 @@ export const STUDIO_ADDRESS = "Shop no 01, Bk no 208 Working Hours Mon - Fri, 8a
 export const STUDIO_MAPS_HREF =
   "https://www.google.com/maps?cid=9432232006273654445&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF";
 
-/** "What is this about?" options in the contact form. */
 export const SUBJECT_OPTIONS = [
   "A new project",
   "An ongoing project",

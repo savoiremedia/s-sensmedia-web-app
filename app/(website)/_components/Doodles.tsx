@@ -110,6 +110,26 @@ export function Halftone({ className, ...props }: DoodleProps) {
   );
 }
 
+/** Horizontal wavy line - pixelfrog-style flourish under big statements. */
+export function Squiggle({ className, ...props }: DoodleProps) {
+  return (
+    <svg
+      viewBox="0 0 240 14"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path
+        d="M2 7c8-10 20-10 28 0s20 10 28 0 20-10 28 0 20 10 28 0 20-10 28 0 20 10 28 0 20-10 28 0 20 10 28 0 20-10 30 0"
+        strokeWidth="5"
+      />
+    </svg>
+  );
+}
+
 export function PlusGrid({ className, ...props }: DoodleProps) {
   const marks = [];
   for (let row = 0; row < 4; row += 1) {

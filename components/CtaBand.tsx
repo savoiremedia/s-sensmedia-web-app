@@ -15,22 +15,24 @@ type CtaBandProps = {
   description?: string;
   primary: CtaBandAction;
   secondary?: CtaBandAction;
-  /** Adds the scroll-rotating stars (opt-in, used by the home page). */
-  decor?: boolean;
+  // decor?: boolean;
 };
 
-/** The site's navy closing band - the dark moment before the footer. */
 export default function CtaBand({
   heading,
   description,
   primary,
   secondary,
-  decor = false,
+  // decor = false,
 }: CtaBandProps) {
   return (
     <section className="border-t py-16 md:px-10 md:py-20">
       <div className="relative overflow-hidden rounded-4xl bg-foreground px-6 py-14 text-center md:px-10">
-        {decor ? (
+        <div
+            aria-hidden="true"
+            className="hero-dots hero-dots--primary absolute inset-0"
+          />
+        {/* {decor ? ( */}
           <>
             <ScrollShape
               rotate={70}
@@ -47,7 +49,7 @@ export default function CtaBand({
               <Sparkle className="size-full" />
             </ScrollShape>
           </>
-        ) : null}
+        {/* ) : null} */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-primary/30 blur-3xl"
