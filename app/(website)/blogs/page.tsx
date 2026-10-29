@@ -34,12 +34,19 @@ export default function Blogs({
         </div>
 
         <aside className="min-w-0 lg:sticky lg:top-6 lg:self-start">
-          <div className="rounded-4xl border border-border bg-muted/20 p-6">
-            <LatestPosts posts={latest} />
-            <div className="mt-6 border-t border-border pt-6">
-              <Suspense fallback={<FilterSkeleton />}>
-                <BlogSidebar searchParams={searchParams} />
-              </Suspense>
+          {/* Sidebar as a navy journal card with light dot texture */}
+          <div className="relative rounded-[2rem] bg-[#132B3F] p-6 shadow-xl shadow-[#132B3F]/25">
+            <div
+              aria-hidden="true"
+              className="hero-dots hero-dots--light absolute inset-0 rounded-[2rem] opacity-40"
+            />
+            <div className="relative">
+              <LatestPosts posts={latest} />
+              <div className="mt-6 border-t-2 border-dashed border-[#FFF4DE]/25 pt-6">
+                <Suspense fallback={<FilterSkeleton />}>
+                  <BlogSidebar searchParams={searchParams} />
+                </Suspense>
+              </div>
             </div>
           </div>
         </aside>
@@ -80,20 +87,20 @@ function FilterSkeleton() {
       aria-hidden="true"
       className="animate-pulse motion-reduce:animate-none"
     >
-      <div className="h-4 w-24 rounded-full bg-muted" />
+      <div className="h-4 w-24 rounded-full bg-[#FFF4DE]/20" />
       <div className="mt-4 space-y-3">
         {[0, 1, 2, 3, 4].map((row) => (
           <div key={row} className="flex items-center gap-3">
-            <div className="h-4 w-28 rounded-full bg-muted" />
-            <div className="h-px flex-1 bg-border" />
-            <div className="h-4 w-5 rounded-full bg-muted" />
+            <div className="h-4 w-28 rounded-full bg-[#FFF4DE]/20" />
+            <div className="h-px flex-1 bg-[#FFF4DE]/15" />
+            <div className="h-4 w-5 rounded-full bg-[#FFF4DE]/20" />
           </div>
         ))}
       </div>
-      <div className="mt-8 h-4 w-16 rounded-full bg-muted" />
+      <div className="mt-8 h-4 w-16 rounded-full bg-[#FFF4DE]/20" />
       <div className="mt-4 flex flex-wrap gap-2">
         {[0, 1, 2, 3, 4, 5].map((pill) => (
-          <div key={pill} className="h-7 w-16 rounded-full bg-muted" />
+          <div key={pill} className="h-7 w-16 rounded-full bg-[#FFF4DE]/15" />
         ))}
       </div>
     </div>
