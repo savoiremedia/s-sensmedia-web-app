@@ -185,7 +185,7 @@ export default function Footer({ year }: { year: number }) {
       </div>
 
       <div className="flex flex-col items-center justify-between gap-4 border-t border-background/10 px-6 py-6 text-xs text-background/50 md:flex-row md:px-10">
-        <p>© {year} Sensmedia. All rights reserved.</p>
+        <p>© {year} Sensemedia. All rights reserved.</p>
         <div className="flex items-center gap-6">
           <span className="hidden items-center gap-1.5 sm:inline-flex">
             <MapPin aria-hidden="true" className="size-3.5" />

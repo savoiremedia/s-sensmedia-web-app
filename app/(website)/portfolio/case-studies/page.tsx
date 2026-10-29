@@ -1,30 +1,36 @@
 import type { Metadata } from "next";
+import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import { getProjects } from "@/lib/constant/portfolio";
-import WorkHeader from "../_components/WorkHeader";
+import CaseStudiesHero from "../_components/CaseStudiesHero";
 import WorkCaseStudiesList from "../_components/WorkCaseStudiesList";
 
 export const metadata: Metadata = {
   title: "Case Studies - S-Sense Media",
   description:
-    "The longer version - challenge, approach and results for projects across search, social, creative and build.",
+    "The written record - challenge, approach and verified results for 14 projects across search, social, creative and engineering builds.",
 };
 
 export default function CaseStudies() {
   const projects = getProjects();
 
   return (
-    <section className="pb-14 md:px-10 md:pb-20">
-      <WorkHeader
-        title="Case studies"
-        lede="The written record - what the client walked in with, what we changed, and what the numbers did afterwards. Same projects as Our Work, at reading length."
-        countLabel={`${projects.length} case studies`}
-        metaLabel="Updated as projects ship"
-      />
+    <div className="pb-14 md:px-10 md:pb-20">
+      <CaseStudiesHero total={projects.length} />
 
-      <Reveal delay={0.08}>
-        <WorkCaseStudiesList projects={projects} />
-      </Reveal>
-    </section>
+    
+      <section aria-label="Case Study Archive Deck">
+        <Reveal delay={0.08}>
+          <WorkCaseStudiesList projects={projects} />
+        </Reveal>
+      </section>
+
+      <CtaBand
+        heading="Have a project that needs numbers like these?"
+        description="Every case study above started with a brief, an audit, or a frank conversation about what wasn't scaling. Let's see what we can move together."
+        primary={{ label: "Start your project", href: "/contact-us" }}
+        secondary={{ label: "Explore services", href: "/services" }}
+      />
+    </div>
   );
 }

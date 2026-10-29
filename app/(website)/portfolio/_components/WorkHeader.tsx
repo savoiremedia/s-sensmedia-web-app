@@ -9,9 +9,7 @@ export default function WorkHeader({
 }: {
   title: string;
   lede: string;
-  /** e.g. "14 projects" */
   countLabel: string;
-  /** Right side of the rule, e.g. "Across 12 service lines" */
   metaLabel: string;
 }) {
   return (
@@ -21,7 +19,6 @@ export default function WorkHeader({
         <Reveal y={20}>
           <h1 className="relative inline-block text-[clamp(2.1rem,5vw,3.5rem)] leading-[1.05] font-semibold tracking-tight text-balance">
             {title}
-            {/* Hand-drawn underline - the one flourish on the portfolio pages. */}
             <svg
               aria-hidden="true"
               viewBox="0 0 200 14"
