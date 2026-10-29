@@ -28,11 +28,7 @@ type Params = Promise<{ slug: string }>;
 const headerBandClassName =
   "relative hero-dots overflow-hidden rounded-2xl bg-[#FFF4DE] px-6 pt-10 pb-40 md:px-10 md:pt-14";
 
-/**
- * Streams in while the slug-dependent article renders (see the
- * instant-navigation guide: the params access and the post lookup
- * suspend together inside the Suspense boundary).
- */
+
 function BlogPostFallback() {
   return (
     <div
@@ -51,7 +47,7 @@ function BlogPostFallback() {
           </div>
         </div>
       </div>
-      <div className="relative z-10 mx-auto -mt-24 aspect-16/9 max-w-5xl rounded-[2rem] bg-muted" />
+      <div className="relative z-10 mx-auto -mt-24 aspect-video max-w-5xl rounded-[2rem] bg-muted" />
       <div className="mx-auto mt-12 max-w-[65ch] space-y-4">
         {[0, 1, 2, 3].map((row) => (
           <div
@@ -108,7 +104,6 @@ async function ArticleContent({ params }: { params: Params }) {
 
   return (
     <article className="pb-14 md:px-10 md:pb-20">
-      {/* Statement band: back link, meta stickers, giant headline */}
       <header className={headerBandClassName}>
         <DoodleLayer>
           <Halftone className="absolute top-8 right-[6%] hidden size-14 text-[#FF8A5C]/25 lg:block" />
@@ -173,7 +168,6 @@ async function ArticleContent({ params }: { params: Params }) {
         </div>
       </header>
 
-      {/* Cover pulled up over the band edge, like a pasted cut-out */}
       <Reveal delay={0.08}>
         <div className="relative z-10 mx-auto -mt-24 max-w-5xl">
           <div className="relative rounded-[2rem] bg-white p-2 shadow-xl shadow-[#132B3F]/10 ring-1 ring-[#132B3F]/10 transition-transform duration-300 ease-out motion-safe:-rotate-1">
@@ -233,7 +227,6 @@ async function ArticleContent({ params }: { params: Params }) {
           );
         })}
 
-        {/* Filed-under sticker tags, alternating inks */}
         <div className="mt-12 border-t-2 border-dashed border-[#132B3F]/15 pt-8">
           <p className="text-[0.65rem] font-extrabold tracking-[0.2em] text-[#132B3F]/60 uppercase">
             Filed under
@@ -258,7 +251,6 @@ async function ArticleContent({ params }: { params: Params }) {
         </div>
       </div>
 
-      {/* Keep reading on a cream band with dashed rows */}
       <section className="relative mx-auto mt-16 max-w-5xl overflow-hidden rounded-2xl bg-[#FFF4DE] px-6 py-10 md:px-10">
         <div
           aria-hidden="true"

@@ -9,12 +9,6 @@ import {
   Squiggle,
 } from "../../_components/Doodles";
 
-/**
- * Blogs statement band — deliberately NOT the contact look: a deep
- * navy "field notes" slab with cream display type, a yellow flower
- * glyph, dashed-cream meta stickers and halftone/orbit doodles.
- * Contact keeps the cream/yellow/white-card identity.
- */
 export default function BlogsHeader({
   total,
   latestDate,

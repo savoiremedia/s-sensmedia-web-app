@@ -170,6 +170,60 @@
   --dot-color: color-mix(in oklab, var(--background) 45%, transparent);
 }
 
+/* Blog card fold: title/description slide up from the cover on
+   hover-capable pointers; always visible on touch devices. */
+.blog-fold {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blog-fold {
+    transform: translateY(106%);
+  }
+
+  .group:hover .blog-fold,
+  .group:focus-within .blog-fold {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-fold {
+    transition: none;
+  }
+}
+
+/* Hover fold panel contents stagger in one after another:
+   ink bar → title → excerpt → CTA */
+.blog-fold > span {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .blog-fold > span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* On touch / no-hover screens the fold panel is already static -
+   show its title + description without needing a hover. */
+@media (hover: none) {
+  .blog-fold > span {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-fold > span {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes hero-float {
   0%,
   100% {
