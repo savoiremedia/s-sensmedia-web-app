@@ -86,7 +86,6 @@ export const PORTFOLIO_SERVICES: PortfolioService[] = [
   },
 ];
 
-
 export const PROJECTS: Project[] = [
   {
     slug: "aurelia-jewels-search",

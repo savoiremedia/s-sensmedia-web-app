@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Globe } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Sparkle } from "@/app/(website)/_components/Doodles";
@@ -49,11 +49,6 @@ export default function CaseCard({
           tilt,
         )}
       >
-        {/* The whole card is one link, stretched over the card instead of
-            wrapping it. A second <a> nested inside another <a> is invalid
-            HTML - the browser closes the outer anchor on parse and drags the
-            card markup out of it, which knocks the cover stickers below the
-            image on devices that render before React hydrates. */}
         <Link
           href={`/portfolio/${project.slug}`}
           className="absolute inset-0 z-0 rounded-[2rem] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
@@ -70,6 +65,14 @@ export default function CaseCard({
                 : "aspect-4/3 md:aspect-16/10 md:min-h-[340px]",
             )}
           >
+            <Link
+              href={project.website || ""}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-xl bg-[#FFD84D]  absolute top-0 right-0 z-20 md:hidden"
+            >
+              <Globe aria-hidden="true" className="size-5 shrink-0" />
+            </Link>
             <Image
               src={project.cover.src}
               alt={project.cover.alt}
@@ -80,12 +83,20 @@ export default function CaseCard({
             />
           </div>
 
-          {/* Caption panel. It sits under the image on touch and narrow screens,
-              and folds open across the image on wide screens with a pointer. */}
           <div
             className="flex flex-col px-5 pt-5 transition-all duration-500 ease-out sm:px-6 sm:pb-5 fine-pointer:absolute fine-pointer:inset-x-0 fine-pointer:bottom-0 fine-pointer:w-0 fine-pointer:bg-white/95 fine-pointer:backdrop-blur-sm group-hover:w-auto motion-reduce:transition-none"
             style={{ transitionDelay: "0.08s" }}
           >
+            <div className="flex md:hidden flex-wrap gap-4 justify-between items-center">
+              <span className="inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FF8A5C] px-3.5 py-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-white uppercase shadow-md">
+                <Sparkle aria-hidden="true" className="size-3" />
+                {project.client}
+              </span>
+
+              <span className="inline-flex rotate-1 items-center rounded-full border-2 border-dashed border-[#FFF4DE]/60 bg-[#132B3F]/80 px-3.5 py-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-[#FFF4DE] uppercase backdrop-blur-xs">
+                {service?.name}
+              </span>
+            </div>
             <div
               className="flex flex-col gap-3.5 opacity-100 translate-y-0 transition-all duration-500 ease-out fine-pointer:opacity-0 fine-pointer:translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 motion-reduce:transition-none"
               style={{ transitionDelay: "0.08s" }}
@@ -108,7 +119,9 @@ export default function CaseCard({
                 className="mt-3 md:hidden inline-flex items-center gap-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] uppercase"
                 style={{ transitionDelay: "0.28s" }}
               >
-                <RollingText className={cn("inline-block", theme.ctaText)}>
+                <RollingText
+                  className={cn("inline-block text-primary", theme.ctaText)}
+                >
                   Read full case study
                 </RollingText>
                 <ArrowUpRight
@@ -157,10 +170,7 @@ export default function CaseCard({
           )}
         </div>
 
-        {/* Identity sits on the cover itself - client, service and the live
-            site - so it reads before the card opens. It lives outside the
-            card link so its own anchor stays valid HTML. */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 p-4">
+        <div className="hidden pointer-events-none absolute inset-x-0 top-0 z-30 md:flex items-start justify-between gap-3 p-4">
           <span className="inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FF8A5C] px-3.5 py-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-white uppercase shadow-md">
             <Sparkle aria-hidden="true" className="size-3" />
             {project.client}
@@ -176,7 +186,7 @@ export default function CaseCard({
                 href={project.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pointer-events-auto inline-flex -rotate-1 items-center gap-1.5 rounded-full bg-[#FFD84D] px-3.5 py-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-[#132B3F] uppercase shadow-md transition-transform duration-300 hover:rotate-0 motion-reduce:transition-none"
+                className="hidden pointer-events-auto md:inline-flex -rotate-1 items-center gap-1.5 rounded-full bg-[#FFD84D] px-3.5 py-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-[#132B3F] uppercase shadow-md transition-transform duration-300 hover:rotate-0 motion-reduce:transition-none"
               >
                 Visit website
                 <ArrowUpRight aria-hidden="true" className="size-3.5" />

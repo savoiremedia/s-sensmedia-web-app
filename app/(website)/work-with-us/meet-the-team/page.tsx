@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CrossedRibbons from "@/components/CrossedRibbons";
 import FeaturedLeadership from "./_components/FeaturedLeadership";
 import TeamCta from "./_components/TeamCta";
 import TeamGrid from "./_components/TeamGrid";
@@ -15,6 +16,18 @@ export default function Team() {
     <>
       <TeamHero />
       <FeaturedLeadership />
+
+      <CrossedRibbons
+        words={[
+          "Designers",
+          "Marketers",
+          "Builders",
+          "Strategists",
+          "Storytellers",
+          "Mumbai studio",
+        ]}
+      />
+
       <TeamGrid />
       <TeamCta />
     </>

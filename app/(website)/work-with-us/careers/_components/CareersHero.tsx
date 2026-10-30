@@ -1,34 +1,81 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import HeroBackdrop from "@/components/HeroBackdrop";
-import Reveal from "@/components/Reveal";
+import {
+  ScrollStagger,
+  ScrollStaggerItem,
+} from "@/components/ScrollReveal";
+import ScrollShape from "@/components/ScrollShape";
 import { buttonVariants } from "@/components/ui/button";
 import { CAREER_STATS } from "@/lib/constant/careers";
+import { cn } from "@/lib/utils";
 import CountUp from "@/app/(website)/_components/CountUp";
+import { DoodleLayer, PlusGrid, Sparkle } from "@/app/(website)/_components/Doodles";
+
+const STAT_CARDS = [
+  { card: "bg-primary", ink: "text-primary-foreground", rotate: "-rotate-2" },
+  { card: "bg-[#FFD84D]", ink: "text-[#132B3F]", rotate: "rotate-2" },
+  { card: "bg-[#FF8A5C]", ink: "text-white", rotate: "rotate-1" },
+  { card: "bg-[#132B3F]", ink: "text-[#FFF4DE]", rotate: "-rotate-1" },
+];
 
 export default function CareersHero() {
   return (
-    <section className="relative isolate overflow-hidden px-6 pt-16 pb-14 md:px-10 md:pt-24">
-      <Reveal>
-        <HeroBackdrop accent />
+    <section className="relative isolate overflow-hidden rounded-2xl bg-[#FFF4DE] px-6 pt-16 pb-14 md:px-10 md:pt-24">
+      <div
+        aria-hidden="true"
+        className="hero-dots hero-dots--primary hero-dots--fade absolute inset-0"
+      />
 
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
-            <span className="size-1.5 rounded-full bg-foreground" />
+      <DoodleLayer>
+        <PlusGrid className="absolute top-14 right-[8%] hidden size-14 text-[#132B3F]/10 lg:block" />
+        <ScrollShape
+          rotate={38}
+          drift={0.06}
+          className="absolute top-24 left-[4%] hidden size-5 text-[#FF8A5C]/70 md:block"
+        >
+          <Sparkle className="doodle-drift size-full" />
+        </ScrollShape>
+        <ScrollShape
+          rotate={-30}
+          drift={-0.05}
+          className="absolute right-[12%] bottom-24 hidden size-4 text-[#FFD84D] md:block"
+        >
+          <Sparkle className="doodle-drift size-full" />
+        </ScrollShape>
+      </DoodleLayer>
+
+      <ScrollStagger className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
+        <ScrollStaggerItem>
+          <p className="inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FF8A5C] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.2em] text-white uppercase shadow-md">
+            <span className="size-1.5 rounded-full bg-white" />
             Join our team
           </p>
+        </ScrollStaggerItem>
 
-          <h1 className="mt-6 text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.04] font-semibold tracking-tight">
-            Do work that{" "}
-            <span className="text-muted-foreground">gets noticed.</span>
+        <ScrollStaggerItem>
+          <h1
+            aria-label="Do work that gets noticed."
+            className="mt-6 text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.04] font-black tracking-tight text-[#132B3F]"
+          >
+            <span aria-hidden="true">D</span>
+            <Sparkle
+              aria-hidden="true"
+              className="inline-block size-[1em] animate-spin -mx-1 -mt-2 -rotate-12 text-[#FF8A5C] motion-reduce:[animation-play-state:paused]"
+            />
+            <span aria-hidden="true"> work that </span>
+            <span className="text-[#132B3F]/40">gets noticed.</span>
           </h1>
+        </ScrollStaggerItem>
 
-          <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
-            Join a young, fast-moving creative studio in Mumbai where ideas
-            travel fst, ownership comes early, and your work ships to real
-            audiences - not into a drawer.
+        <ScrollStaggerItem>
+          <p className="mt-5 max-w-xl leading-relaxed text-[#132B3F]/75">
+            Join a young, fast-moving creative studio in Mumbai where ideas travel
+            fst, ownership comes early, and your work ships to real audiences -
+            not into a drawer.
           </p>
+        </ScrollStaggerItem>
 
+        <ScrollStaggerItem>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="#open-positions"
@@ -45,22 +92,37 @@ export default function CareersHero() {
               <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>
-        </div>
+        </ScrollStaggerItem>
+      </ScrollStagger>
 
-        <dl className="relative mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-4xl border border-border bg-border sm:grid-cols-4">
-          {CAREER_STATS.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex flex-col items-center gap-1 bg-background px-4 py-6 text-center"
-            >
-              <dt className="text-3xl font-semibold tracking-tight">
-               <CountUp value={stat.value} delay={0} duration={5} />
-              </dt>
-              <dd className="text-sm text-muted-foreground">{stat.label}</dd>
-            </div>
-          ))}
-        </dl>
-      </Reveal>
+      <ScrollStagger
+        className="relative mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-5 sm:grid-cols-4"
+        gap={0.12}
+      >
+        {CAREER_STATS.map((stat, index) => {
+          const style = STAT_CARDS[index % STAT_CARDS.length];
+
+          return (
+            <ScrollStaggerItem key={stat.label}>
+              <div
+                className={cn(
+                  "motion-safe:hover:rotate-0 flex h-full flex-col items-center gap-2 rounded-[1.75rem] px-4 py-7 text-center shadow-lg transition-transform duration-300 ease-out motion-reduce:transition-none",
+                  style.card,
+                  style.ink,
+                  style.rotate,
+                )}
+              >
+                <span className="text-4xl leading-none font-black tracking-tight md:text-5xl">
+                  <CountUp value={stat.value} delay={index * 0.1} duration={1.8} />
+                </span>
+                <span className="text-[0.65rem] font-bold tracking-[0.16em] uppercase opacity-80">
+                  {stat.label}
+                </span>
+              </div>
+            </ScrollStaggerItem>
+          );
+        })}
+      </ScrollStagger>
     </section>
   );
 }

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Sparkle } from "@/app/(website)/_components/Doodles";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import TypingText from "@/components/TypingText";
-import { Sparkle } from "@/app/(website)/_components/Doodles";
-import { cn } from "@/lib/utils";
 import { INK_STYLES, type SectionWithDepth } from "@/lib/constant/case-study";
+import { cn } from "@/lib/utils";
 import CaseCard from "./CaseCard";
 
 /** Distance from the top of the viewport where the first card pins. */
@@ -117,7 +117,8 @@ export default function CategorySection({
       >
         {section.projects.map((project, i) => {
           const isLone =
-            section.projects.length % 2 === 1 && i === section.projects.length - 1;
+            section.projects.length % 2 === 1 &&
+            i === section.projects.length - 1;
           const depth = section.startIndex + Math.floor(i / 2);
           const offset = stackOffsets[i];
 
