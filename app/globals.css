@@ -7,7 +7,9 @@
 
 /* Wide screens with a precise pointer (mouse/trackpad). The gallery pans only
    where the two-column layout gives the tiles room; narrower windows keep the
-   static grid. Also reserves the window height before the canvas hydrates. */
+   static grid. Also reserves the window height before the canvas hydrates.
+   Case cards use it to gate the hover-only fold - touch and narrow screens
+   render that content as a caption under the image instead. */
 @custom-variant fine-pointer {
   @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
     @slot;
@@ -170,7 +172,6 @@
   --dot-color: color-mix(in oklab, var(--background) 45%, transparent);
 }
 
-
 .blog-fold {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -189,7 +190,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blog-fold{
+  .blog-fold {
     transition: none;
   }
 }
@@ -199,7 +200,8 @@
 .blog-fold > div {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 

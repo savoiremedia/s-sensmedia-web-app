@@ -1,14 +1,14 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { cn } from "@/lib/utils";
-import RollingText from "@/components/RollingText";
 import { Sparkle } from "@/app/(website)/_components/Doodles";
-import { getServiceBySlug } from "@/lib/constant/portfolio";
+import RollingText from "@/components/RollingText";
+import { TAB_INKS, type TabInkTheme } from "@/lib/constant/case-study";
 import type { Project } from "@/lib/constant/portfolio";
-import { TabInkTheme, TAB_INKS } from "@/lib/constant/case-study";
+import { getServiceBySlug } from "@/lib/constant/portfolio";
+import { cn } from "@/lib/utils";
 
 interface CaseCardProps {
   project: Project;
@@ -31,12 +31,15 @@ export default function CaseCard({
   const challengeBlock = project.body.find((b, idx) => {
     if (b.type !== "paragraph") return false;
     const prev = project.body[idx - 1];
-    return prev?.type === "heading" && prev.text.toLowerCase().includes("challenge");
+    return (
+      prev?.type === "heading" && prev.text.toLowerCase().includes("challenge")
+    );
   });
   const challengeText =
     challengeBlock && "text" in challengeBlock ? challengeBlock.text : null;
 
-  const tilt = index % 2 === 0 ? "motion-safe:-rotate-1" : "motion-safe:rotate-1";
+  const tilt =
+    index % 2 === 0 ? "motion-safe:-rotate-1" : "motion-safe:rotate-1";
 
   return (
     <Link
@@ -49,33 +52,32 @@ export default function CaseCard({
           tilt,
         )}
       >
-        <div
-          className={cn(
-            "relative w-full overflow-hidden rounded-t-[2rem] bg-muted",
-            wide
-              ? "aspect-4/3 md:aspect-21/9 min-h-[420px] md:min-h-[280px]"
-              : "aspect-4/3 md:aspect-16/10 min-h-[420px] md:min-h-[340px]",
-          )}
-        >
-          <Image
-            src={project.cover.src}
-            alt={project.cover.alt}
-            fill
-            priority={index < 2}
-            sizes={wide ? "100vw" : "(min-width: 1024px) 50vw, 100vw"}
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none"
-          />
-
+        <div className="relative">
           <div
-            className="w-0 group-hover:w-auto pointer-events-none absolute inset-x-0 bottom-0 flex flex-col bg-white/95 backdrop-blur-sm px-5 pt-5 pb-6 sm:px-6 transition-all duration-500 ease-out"
-            style={{
-              transform: "translateY(0)",
-              transitionDelay: "0.08s"
-              
-            }}
+            className={cn(
+              "relative w-full overflow-hidden rounded-t-[2rem] bg-muted",
+              wide
+                ? "aspect-4/3 md:aspect-21/9 md:min-h-[280px]"
+                : "aspect-4/3 md:aspect-16/10 md:min-h-[340px]",
+            )}
+          >
+            <Image
+              src={project.cover.src}
+              alt={project.cover.alt}
+              fill
+              priority={index < 2}
+              sizes={wide ? "100vw" : "(min-width: 1024px) 50vw, 100vw"}
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none"
+            />
+          </div>
+
+         
+          <div
+            className="pointer-events-none flex flex-col px-5 pt-5 pb-4 transition-all duration-500 ease-out sm:px-6 sm:pb-5 lg:pb-6 fine-pointer:absolute fine-pointer:inset-x-0 fine-pointer:bottom-0 fine-pointer:w-0 fine-pointer:bg-white/95 fine-pointer:backdrop-blur-sm group-hover:w-auto motion-reduce:transition-none"
+            style={{ transitionDelay: "0.08s" }}
           >
             <div
-              className="flex flex-col gap-3.5 opacity-0 translate-y-4 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:translate-y-0 motion-reduce:opacity-100 motion-reduce:translate-y-0"
+              className="flex flex-col gap-3.5 opacity-100 translate-y-0 transition-all duration-500 ease-out fine-pointer:opacity-0 fine-pointer:translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 motion-reduce:transition-none"
               style={{ transitionDelay: "0.08s" }}
             >
               <div className="flex flex-wrap items-center gap-2">
@@ -94,11 +96,11 @@ export default function CaseCard({
                 </span>
               </div>
 
-              <h3 className="line-clamp-1 text-2xl font-black tracking-tight text-[#132B3F] sm:text-3xl lg:text-4xl">
+              <h3 className="line-clamp-2 text-2xl font-black tracking-tight text-[#132B3F] sm:text-3xl lg:line-clamp-1 lg:text-4xl">
                 {project.title}
               </h3>
 
-              <p className="mt-1 line-clamp-2 block text-sm leading-relaxed text-[#132B3F]/70 lg:text-base">
+              <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[#132B3F]/70 lg:text-base">
                 {project.excerpt}
               </p>
 
@@ -115,20 +117,25 @@ export default function CaseCard({
                 <RollingText className={cn("inline-block", theme.ctaText)}>
                   Read full case study
                 </RollingText>
-                <ArrowUpRight aria-hidden="true" className={cn("size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5", theme.ctaText)} />
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className={cn(
+                    "size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
+                    theme.ctaText,
+                  )}
+                />
               </div>
             </div>
           </div>
         </div>
 
-        <div className="p-5 sm:p-6 pt-0">
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 -mt-2">
+        <div className="px-5 pt-4 pb-5 lg:p-6 lg:pt-0 ">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 md:mt-5">
             {stat1 && (
               <StatInline
                 value={stat1.value}
                 label={stat1.label}
                 color={theme.statColor}
-                delay={0}
               />
             )}
             {stat2 && (
@@ -136,7 +143,6 @@ export default function CaseCard({
                 value={stat2.value}
                 label={stat2.label}
                 color={theme.statColor2}
-                delay={0.15}
               />
             )}
           </div>
@@ -165,16 +171,17 @@ function StatInline({
   value,
   label,
   color,
-  delay,
 }: {
   value: string;
   label: string;
   color: string;
-  delay: number;
 }) {
   return (
     <div className="flex items-baseline gap-2">
-      <div className="text-xl sm:text-2xl font-black tabular-nums tracking-tight" style={{ color }}>
+      <div
+        className="text-xl sm:text-2xl font-black tabular-nums tracking-tight"
+        style={{ color }}
+      >
         {value}
       </div>
       <div className="text-[0.7rem] sm:text-xs font-semibold text-[#132B3F]/60 uppercase tracking-wider line-clamp-1">
