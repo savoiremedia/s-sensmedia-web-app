@@ -47,4 +47,20 @@ decorative shapes, time-driven marquees, and per-word rolling-text hovers. Keep
 (`ScrollReveal`, `SplitScroll`, `ParallaxImage`, `CrossedRibbons`, `RollingText`,
 `ScrollShape`, `Reveal`, `MediaParallax*`) embody these specs — prefer reusing them.
 
+# Token Efficiency Rules
+
+- Minimize input and output tokens.
+- Never read entire directories unnecessarily.
+- Use grep/glob to locate relevant code first.
+- Read only relevant file sections.
+- Avoid unnecessary subagents.
+- Never repeat completed research.
+- Keep terminal output concise.
+- Don't dump complete files unless requested.
+- Prefer targeted patches over rewriting files.
+- Use concise explanations.
+- Summarize context before it becomes too large.
+- Use cheap models for simple tasks.
+- Preserve important project decisions and constraints.
+
 <!-- END:project-design-notes -->

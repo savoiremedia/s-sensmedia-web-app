@@ -1,0 +1,185 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import RollingText from "@/components/RollingText";
+import { Sparkle } from "@/app/(website)/_components/Doodles";
+import { getServiceBySlug } from "@/lib/constant/portfolio";
+import type { Project } from "@/lib/constant/portfolio";
+import { TabInkTheme, TAB_INKS } from "@/lib/constant/case-study";
+
+interface CaseCardProps {
+  project: Project;
+  index: number;
+  wide?: boolean;
+  styleIndex: number;
+}
+
+export default function CaseCard({
+  project,
+  index,
+  wide = false,
+  styleIndex,
+}: CaseCardProps) {
+  const service = getServiceBySlug(project.service);
+  const theme = TAB_INKS[styleIndex % TAB_INKS.length] as TabInkTheme;
+  const stat1 = project.stats[0];
+  const stat2 = project.stats[1];
+
+  const challengeBlock = project.body.find((b, idx) => {
+    if (b.type !== "paragraph") return false;
+    const prev = project.body[idx - 1];
+    return prev?.type === "heading" && prev.text.toLowerCase().includes("challenge");
+  });
+  const challengeText =
+    challengeBlock && "text" in challengeBlock ? challengeBlock.text : null;
+
+  const tilt = index % 2 === 0 ? "motion-safe:-rotate-1" : "motion-safe:rotate-1";
+
+  return (
+    <Link
+      href={`/portfolio/case-studies/${project.slug}`}
+      className="group block rounded-[2.4rem] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+    >
+      <article
+        className={cn(
+          "relative block rounded-[2rem] bg-white ring-1 ring-[#132B3F]/10 shadow-sm transition-transform duration-300 ease-out group-hover:rotate-0 group-hover:shadow-xl group-hover:shadow-[#132B3F]/10",
+          tilt,
+        )}
+      >
+        <div
+          className={cn(
+            "relative w-full overflow-hidden rounded-t-[2rem] bg-muted",
+            wide
+              ? "aspect-4/3 md:aspect-21/9 min-h-[420px] md:min-h-[280px]"
+              : "aspect-4/3 md:aspect-16/10 min-h-[420px] md:min-h-[340px]",
+          )}
+        >
+          <Image
+            src={project.cover.src}
+            alt={project.cover.alt}
+            fill
+            priority={index < 2}
+            sizes={wide ? "100vw" : "(min-width: 1024px) 50vw, 100vw"}
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none"
+          />
+
+          <div
+            className="w-0 group-hover:w-auto pointer-events-none absolute inset-x-0 bottom-0 flex flex-col bg-white/95 backdrop-blur-sm px-5 pt-5 pb-6 sm:px-6 transition-all duration-500 ease-out"
+            style={{
+              transform: "translateY(0)",
+              transitionDelay: "0.08s"
+              
+            }}
+          >
+            <div
+              className="flex flex-col gap-3.5 opacity-0 translate-y-4 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:translate-y-0 motion-reduce:opacity-100 motion-reduce:translate-y-0"
+              style={{ transitionDelay: "0.08s" }}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={cn(
+                    "text-xs font-black tracking-[0.2em] uppercase flex items-center gap-1.5",
+                    theme.accent,
+                  )}
+                >
+                  <Sparkle className="size-3" />
+                  {project.client}
+                </span>
+                <span aria-hidden="true" className="h-3 w-px bg-[#132B3F]/15" />
+                <span className="inline-flex items-center rounded-full bg-[#132B3F]/5 px-2.5 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-[#132B3F]/70">
+                  {service?.name}
+                </span>
+              </div>
+
+              <h3 className="line-clamp-1 text-2xl font-black tracking-tight text-[#132B3F] sm:text-3xl lg:text-4xl">
+                {project.title}
+              </h3>
+
+              <p className="mt-1 line-clamp-2 block text-sm leading-relaxed text-[#132B3F]/70 lg:text-base">
+                {project.excerpt}
+              </p>
+
+              {challengeText && (
+                <p className="mt-2 line-clamp-1 text-xs leading-relaxed text-[#132B3F]/60">
+                  Challenge: {challengeText}
+                </p>
+              )}
+
+              <div
+                className="mt-3 inline-flex items-center gap-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] uppercase"
+                style={{ transitionDelay: "0.28s" }}
+              >
+                <RollingText className={cn("inline-block", theme.ctaText)}>
+                  Read full case study
+                </RollingText>
+                <ArrowUpRight aria-hidden="true" className={cn("size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5", theme.ctaText)} />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="p-5 sm:p-6 pt-0">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 -mt-2">
+            {stat1 && (
+              <StatInline
+                value={stat1.value}
+                label={stat1.label}
+                color={theme.statColor}
+                delay={0}
+              />
+            )}
+            {stat2 && (
+              <StatInline
+                value={stat2.value}
+                label={stat2.label}
+                color={theme.statColor2}
+                delay={0.15}
+              />
+            )}
+          </div>
+
+          {service?.href && (
+            <div className="mt-4 pt-3 border-t border-[#132B3F]/10">
+              <Link
+                href={service.href}
+                className={cn(
+                  "inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider transition-colors",
+                  theme.accent,
+                )}
+              >
+                Explore {service.name}
+                <ArrowUpRight className="size-3.5" />
+              </Link>
+            </div>
+          )}
+        </div>
+      </article>
+    </Link>
+  );
+}
+
+function StatInline({
+  value,
+  label,
+  color,
+  delay,
+}: {
+  value: string;
+  label: string;
+  color: string;
+  delay: number;
+}) {
+  return (
+    <div className="flex items-baseline gap-2">
+      <div className="text-xl sm:text-2xl font-black tabular-nums tracking-tight" style={{ color }}>
+        {value}
+      </div>
+      <div className="text-[0.7rem] sm:text-xs font-semibold text-[#132B3F]/60 uppercase tracking-wider line-clamp-1">
+        {label}
+      </div>
+    </div>
+  );
+}

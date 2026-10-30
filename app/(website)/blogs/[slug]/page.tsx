@@ -177,7 +177,7 @@ async function ArticleContent({ params }: { params: Params }) {
             >
               From the field
             </span>
-            <div className="relative aspect-16/9 overflow-hidden rounded-[1.6rem] bg-muted">
+            <div className="relative aspect-video overflow-hidden rounded-[1.6rem] bg-muted">
               <Image
                 src={post.cover.src}
                 alt={post.cover.alt}

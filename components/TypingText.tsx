@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useRef } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 export default function TypingText({
   children,
@@ -14,25 +14,44 @@ export default function TypingText({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.65 });
-  const reducedMotion = useReducedMotion();
+  const reduced = useReducedMotion();
+  const [length, setLength] = useState(0);
 
-  if (reducedMotion) return <>{children}</>;
+  useEffect(() => {
+    if (reduced) {
+      setLength(children.length);
+      return;
+    }
+    if (!inView) {
+      setLength(0);
+      return;
+    }
+
+    let timer: ReturnType<typeof setInterval>;
+    const start = setTimeout(() => {
+      timer = setInterval(() => {
+        setLength((n) => {
+          if (n >= children.length) {
+            clearInterval(timer);
+            return n;
+          }
+          return n + 1;
+        });
+      }, speed * 1000);
+    }, delay * 1000);
+
+    return () => {
+      clearTimeout(start);
+      clearInterval(timer);
+    };
+  }, [inView, reduced, delay, speed, children.length]);
+
+  if (reduced) return <>{children}</>;
 
   return (
     <span ref={ref}>
+      <span aria-hidden="true">{children.slice(0, length)}</span>
       <span className="sr-only">{children}</span>
-      <span aria-hidden="true">
-        {Array.from(children).map((character, index) => (
-          <motion.span
-            key={`${character}-${index}`}
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.01, delay: delay + index * speed }}
-          >
-            {character}
-          </motion.span>
-        ))}
-      </span>
     </span>
   );
 }

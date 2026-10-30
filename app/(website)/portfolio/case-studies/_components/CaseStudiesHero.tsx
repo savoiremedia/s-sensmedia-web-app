@@ -8,7 +8,7 @@ import {
   PlusGrid,
   Sparkle,
   Squiggle,
-} from "../../_components/Doodles";
+} from "@/app/(website)/_components/Doodles";
 
 function CircleTextBadge({
   id,

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import { getProjects } from "@/lib/constant/portfolio";
-import CaseStudiesHero from "../_components/CaseStudiesHero";
-import WorkCaseStudiesList from "../_components/WorkCaseStudiesList";
+import CaseStudiesHero from "./_components/CaseStudiesHero";
+import WorkCaseStudiesList from "./_components/WorkCaseStudiesList";
 
 export const metadata: Metadata = {
   title: "Case Studies - S-Sense Media",

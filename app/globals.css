@@ -170,8 +170,7 @@
   --dot-color: color-mix(in oklab, var(--background) 45%, transparent);
 }
 
-/* Blog card fold: title/description slide up from the cover on
-   hover-capable pointers; always visible on touch devices. */
+
 .blog-fold {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -182,27 +181,30 @@
   }
 
   .group:hover .blog-fold,
-  .group:focus-within .blog-fold {
+  .group:hover,
+  .group:focus-within .blog-fold,
+  .group:focus-within {
     transform: translateY(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blog-fold {
+  .blog-fold{
     transition: none;
   }
 }
 
 /* Hover fold panel contents stagger in one after another:
-   ink bar → title → excerpt → CTA */
-.blog-fold > span {
+   meta → title → excerpt → CTA */
+.blog-fold > div {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.group:hover .blog-fold > span {
+.group:hover .blog-fold > div,
+.group:focus-within .blog-fold > div {
   opacity: 1;
   transform: translateY(0);
 }
@@ -210,12 +212,37 @@
 /* On touch / no-hover screens the fold panel is already static -
    show its title + description without needing a hover. */
 @media (hover: none) {
-  .blog-fold > span {
+  .blog-fold > div {
     opacity: 1;
     transform: none;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .blog-fold > div {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Blog fold legacy - keep for backwards compat */
+@media (hover: hover) and (pointer: fine) {
+  .blog-fold > span {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .group:hover .blog-fold > span {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (hover: none) {
+  .blog-fold > span {
+    opacity: 1;
+    transform: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .blog-fold > span {
     transition: none;
