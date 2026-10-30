@@ -53,7 +53,7 @@ export default function WhatYouGet() {
                 Get a free trial
               </Link>
               <Link
-                href="/portfolio/case-studies"
+                href="/portfolio/"
                 className={buttonVariants({
                   variant: "outline",
                   size: "lg",

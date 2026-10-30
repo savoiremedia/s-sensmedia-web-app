@@ -62,7 +62,7 @@ export default function StoryCta() {
                 Send us a message <Send />
               </Link>
               <Link
-                href="/portfolio/case-studies"
+                href="/portfolio"
                 className={cn(
                   "inline-flex h-10 items-center gap-1.5 rounded-4xl bg-[#FFD84D] px-4 text-sm font-medium text-[#132B3F] transition-[background-color] hover:bg-[#FFD84D]/80",
                 )}

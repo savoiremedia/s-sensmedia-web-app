@@ -61,8 +61,8 @@ async function CaseStudyContent({ params }: { params: Params }) {
   const service = getServiceBySlug(project.service);
   const next = getNextProject(project.slug);
   const serviceHref = service
-    ? `/portfolio/case-studies?service=${encodeURIComponent(service.slug)}`
-    : "/portfolio/case-studies";
+    ? `/portfolio?service=${encodeURIComponent(service.slug)}`
+    : "/portfolio";
   const fileNumber = getProjects().findIndex((p) => p.slug === project.slug) + 1;
 
   return (
@@ -103,7 +103,7 @@ async function CaseStudyContent({ params }: { params: Params }) {
 function BackLink() {
   return (
     <Link
-      href="/portfolio/case-studies"
+      href="/portfolio"
       className="group mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-muted/40 px-4 py-2 text-xs font-bold text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
     >
       <ArrowLeft

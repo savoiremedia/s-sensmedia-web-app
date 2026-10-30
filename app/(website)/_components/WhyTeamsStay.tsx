@@ -13,10 +13,10 @@ const CARD_STYLES = [
 ];
 
 const CARD_ROTATIONS = [
-  "-rotate-2 group-hover/card:rotate-0",
-  "rotate-1.5 group-hover/card:rotate-0",
-  "rotate-1 group-hover/card:rotate-0",
-  "-rotate-1.5 group-hover/card:rotate-0",
+  "rotate-2",
+  "-rotate-2",
+  "rotate-2",
+  "-rotate-2",
 ];
 
 export default function WhyTeamsStay() {
@@ -72,7 +72,7 @@ export default function WhyTeamsStay() {
                 <ScrollStaggerItem key={reason.title}>
                   <div
                     className={cn(
-                      "group/card relative h-full rounded-[1.75rem] p-7 shadow-lg transition-transform duration-300 ease-out md:p-9",
+                      "group hover:rotate-0 relative h-full rounded-[1.75rem] p-7 shadow-lg transition-transform duration-300 ease-out md:p-9",
                       style.card,
                       style.ink,
                       CARD_ROTATIONS[index % CARD_ROTATIONS.length],

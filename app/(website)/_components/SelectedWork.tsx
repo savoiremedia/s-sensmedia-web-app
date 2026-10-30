@@ -37,7 +37,7 @@ export default function SelectedWork() {
             Selected work.
           </h2>
           <Link
-            href="/portfolio/case-studies"
+            href="/portfolio"
             className="group inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-primary"
           >
             <RollingText>All case studies</RollingText>
@@ -51,7 +51,7 @@ export default function SelectedWork() {
         eyebrow={lead.client}
         title={lead.title}
         description={lead.excerpt}
-        href={`/portfolio/case-studies/${lead.slug}`}
+        href={`/portfolio/${lead.slug}`}
         watermark="WORK"
         image={{ src: lead.cover.src, alt: lead.cover.alt }}
         stats={lead.stats}
@@ -62,7 +62,7 @@ export default function SelectedWork() {
           {supporting.map((project) => (
             <article key={project.slug}>
               <Link
-                href={`/portfolio/case-studies/${project.slug}`}
+                href={`/portfolio/${project.slug}`}
                 className="group relative block aspect-16/10 overflow-hidden rounded-2xl bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <ParallaxImage
@@ -79,7 +79,7 @@ export default function SelectedWork() {
               </p>
               <h3 className="mt-1.5 text-xl leading-snug font-semibold tracking-tight text-balance">
                 <Link
-                  href={`/portfolio/case-studies/${project.slug}`}
+                  href={`/portfolio/${project.slug}`}
                   className="underline-offset-4 hover:underline"
                 >
                   {project.title}

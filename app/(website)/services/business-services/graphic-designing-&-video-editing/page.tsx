@@ -21,7 +21,7 @@ export default function GraphicDesigningAndVideoEditing() {
         primary={{ label: "Get a free quote", href: "/contact-us" }}
         secondary={{
           label: "See our case studies",
-          href: "/portfolio/case-studies",
+          href: "/portfolio",
         }}
       />
       <FormatSpecimen />

@@ -23,7 +23,7 @@ export default function CrossedRibbons({
 
   const strip = (reverse: boolean, duration: string) => (
     <div
-      className="flex w-max items-center py-4 text-[clamp(1.6rem,5vw,3.5rem)] leading-none font-black tracking-tight whitespace-nowrap uppercase motion-reduce:[animation-play-state:paused]"
+      className="flex w-max items-center py-4 text-[clamp(1.6rem,5vw,3.5rem)] leading-none font-black tracking-tight whitespace-nowrap uppercase motion-reduce:paused"
       style={{
         animation: `brand-marquee ${duration} linear infinite${reverse ? " reverse" : ""}`,
       }}

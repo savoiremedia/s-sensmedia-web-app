@@ -22,7 +22,7 @@ export default function DesigningDevelopment() {
         primary={{ label: "Get a free quote", href: "/contact-us" }}
         secondary={{
           label: "See our case studies",
-          href: "/portfolio/case-studies",
+          href: "/portfolio/",
         }}
       />
       <SiteSkeleton />

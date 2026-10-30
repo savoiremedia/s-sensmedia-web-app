@@ -42,17 +42,26 @@ export default function CaseCard({
     index % 2 === 0 ? "motion-safe:-rotate-1" : "motion-safe:rotate-1";
 
   return (
-    <Link
-      href={`/portfolio/case-studies/${project.slug}`}
-      className="group block rounded-[2.4rem] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-    >
+    <div className="group relative rounded-[2.4rem]">
       <article
         className={cn(
           "relative block rounded-[2rem] bg-white ring-1 ring-[#132B3F]/10 shadow-sm transition-transform duration-300 ease-out group-hover:rotate-0 group-hover:shadow-xl group-hover:shadow-[#132B3F]/10",
           tilt,
         )}
       >
-        <div className="relative">
+        {/* The whole card is one link, stretched over the card instead of
+            wrapping it. A second <a> nested inside another <a> is invalid
+            HTML - the browser closes the outer anchor on parse and drags the
+            card markup out of it, which knocks the cover stickers below the
+            image on devices that render before React hydrates. */}
+        <Link
+          href={`/portfolio/${project.slug}`}
+          className="absolute inset-0 z-0 rounded-[2rem] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        >
+          <span className="sr-only">Read the {project.title} case study</span>
+        </Link>
+
+        <div className="pointer-events-none relative z-10">
           <div
             className={cn(
               "relative w-full overflow-hidden rounded-t-[2rem] bg-muted",
@@ -71,31 +80,16 @@ export default function CaseCard({
             />
           </div>
 
-         
+          {/* Caption panel. It sits under the image on touch and narrow screens,
+              and folds open across the image on wide screens with a pointer. */}
           <div
-            className="pointer-events-none flex flex-col px-5 pt-5 pb-4 transition-all duration-500 ease-out sm:px-6 sm:pb-5 lg:pb-6 fine-pointer:absolute fine-pointer:inset-x-0 fine-pointer:bottom-0 fine-pointer:w-0 fine-pointer:bg-white/95 fine-pointer:backdrop-blur-sm group-hover:w-auto motion-reduce:transition-none"
+            className="flex flex-col px-5 pt-5 transition-all duration-500 ease-out sm:px-6 sm:pb-5 fine-pointer:absolute fine-pointer:inset-x-0 fine-pointer:bottom-0 fine-pointer:w-0 fine-pointer:bg-white/95 fine-pointer:backdrop-blur-sm group-hover:w-auto motion-reduce:transition-none"
             style={{ transitionDelay: "0.08s" }}
           >
             <div
               className="flex flex-col gap-3.5 opacity-100 translate-y-0 transition-all duration-500 ease-out fine-pointer:opacity-0 fine-pointer:translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 motion-reduce:transition-none"
               style={{ transitionDelay: "0.08s" }}
             >
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={cn(
-                    "text-xs font-black tracking-[0.2em] uppercase flex items-center gap-1.5",
-                    theme.accent,
-                  )}
-                >
-                  <Sparkle className="size-3" />
-                  {project.client}
-                </span>
-                <span aria-hidden="true" className="h-3 w-px bg-[#132B3F]/15" />
-                <span className="inline-flex items-center rounded-full bg-[#132B3F]/5 px-2.5 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-[#132B3F]/70">
-                  {service?.name}
-                </span>
-              </div>
-
               <h3 className="line-clamp-2 text-2xl font-black tracking-tight text-[#132B3F] sm:text-3xl lg:line-clamp-1 lg:text-4xl">
                 {project.title}
               </h3>
@@ -111,7 +105,7 @@ export default function CaseCard({
               )}
 
               <div
-                className="mt-3 inline-flex items-center gap-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] uppercase"
+                className="mt-3 md:hidden inline-flex items-center gap-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] uppercase"
                 style={{ transitionDelay: "0.28s" }}
               >
                 <RollingText className={cn("inline-block", theme.ctaText)}>
@@ -129,7 +123,7 @@ export default function CaseCard({
           </div>
         </div>
 
-        <div className="px-5 pt-4 pb-5 lg:p-6 lg:pt-0 ">
+        <div className="pointer-events-none relative z-10 px-5 pt-4 pb-5 lg:p-6 lg:pt-0">
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 md:mt-5">
             {stat1 && (
               <StatInline
@@ -148,11 +142,11 @@ export default function CaseCard({
           </div>
 
           {service?.href && (
-            <div className="mt-4 pt-3 border-t border-[#132B3F]/10">
+            <div className="mt-4 md:hidden pt-3 border-t border-[#132B3F]/10">
               <Link
                 href={service.href}
                 className={cn(
-                  "inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider transition-colors",
+                  "pointer-events-auto relative z-20 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider transition-colors",
                   theme.accent,
                 )}
               >
@@ -162,8 +156,36 @@ export default function CaseCard({
             </div>
           )}
         </div>
+
+        {/* Identity sits on the cover itself - client, service and the live
+            site - so it reads before the card opens. It lives outside the
+            card link so its own anchor stays valid HTML. */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 p-4">
+          <span className="inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FF8A5C] px-3.5 py-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-white uppercase shadow-md">
+            <Sparkle aria-hidden="true" className="size-3" />
+            {project.client}
+          </span>
+
+          <div className="flex flex-col items-end gap-2">
+            <span className="inline-flex rotate-1 items-center rounded-full border-2 border-dashed border-[#FFF4DE]/60 bg-[#132B3F]/80 px-3.5 py-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-[#FFF4DE] uppercase backdrop-blur-xs">
+              {service?.name}
+            </span>
+
+            {project.website ? (
+              <a
+                href={project.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pointer-events-auto inline-flex -rotate-1 items-center gap-1.5 rounded-full bg-[#FFD84D] px-3.5 py-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-[#132B3F] uppercase shadow-md transition-transform duration-300 hover:rotate-0 motion-reduce:transition-none"
+              >
+                Visit website
+                <ArrowUpRight aria-hidden="true" className="size-3.5" />
+              </a>
+            ) : null}
+          </div>
+        </div>
       </article>
-    </Link>
+    </div>
   );
 }
 

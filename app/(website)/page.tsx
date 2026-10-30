@@ -43,7 +43,7 @@ export default function Home() {
         primary={{ label: "Send us a message", href: "/contact-us" }}
         secondary={{
           label: "See our case studies",
-          href: "/portfolio/case-studies",
+          href: "/portfolio",
         }}
       />
     </>

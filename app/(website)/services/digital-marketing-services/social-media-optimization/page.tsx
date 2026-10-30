@@ -21,7 +21,7 @@ export default function SocialMediaOptimization() {
         primary={{ label: "Get a free audit", href: "/contact-us" }}
         secondary={{
           label: "See our case studies",
-          href: "/portfolio/case-studies",
+          href: "/portfolio/",
         }}
       />
       <ContentCalendar />

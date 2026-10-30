@@ -26,8 +26,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/study/case-studies/:path*",
-        destination: "/portfolio/case-studies/:path*",
+        source: "/study/:path*",
+        destination: "/portfolio/:path*",
         permanent: true,
       },
     ];

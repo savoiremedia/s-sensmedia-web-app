@@ -89,11 +89,7 @@ export const NAVBAR_MENU: NavbarItem[] = [
     ],
   },
   {
-    name: "Portfolio",
-    subMenu: [
-      { name: "Our Work", link: "/portfolio/our-work" },
-      { name: "Case Studies", link: "/portfolio/case-studies" },
-    ],
+    name: "Portfolio", link: "/portfolio"
   },
   { name: "Blogs", link: "/blogs" },
   { name: "Contact Us", link: "/contact-us" },

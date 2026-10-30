@@ -25,7 +25,7 @@ export default function Consultant() {
         }}
         secondary={{
           label: "See our case studies",
-          href: "/portfolio/case-studies",
+          href: "/portfolio",
         }}
       />
       <WhyChooseChecklist />

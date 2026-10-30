@@ -23,7 +23,7 @@ export default function InfluencerMarketing() {
         primary={{ label: "Get a free trial", href: "/contact-us" }}
         secondary={{
           label: "See our case studies",
-          href: "/portfolio/case-studies",
+          href: "/portfolio/",
         }}
       />
       <MatchBand />

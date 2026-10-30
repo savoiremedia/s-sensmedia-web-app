@@ -22,7 +22,7 @@ export default function AffiliateMarketing() {
         primary={{ label: "Become an affiliate", href: "/contact-us" }}
         secondary={{
           label: "See our case studies",
-          href: "/portfolio/case-studies",
+          href: "/portfolio",
         }}
       />
       <ReferralPanel />

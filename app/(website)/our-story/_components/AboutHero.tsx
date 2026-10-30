@@ -56,7 +56,7 @@ export default function AboutHero() {
               Send us a message <Send />
             </Link>
             <Link
-              href="/portfolio/case-studies"
+              href="/portfolio"
               className={
                 buttonVariants({ variant: "outline", size: "lg" }) +
                 "flex items-center gap-3"

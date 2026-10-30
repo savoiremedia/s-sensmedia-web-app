@@ -134,7 +134,7 @@ export default function HomeHero() {
             >
               {TILE_PROJECT ? (
                 <Link
-                  href={`/portfolio/case-studies/${TILE_PROJECT.slug}`}
+                  href={`/portfolio/${TILE_PROJECT.slug}`}
                   aria-label={`Case study: ${TILE_PROJECT.client}`}
                   className="group/tile relative block size-16 shrink-0 -rotate-6 overflow-hidden rounded-xl bg-muted shadow-lg ring-4 ring-background md:size-24"
                 >
@@ -214,7 +214,7 @@ export default function HomeHero() {
           transition={{ ...HERO_LINE.show.transition, delay: 0.8 }}
         >
           <Link
-            href="/portfolio/case-studies"
+            href="/portfolio/"
             className="group mt-6 inline-flex items-center gap-2 text-sm font-medium"
           >
             <RollingText>See the work behind it</RollingText>

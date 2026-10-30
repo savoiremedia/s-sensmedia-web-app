@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import RollingText from "@/components/RollingText";
-import { cn } from "@/lib/utils";
 import type { Project } from "@/lib/constant/portfolio";
 
 type NextCaseStudyProps = {
@@ -30,7 +29,7 @@ export default function NextCaseStudy({ project }: NextCaseStudyProps) {
 
         <ScrollStaggerItem>
           <Link
-            href={`/portfolio/case-studies/${project.slug}`}
+            href={`/portfolio/${project.slug}`}
             className="group mt-8 block rounded-[2.4rem] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
             <article className="grid overflow-hidden rounded-[2rem] bg-white ring-1 ring-[#132B3F]/10 shadow-sm transition-shadow duration-300 group-hover:shadow-xl group-hover:shadow-[#132B3F]/10 md:grid-cols-2">

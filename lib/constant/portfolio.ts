@@ -6,14 +6,13 @@ export type CaseStudyBlock =
 export type Project = {
   slug: string;
   title: string;
-  /** Placeholder client name - replace with real client + permission. */
   client: string;
-  /** Slug into PORTFOLIO_SERVICES. */
+  /** Live client site. Placeholder host - swap in the real URL. */
+  website?: string;
   service: string;
   year: string;
   excerpt: string;
   cover: { src: string; alt: string };
-  /** Sample numbers - replace with real, verified results. */
   stats: { value: string; label: string }[];
   body: CaseStudyBlock[];
 };
@@ -24,7 +23,6 @@ export type PortfolioService = {
   href: string;
 };
 
-/** The twelve service lines, matching the Services nav. */
 export const PORTFOLIO_SERVICES: PortfolioService[] = [
   {
     name: "Branding",
@@ -88,15 +86,13 @@ export const PORTFOLIO_SERVICES: PortfolioService[] = [
   },
 ];
 
-/**
- * Placeholder projects - names and numbers are samples, not real clients.
- * One template (/portfolio/case-studies/[slug]) renders all of these.
- */
+
 export const PROJECTS: Project[] = [
   {
     slug: "aurelia-jewels-search",
     title: "Rebuilding search campaigns around real margins",
     client: "Aurelia Jewels",
+    website: "https://aurelia-jewels.example.com",
     service: "search-engine-marketing",
     year: "2026",
     excerpt:
@@ -135,6 +131,7 @@ export const PROJECTS: Project[] = [
     slug: "verde-skincare-funnel",
     title: "An e-commerce funnel that stopped leaking at checkout",
     client: "Verdé Skincare",
+    website: "https://verde-skincare.example.com",
     service: "e-commerce-marketing",
     year: "2025",
     excerpt:
@@ -169,6 +166,7 @@ export const PROJECTS: Project[] = [
     slug: "nest-and-nook-social",
     title: "A home decor feed people actually save",
     client: "Nest & Nook",
+    website: "https://nest-and-nook.example.com",
     service: "social-media-marketing",
     year: "2025",
     excerpt:
@@ -203,6 +201,7 @@ export const PROJECTS: Project[] = [
     slug: "metrocabs-booking-site",
     title: "A booking site rebuilt in six weeks",
     client: "MetroCabs",
+    website: "https://metrocabs.example.com",
     service: "designing-development",
     year: "2025",
     excerpt:
@@ -237,6 +236,7 @@ export const PROJECTS: Project[] = [
     slug: "saffron-and-sage-video",
     title: "A menu, a reel format, and a queue out the door",
     client: "Saffron & Sage",
+    website: "https://saffron-and-sage.example.com",
     service: "graphic-designing-video-editing",
     year: "2024",
     excerpt:
@@ -271,6 +271,7 @@ export const PROJECTS: Project[] = [
     slug: "lumen-interiors-brand",
     title: "One identity system for a studio that outgrew its logo",
     client: "Lumen Interiors",
+    website: "https://lumen-interiors.example.com",
     service: "branding",
     year: "2024",
     excerpt:
@@ -305,6 +306,7 @@ export const PROJECTS: Project[] = [
     slug: "trailhead-paid-ads",
     title: "Cutting spend while scaling orders",
     client: "Trailhead Outdoors",
+    website: "https://trailhead-outdoors.example.com",
     service: "paid-advertising",
     year: "2026",
     excerpt:
@@ -343,6 +345,7 @@ export const PROJECTS: Project[] = [
     slug: "paws-and-whiskers-social",
     title: "Turning a pet store into a daily follow",
     client: "Paws & Whiskers",
+    website: "https://paws-and-whiskers.example.com",
     service: "social-media-optimization",
     year: "2025",
     excerpt:
@@ -377,6 +380,7 @@ export const PROJECTS: Project[] = [
     slug: "urban-tadka-influencers",
     title: "Creator-led launches for a cloud kitchen",
     client: "Urban Tadka",
+    website: "https://urban-tadka.example.com",
     service: "influencer-marketing",
     year: "2025",
     excerpt:
@@ -411,6 +415,7 @@ export const PROJECTS: Project[] = [
     slug: "finlock-homes-seo",
     title: "Ranking for the searches that lead to site visits",
     client: "Finlock Homes",
+    website: "https://finlock-homes.example.com",
     service: "search-engine-optimization",
     year: "2024",
     excerpt:
@@ -449,6 +454,7 @@ export const PROJECTS: Project[] = [
     slug: "bloom-fitness-consulting",
     title: "A growth audit that stopped the budget bleed",
     client: "Bloom Fitness",
+    website: "https://bloom-fitness.example.com",
     service: "consultant",
     year: "2024",
     excerpt:
@@ -483,6 +489,7 @@ export const PROJECTS: Project[] = [
     slug: "masala-box-affiliate",
     title: "A referral program that pays for itself",
     client: "Masala Box",
+    website: "https://masala-box.example.com",
     service: "affiliate-marketing",
     year: "2025",
     excerpt:
@@ -517,6 +524,7 @@ export const PROJECTS: Project[] = [
     slug: "vidya-online-exam-search",
     title: "Exam-season search, planned a quarter ahead",
     client: "Vidya Online",
+    website: "https://vidya-online.example.com",
     service: "search-engine-marketing",
     year: "2025",
     excerpt:
@@ -551,6 +559,7 @@ export const PROJECTS: Project[] = [
     slug: "clearroute-logistics-brand",
     title: "A B2B brand that finally looks like the operation",
     client: "ClearRoute Logistics",
+    website: "https://clearroute-logistics.example.com",
     service: "branding",
     year: "2026",
     excerpt:
