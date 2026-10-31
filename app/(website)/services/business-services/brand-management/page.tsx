@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
-import ServiceHero from "@/components/ServiceHero";
+import BrandHero from "./_components/BrandHero";
 import PartnerBenefits from "./_components/PartnerBenefits";
 import PositioningStatement from "./_components/PositioningStatement";
 import WhyChooseMatrix from "./_components/WhyChooseMatrix";
@@ -15,15 +15,7 @@ export const metadata: Metadata = {
 export default function BrandManagement() {
   return (
     <>
-      <ServiceHero
-        title="Brand management that makes you the obvious choice."
-        description="A brand is more than a tagline and a logo - it's the reason people come back. We build, manage and grow brands end to end: positioning, identity, content and the campaigns that carry them."
-        primary={{ label: "Get a free quote", href: "/contact-us" }}
-        secondary={{
-          label: "See our case studies",
-          href: "/portfolio",
-        }}
-      />
+      <BrandHero />
       <PositioningStatement />
       <PartnerBenefits />
       <WhyChooseMatrix />

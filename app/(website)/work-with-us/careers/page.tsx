@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import CrossedRibbons from "@/components/CrossedRibbons";
-import Benefits from "./_components/Benefits";
 import CareersHero from "./_components/CareersHero";
+import Benefits from "./_components/Benefits";
 import MeetTeam from "./_components/MeetTeam";
 import OpenPositions from "./_components/OpenPositions";
 
@@ -16,8 +16,7 @@ export default function Careers() {
   return (
     <>
       <CareersHero />
-      <MeetTeam />
-      <Benefits />
+      <OpenPositions />
 
       <CrossedRibbons
         words={[
@@ -30,7 +29,9 @@ export default function Careers() {
         ]}
       />
 
-      <OpenPositions />
+      <MeetTeam />
+
+      <Benefits />
 
       <CtaBand
         heading="Know someone who’d be perfect?"

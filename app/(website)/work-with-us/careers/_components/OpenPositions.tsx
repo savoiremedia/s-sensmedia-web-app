@@ -1,25 +1,26 @@
 "use client";
 
 import { useLenis } from "lenis/react";
-import { ArrowRight } from "lucide-react";
 import { useState } from "react";
+import Reveal from "@/components/Reveal";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
-import { Button } from "@/components/ui/button";
 import { type Job, OPEN_POSITIONS } from "@/lib/constant/careers";
-import { cn } from "@/lib/utils";
-import { Sparkle, Squiggle } from "@/app/(website)/_components/Doodles";
+import { Squiggle, Sparkle } from "@/app/(website)/_components/Doodles";
 import ApplyForm from "./ApplyForm";
+import JobRow from "./JobRow";
 
-const CARD_ROTATIONS = ["-rotate-1", "rotate-1", "-rotate-2", "rotate-2"];
-
-const TYPE_STYLES: Record<Job["type"], string> = {
-  "Full-time": "bg-[#FFD84D] text-[#132B3F]",
-  Internship: "bg-[#FF8A5C] text-white",
-};
+const DEPARTMENT_COUNTS = OPEN_POSITIONS.reduce<Record<string, number>>(
+  (acc, job) => {
+    acc[job.department] = (acc[job.department] ?? 0) + 1;
+    return acc;
+  },
+  {},
+);
 
 export default function OpenPositions() {
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
   const lenis = useLenis();
 
   const handleApply = (job: Job) => {
@@ -40,89 +41,89 @@ export default function OpenPositions() {
     <>
       <section
         id="open-positions"
-        className="relative overflow-hidden border-t border-dashed border-[#132B3F]/20 py-16 md:px-10"
+        className="relative overflow-hidden border-t border-dashed border-[#132B3F]/20 py-16 md:px-10 md:py-24"
       >
         <ScrollShape
           rotate={-28}
           drift={-0.05}
-          className="absolute top-20 right-[6%] hidden size-5 text-[#FF8A5C]/60 md:block"
+          className="absolute top-24 right-[6%] hidden size-5 text-[#FF8A5C]/60 md:block"
         >
           <Sparkle className="doodle-drift size-full" />
         </ScrollShape>
+        <Sparkle
+          aria-hidden="true"
+          className="doodle-drift absolute bottom-24 left-[7%] hidden size-3 text-[#FFD84D] lg:block"
+          style={{ animationDelay: "1.8s" }}
+        />
 
-        <ScrollStagger className="relative">
-          <ScrollStaggerItem>
-            <p className="inline-flex -rotate-2 items-center rounded-full border-2 border-dashed border-[#132B3F] bg-[#FFF4DE] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.2em] text-[#132B3F] uppercase shadow-md">
-              {OPEN_POSITIONS.length} roles open
-            </p>
-          </ScrollStaggerItem>
-
-          <ScrollStaggerItem>
-            <h2 className="mt-5 max-w-2xl text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-[#132B3F]">
-              Find your next role
-            </h2>
-            <Squiggle aria-hidden="true" className="mt-4 w-28 text-[#FF8A5C]" />
-          </ScrollStaggerItem>
-
-          <ScrollStaggerItem>
-            <ul className="mt-12 grid gap-6 lg:grid-cols-2">
-              {OPEN_POSITIONS.map((job, index) => (
-                <li
-                  key={job.id}
-                  className={cn(
-                    "motion-safe:hover:rotate-0 flex flex-col rounded-[2rem] border-2 border-[#132B3F]/10 bg-white p-6 shadow-xl shadow-[#132B3F]/10 transition-transform duration-300 ease-out motion-reduce:transition-none",
-                    CARD_ROTATIONS[index % CARD_ROTATIONS.length],
-                  )}
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="text-lg font-black tracking-tight text-[#132B3F]">
-                        {job.title}
-                      </h3>
-                      <p className="mt-2 text-[0.65rem] font-bold tracking-[0.16em] text-[#132B3F]/55 uppercase">
-                        {job.department} · {job.location} · {job.experience}
-                      </p>
-                    </div>
-                    <span
-                      className={cn(
-                        "shrink-0 rounded-full px-3 py-1 text-[0.65rem] font-extrabold tracking-[0.14em] uppercase shadow-sm",
-                        TYPE_STYLES[job.type],
-                      )}
-                    >
-                      {job.type}
-                    </span>
-                  </div>
-
-                  <p className="mt-4 flex-1 border-t border-dashed border-[#132B3F]/20 pt-4 text-sm leading-relaxed text-[#132B3F]/70">
-                    {job.description}
-                  </p>
-
-                  <Button
-                    type="button"
-                    className="mt-6 self-start cursor-pointer bg-[#132B3F] px-6 text-xs font-bold tracking-[0.14em] text-[#FFF4DE] uppercase shadow-lg transition-colors hover:bg-[#FF8A5C]"
-                    onClick={() => handleApply(job)}
-                  >
-                    Apply for this role
-                    <ArrowRight aria-hidden="true" />
-                  </Button>
-                </li>
-              ))}
-            </ul>
-
-            {OPEN_POSITIONS.length === 0 && (
-              <p className="mt-8 text-[#132B3F]/70">
-                No open roles right now - but you can still introduce yourself
-                below.
+        <div className="relative mx-auto max-w-7xl">
+          <Reveal>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <p className="inline-flex -rotate-2 items-center rounded-full border-2 border-dashed border-[#132B3F] bg-[#FFD84D] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.2em] text-[#132B3F] uppercase shadow-md">
+                {OPEN_POSITIONS.length} roles open
               </p>
-            )}
-          </ScrollStaggerItem>
-        </ScrollStagger>
+              <p className="text-xs font-bold tracking-[0.2em] text-[#132B3F]/55 uppercase">
+                On-site in Ambernath &middot; Freshers welcome
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-7">
+              <h2 className="text-[clamp(2rem,5vw,3.75rem)] leading-[1.05] font-black tracking-tight text-[#132B3F]">
+                Find your next role.
+                <span className="block text-[#132B3F]/40">
+                  Pick a line, we&rsquo;ll take it from there.
+                </span>
+              </h2>
+              <Squiggle aria-hidden="true" className="mt-6 w-36 text-[#FF8A5C]" />
+            </Reveal>
+
+            <Reveal delay={0.12} className="lg:col-span-5 lg:pt-3">
+              <p className="max-w-sm leading-relaxed text-[#132B3F]/75">
+                {OPEN_POSITIONS.length} roles, one studio. Every seat owns real
+                client work from week one &mdash; with a senior next to you while
+                you find your feet.
+              </p>
+
+            
+            </Reveal>
+          </div>
+        </div>
+
+        <div className="relative mx-auto mt-14 max-w-7xl">
+          {OPEN_POSITIONS.length === 0 ? (
+            <p className="border-y border-[#132B3F]/15 py-10 text-[#132B3F]/70">
+              No open roles right now &mdash; but you can still introduce yourself
+              below.
+            </p>
+          ) : (
+            <ScrollStagger gap={0.06}>
+              <ol className="border-t-2 border-[#132B3F]/80">
+                {OPEN_POSITIONS.map((job, index) => (
+                  <li key={job.id}>
+                    <ScrollStaggerItem y={28}>
+                      <JobRow
+                        job={job}
+                        index={index}
+                        open={openId === job.id}
+                        onToggle={() =>
+                          setOpenId((current) =>
+                            current === job.id ? null : job.id,
+                          )
+                        }
+                        onApply={() => handleApply(job)}
+                      />
+                    </ScrollStaggerItem>
+                  </li>
+                ))}
+              </ol>
+            </ScrollStagger>
+          )}
+        </div>
       </section>
 
-      <ApplyForm
-        selectedJob={selectedJob}
-        onClear={() => setSelectedJob(null)}
-      />
+      <ApplyForm selectedJob={selectedJob} onClear={() => setSelectedJob(null)} />
     </>
   );
 }

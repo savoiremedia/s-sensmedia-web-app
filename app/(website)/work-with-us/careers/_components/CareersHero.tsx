@@ -1,128 +1,141 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import Link from "next/link";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import Reveal from "@/components/Reveal";
 import ScrollShape from "@/components/ScrollShape";
-import { buttonVariants } from "@/components/ui/button";
-import { CAREER_STATS } from "@/lib/constant/careers";
-import { cn } from "@/lib/utils";
+import { CAREER_STATS, OPEN_POSITIONS } from "@/lib/constant/careers";
 import CountUp from "@/app/(website)/_components/CountUp";
-import { DoodleLayer, PlusGrid, Sparkle } from "@/app/(website)/_components/Doodles";
+import {
+  DoodleLayer,
+  Halftone,
+  Orbit,
+  PlusGrid,
+  Sparkle,
+  Squiggle,
+} from "@/app/(website)/_components/Doodles";
+import SealBadge from "./SealBadge";
 
-const STAT_CARDS = [
-  { card: "bg-primary", ink: "text-primary-foreground", rotate: "-rotate-2" },
-  { card: "bg-[#FFD84D]", ink: "text-[#132B3F]", rotate: "rotate-2" },
-  { card: "bg-[#FF8A5C]", ink: "text-white", rotate: "rotate-1" },
-  { card: "bg-[#132B3F]", ink: "text-[#FFF4DE]", rotate: "-rotate-1" },
-];
+const primaryButton =
+  "inline-flex items-center gap-2 rounded-full bg-[#FF8A5C] px-6 py-3.5 text-xs font-extrabold tracking-[0.16em] text-white uppercase shadow-lg transition-colors duration-300 hover:bg-[#FFF4DE] hover:text-[#132B3F] focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none";
+
+const secondaryButton =
+  "inline-flex items-center gap-2 rounded-full border-2 border-dashed border-[#FFF4DE]/40 px-6 py-3.5 text-xs font-extrabold tracking-[0.16em] text-[#FFF4DE] uppercase transition-colors duration-300 hover:border-[#FFF4DE] hover:bg-[#FFF4DE]/10 focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none";
 
 export default function CareersHero() {
   return (
-    <section className="relative isolate overflow-hidden rounded-2xl bg-[#FFF4DE] px-6 pt-16 pb-14 md:px-10 md:pt-24">
+    <header className="relative isolate overflow-hidden rounded-3xl bg-[#132B3F] px-6 py-12 shadow-2xl md:px-10 md:py-16">
       <div
         aria-hidden="true"
-        className="hero-dots hero-dots--primary hero-dots--fade absolute inset-0"
+        className="hero-dots hero-dots--light absolute inset-0 opacity-40"
       />
 
+      <SealBadge
+        id="careers-hiring-seal"
+        words="We're hiring •"
+        textClass="fill-[#FFD84D]"
+        size="size-32"
+        duration={18}
+        className="-top-10 -right-8 hidden md:block lg:size-40"
+      >
+        <Sparkle className="doodle-drift size-6 text-[#FF8A5C]" />
+      </SealBadge>
+
       <DoodleLayer>
-        <PlusGrid className="absolute top-14 right-[8%] hidden size-14 text-[#132B3F]/10 lg:block" />
+        <Halftone className="absolute top-10 right-[22%] hidden size-14 text-[#FFF4DE]/15 lg:block" />
+        <Orbit className="absolute right-[8%] bottom-16 hidden size-16 text-[#FFD84D]/20 lg:block" />
+        <PlusGrid className="absolute top-1/2 left-[3%] hidden size-12 text-[#FFF4DE]/10 xl:block" />
         <ScrollShape
           rotate={38}
           drift={0.06}
-          className="absolute top-24 left-[4%] hidden size-5 text-[#FF8A5C]/70 md:block"
+          className="absolute bottom-28 left-[4%] hidden size-5 text-[#FF8A5C]/80 md:block"
         >
           <Sparkle className="doodle-drift size-full" />
         </ScrollShape>
-        <ScrollShape
-          rotate={-30}
-          drift={-0.05}
-          className="absolute right-[12%] bottom-24 hidden size-4 text-[#FFD84D] md:block"
-        >
-          <Sparkle className="doodle-drift size-full" />
-        </ScrollShape>
+        <Sparkle
+          aria-hidden="true"
+          className="doodle-drift absolute bottom-24 left-[46%] hidden size-3 text-[#FFD84D]/40 lg:block"
+          style={{ animationDelay: "2.4s" }}
+        />
       </DoodleLayer>
 
-      <ScrollStagger className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-        <ScrollStaggerItem>
-          <p className="inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FF8A5C] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.2em] text-white uppercase shadow-md">
-            <span className="size-1.5 rounded-full bg-white" />
-            Join our team
-          </p>
-        </ScrollStaggerItem>
-
-        <ScrollStaggerItem>
-          <h1
-            aria-label="Do work that gets noticed."
-            className="mt-6 text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.04] font-black tracking-tight text-[#132B3F]"
-          >
-            <span aria-hidden="true">D</span>
-            <Sparkle
-              aria-hidden="true"
-              className="inline-block size-[1em] animate-spin -mx-1 -mt-2 -rotate-12 text-[#FF8A5C] motion-reduce:[animation-play-state:paused]"
-            />
-            <span aria-hidden="true"> work that </span>
-            <span className="text-[#132B3F]/40">gets noticed.</span>
-          </h1>
-        </ScrollStaggerItem>
-
-        <ScrollStaggerItem>
-          <p className="mt-5 max-w-xl leading-relaxed text-[#132B3F]/75">
-            Join a young, fast-moving creative studio in Mumbai where ideas travel
-            fst, ownership comes early, and your work ships to real audiences -
-            not into a drawer.
-          </p>
-        </ScrollStaggerItem>
-
-        <ScrollStaggerItem>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="#open-positions"
-              className={buttonVariants({ variant: "default", size: "lg" })}
-            >
-              View open positions
-              <ArrowDown aria-hidden="true" />
-            </Link>
-            <Link
-              href="/work-with-us/meet-the-team"
-              className={buttonVariants({ variant: "outline", size: "lg" })}
-            >
-              Meet the team
-              <ArrowUpRight aria-hidden="true" />
-            </Link>
+      <div className="relative mx-auto max-w-7xl">
+        <Reveal y={20}>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FF8A5C] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.2em] text-white uppercase shadow-md">
+              <span className="size-1.5 rounded-full bg-white" />
+              Join our team
+            </p>
+            <p className="inline-flex rotate-1 items-center gap-1.5 rounded-full border-2 border-dashed border-[#FFF4DE]/40 px-3.5 py-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-[#FFF4DE]/85 uppercase">
+              <MapPin aria-hidden="true" className="size-3" />
+              Ambernath, Mumbai
+            </p>
           </div>
-        </ScrollStaggerItem>
-      </ScrollStagger>
+        </Reveal>
 
-      <ScrollStagger
-        className="relative mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-5 sm:grid-cols-4"
-        gap={0.12}
+        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+          <Reveal className="lg:col-span-7">
+            <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.98] font-black tracking-tight text-[#FFF4DE] text-balance">
+              Do work that
+              <span className="block text-[#FF8A5C]">
+                gets noticed
+                <Sparkle
+                  aria-hidden="true"
+                  className="ml-[0.1em] inline-block size-[0.5em] animate-spin -mt-[0.22em] -rotate-12 text-[#FFD84D] motion-reduce:[animation-play-state:paused]"
+                />
+                .
+              </span>
+            </h1>
+
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link href="#open-positions" className={primaryButton}>
+                View open positions
+                <ArrowDown aria-hidden="true" className="size-4" />
+              </Link>
+              <Link href="/work-with-us/meet-the-team" className={secondaryButton}>
+                Meet the team
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.12} className="lg:col-span-5 lg:pb-2">
+            <p className="max-w-md text-lg leading-relaxed text-[#FFF4DE]/75">
+              Join a young, fast-moving creative studio in Mumbai where ideas
+              travel fast, ownership comes early, and your work ships to real
+              audiences &mdash; not into a drawer.
+            </p>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.16}>
+          <Squiggle aria-hidden="true" className="mt-8 w-44 text-[#FFD84D]" />
+        </Reveal>
+      </div>
+
+      <Reveal
+        delay={0.2}
+        className="relative mx-auto mt-12 max-w-7xl border-y-2 border-dashed border-[#FFF4DE]/20 md:mt-16"
       >
-        {CAREER_STATS.map((stat, index) => {
-          const style = STAT_CARDS[index % STAT_CARDS.length];
-
-          return (
-            <ScrollStaggerItem key={stat.label}>
-              <div
-                className={cn(
-                  "motion-safe:hover:rotate-0 flex h-full flex-col items-center gap-2 rounded-[1.75rem] px-4 py-7 text-center shadow-lg transition-transform duration-300 ease-out motion-reduce:transition-none",
-                  style.card,
-                  style.ink,
-                  style.rotate,
-                )}
+        <dl className="grid grid-cols-2 sm:grid-cols-4">
+          {CAREER_STATS.map((stat, index) => (
+            <div
+              key={stat.label}
+              className="flex flex-col items-center gap-1.5 border-[#FFF4DE]/10 px-3 py-6 text-center transition-colors duration-300 hover:bg-[#FFF4DE]/5 sm:py-7 sm:[&:not(:last-child)]:border-r"
+            >
+              <dd
+                className={[
+                  "text-4xl leading-none font-black tracking-tight tabular-nums md:text-5xl",
+                  index === 1 || index === 3 ? "text-[#FF8A5C]" : "text-[#FFF4DE]",
+                ].join(" ")}
               >
-                <span className="text-4xl leading-none font-black tracking-tight md:text-5xl">
-                  <CountUp value={stat.value} delay={index * 0.1} duration={1.8} />
-                </span>
-                <span className="text-[0.65rem] font-bold tracking-[0.16em] uppercase opacity-80">
-                  {stat.label}
-                </span>
-              </div>
-            </ScrollStaggerItem>
-          );
-        })}
-      </ScrollStagger>
-    </section>
+                <CountUp value={stat.value} delay={index * 0.1} duration={1.8} />
+              </dd>
+              <dt className="text-[0.65rem] font-bold tracking-[0.16em] text-[#FFF4DE]/55 uppercase">
+                {stat.label}
+              </dt>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+    </header>
   );
 }

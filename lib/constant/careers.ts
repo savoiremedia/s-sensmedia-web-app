@@ -20,6 +20,7 @@ export type Job = {
   type: JobType;
   experience: string;
   description: string;
+  responsibilities: string[];
 };
 
 export const OPEN_POSITIONS: Job[] = [
@@ -32,6 +33,11 @@ export const OPEN_POSITIONS: Job[] = [
     experience: "0 – 2 years",
     description:
       "Plan and publish daily content across Instagram, Facebook and LinkedIn, engage with communities, and turn trends into measurable reach for our clients.",
+    responsibilities: [
+      "Own the content calendar for three or four client accounts and keep it a week ahead, not a day behind.",
+      "Write captions, brief the designer, and publish across Instagram, Facebook and LinkedIn.",
+      "Read the insights every Monday and tell the client what actually earned reach.",
+    ],
   },
   {
     id: "seo-executive",
@@ -42,6 +48,11 @@ export const OPEN_POSITIONS: Job[] = [
     experience: "0 – 2 years",
     description:
       "Run keyword research, on-page and technical SEO for client websites, track rankings, and turn search data into content opportunities.",
+    responsibilities: [
+      "Run keyword and competitor research that turns into a content plan, not a spreadsheet nobody opens.",
+      "Fix on-page and technical issues: titles, schema, internal links, page speed.",
+      "Track rankings and traffic in Search Console and GA4, and report what changed and why.",
+    ],
   },
   {
     id: "graphic-designer",
@@ -52,6 +63,11 @@ export const OPEN_POSITIONS: Job[] = [
     experience: "1 – 3 years",
     description:
       "Design social media creatives, brand identities, ad collateral and short-form video edits for a varied roster of brands.",
+    responsibilities: [
+      "Design social creatives, ad sets and brand collateral across a varied client roster.",
+      "Take a brief from concept to final files while keeping the brand system intact.",
+      "Edit short-form video when a campaign needs motion, not just stills.",
+    ],
   },
   {
     id: "web-developer",
@@ -62,6 +78,11 @@ export const OPEN_POSITIONS: Job[] = [
     experience: "1 – 3 years",
     description:
       "Build and maintain fast, accessible marketing websites with Next.js, Tailwind and headless CMS integrations for our clients.",
+    responsibilities: [
+      "Build marketing sites in Next.js and Tailwind that score well on Core Web Vitals.",
+      "Wire up headless CMS content models so the team can publish without a developer.",
+      "Handle responsive layout, accessibility, and the small details that make a site feel finished.",
+    ],
   },
   {
     id: "performance-marketing-intern",
@@ -72,6 +93,11 @@ export const OPEN_POSITIONS: Job[] = [
     experience: "Freshers welcome",
     description:
       "Learn Meta and Google Ads hands-on: assist with campaign setup, monitoring and reporting under senior mentors. Paid, full-time internship.",
+    responsibilities: [
+      "Set up and monitor Meta and Google campaigns alongside a senior strategist.",
+      "Pull weekly reports on spend, CTR and ROAS, and flag what is drifting.",
+      "Learn the account structure, tracking and creative testing that make paid media work.",
+    ],
   },
 ];
 
