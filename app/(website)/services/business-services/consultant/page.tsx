@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
-import ServiceHero from "@/components/ServiceHero";
 import { CONSULTATION_CALENDLY_URL } from "@/lib/constant/consultant";
 import BookingPanel from "./_components/BookingPanel";
 import WhatYouGet from "./_components/WhatYouGet";
 import WhyChooseChecklist from "./_components/WhyChooseChecklist";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 
 export const metadata: Metadata = {
   title: "Business Consultant - S-Sense Media",
@@ -16,17 +16,16 @@ export const metadata: Metadata = {
 export default function Consultant() {
   return (
     <>
-      <ServiceHero
-        title="Navigate the evolving media landscape with confidence."
-        description="Media moves quickly, and it's easy to feel lost in it. We help you cut through the complexity - and get the full potential out of your business."
-        primary={{
-          label: "Book a 30-minute call",
-          href: CONSULTATION_CALENDLY_URL,
-        }}
-        secondary={{
-          label: "See our case studies",
-          href: "/portfolio",
-        }}
+      <BusinessServiceHero
+        eyeBrow="Business strategy &amp; consulting"
+        title="Navigate the evolving media landscape with confidence"
+        description=" Media moves quickly, and it&apos;s easy to feel lost in it. We
+              help you cut through the complexity — and unlock the full
+              potential of your business."
+        primaryLink={CONSULTATION_CALENDLY_URL}
+        primaryText="Book a 30-minute call"
+        secondaryLink="/portfolio"
+        secondaryText=" See our case studies"
       />
       <WhyChooseChecklist />
       <WhatYouGet />

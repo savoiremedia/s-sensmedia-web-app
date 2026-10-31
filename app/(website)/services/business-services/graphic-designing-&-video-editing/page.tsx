@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
-import ServiceHero from "@/components/ServiceHero";
 import DeliverablesPoster from "./_components/DeliverablesPoster";
 import FormatSpecimen from "./_components/FormatSpecimen";
 import WhyChoosePane from "./_components/WhyChoosePane";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 
 export const metadata: Metadata = {
   title: "Graphic Designing & Video Editing - S-Sense Media",
@@ -15,14 +15,15 @@ export const metadata: Metadata = {
 export default function GraphicDesigningAndVideoEditing() {
   return (
     <>
-      <ServiceHero
+      
+      <BusinessServiceHero
+        eyeBrow="Business strategy &amp; marketing"
         title="Your one-stop shop for captivating visuals."
         description="Elevate your brand and captivate your audience with graphic design and video editing that people actually stop for - from first logo to final cut."
-        primary={{ label: "Get a free quote", href: "/contact-us" }}
-        secondary={{
-          label: "See our case studies",
-          href: "/portfolio",
-        }}
+        primaryLink="/contact-us"
+        primaryText="Get a free quote"
+        secondaryLink="/portfolio"
+        secondaryText=" See our case studies"
       />
       <FormatSpecimen />
       <WhyChoosePane />

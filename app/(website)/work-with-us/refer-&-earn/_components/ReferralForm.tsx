@@ -68,7 +68,7 @@ export default function ReferralForm() {
     return (
       <section
         id="referral-form"
-        className="border-t border-dashed border-[#132B3F]/20 bg-[#FFF4DE] py-16 md:px-10 md:py-24"
+        className="border-t border-dashed border-[#132B3F]/20 md:bg-[#FFF4DE] py-16 md:px-10 md:py-24"
       >
         <div className="relative overflow-hidden rounded-[2rem] border-2 border-[#132B3F]/10 bg-white p-6 text-center shadow-xl shadow-[#132B3F]/10 sm:p-10">
         <div
@@ -114,7 +114,7 @@ export default function ReferralForm() {
   return (
     <section
       id="referral-form"
-      className="border-t border-dashed border-[#132B3F]/20 bg-[#FFF4DE] py-16 md:px-10 md:py-24"
+      className="border-t border-dashed border-[#132B3F]/20 md:bg-[#FFF4DE] py-16 md:px-10 md:py-24"
     >
       <div className="relative overflow-hidden rounded-[2rem] border-2 border-[#132B3F]/10 bg-white p-6 shadow-xl shadow-[#132B3F]/10 sm:p-10">
         <div

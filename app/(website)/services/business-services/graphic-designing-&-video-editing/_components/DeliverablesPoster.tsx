@@ -1,70 +1,141 @@
-import Image from "next/image";
+"use client";
+
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { useRef } from "react";
+import {
+  DoodleLayer,
+  Halftone,
+  Sparkle,
+  Squiggle,
+} from "@/app/(website)/_components/Doodles";
+import ParallaxImage from "@/components/ParallaxImage";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
+import ScrollShape from "@/components/ScrollShape";
 import {
   DELIVERABLES,
   WORKSTATION_IMAGE,
 } from "@/lib/constant/graphic-designing";
 
 const [design, video, awareness, connection] = DELIVERABLES;
+const LEDGER = [design, video, awareness, connection];
 
 export default function DeliverablesPoster() {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: frameRef,
+    offset: ["start end", "end start"],
+  });
+
+  // The poster rotates a hair as it arrives, like a print laid down by hand.
+  const tilt = useTransform(
+    scrollYProgress,
+    [0, 0.5],
+    reduced ? [0, 0] : [2.5, 0],
+  );
+
   return (
     <section
-      className="border-t py-16 md:px-10 md:py-20"
+      className="relative overflow-hidden border-t py-16 md:px-10 md:py-20"
       aria-label="What you get from us"
     >
-      <ScrollStagger>
-        <ScrollStaggerItem y={20}>
-          <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight text-balance">
-            What you get from us
-          </h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            Design and video, plus the reach they earn.
-          </p>
-        </ScrollStaggerItem>
+      <DoodleLayer>
+        <Halftone className="absolute top-8 left-[5%] hidden size-14 text-[#132B3F]/8 lg:block" />
+        <ScrollShape
+          rotate={28}
+          drift={0.06}
+          className="absolute top-1/4 right-[6%] hidden size-5 text-[#FF8A5C]/60 md:block"
+        >
+          <Sparkle className="size-full" />
+        </ScrollShape>
+      </DoodleLayer>
 
-        <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          <ScrollStaggerItem y={24} className="relative bg-muted sm:col-span-2">
-            <div className="relative aspect-[16/9]">
-              <Image
-                src={WORKSTATION_IMAGE.src}
-                alt={WORKSTATION_IMAGE.alt}
-                fill
-                sizes="(max-width: 1024px) 92vw, 768px"
-                className="object-cover"
+      <ScrollStagger className="relative">
+        <ScrollStaggerItem y={20}>
+          <div className="grid gap-6 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-7">
+              <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
+                What you get from us
+              </h2>
+              <Squiggle
+                aria-hidden="true"
+                className="mt-4 w-40 text-[#FF8A5C]"
               />
             </div>
-          </ScrollStaggerItem>
+            <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
+              Design and video, plus the reach they earn.
+            </p>
+          </div>
+        </ScrollStaggerItem>
 
-          <ScrollStaggerItem y={24} className="bg-foreground">
-            <div className="flex h-full flex-col justify-end px-6 py-8 text-background">
-              <h3 className="text-xl font-semibold tracking-tight md:text-2xl">
-                {video.title}
-              </h3>
-              <p className="mt-3 leading-relaxed text-background/70">
-                {video.description}
-              </p>
-            </div>
-          </ScrollStaggerItem>
+        {/* Poster spread: the studio image beside the four outcomes */}
+        <div className="mt-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-x-14">
+          <div ref={frameRef} className="lg:col-span-7">
+            <ScrollStaggerItem y={28}>
+              <motion.div style={{ rotate: tilt }} className="relative">
+                {/* Offset frame behind the photo */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-3xl border-2 border-[#FF8A5C]"
+                />
 
-          {[{ item: design }, { item: awareness }, { item: connection }].map(
-            ({ item }) => (
-              <ScrollStaggerItem
-                key={item.title}
-                y={24}
-                className="bg-background"
-              >
-                <div className="h-full bg-background px-6 py-8 transition-colors duration-300 hover:bg-muted/50 motion-reduce:transition-none">
-                  <h3 className="text-lg font-semibold tracking-tight">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </p>
+                <div className="relative overflow-hidden rounded-3xl border-2 border-[#132B3F] bg-[#132B3F]">
+                  <ParallaxImage
+                    src={WORKSTATION_IMAGE.src}
+                    alt={WORKSTATION_IMAGE.alt}
+                    className="aspect-4/3 sm:aspect-16/10"
+                    sizes="(max-width: 1024px) 92vw, 56vw"
+                    amount={8}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#132B3F]/40 to-transparent"
+                  />
+
+                  {/* Poster caption, taped on */}
+                  <div className="absolute bottom-4 left-4 inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FFF4DE] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.16em] text-[#132B3F] uppercase shadow-lg">
+                    <Sparkle className="size-3 text-[#FF8A5C]" />
+                    Design & video under one roof
+                  </div>
                 </div>
+              </motion.div>
+            </ScrollStaggerItem>
+          </div>
+
+          {/* The ledger of outcomes */}
+          <ScrollStagger className="lg:col-span-5">
+            {LEDGER.map(({ title, description }, index) => (
+              <ScrollStaggerItem
+                key={title}
+                y={24}
+                className="group border-t border-border py-7 first:border-t-0 first:pt-0 last:pb-0"
+              >
+                <article className="relative">
+                  <div className="flex items-start gap-4">
+                    <span
+                      aria-hidden="true"
+                      className="text-[0.68rem] font-bold tabular-nums tracking-[0.1em] text-muted-foreground/45"
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-[#FF8A5C] md:text-xl motion-reduce:transition-none">
+                        {title}
+                      </h3>
+                      <p className="mt-2 leading-relaxed text-muted-foreground">
+                        {description}
+                      </p>
+                    </div>
+                  </div>
+                </article>
               </ScrollStaggerItem>
-            ),
-          )}
+            ))}
+          </ScrollStagger>
         </div>
       </ScrollStagger>
     </section>

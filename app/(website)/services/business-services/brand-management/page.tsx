@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
-import BrandHero from "./_components/BrandHero";
 import PartnerBenefits from "./_components/PartnerBenefits";
 import PositioningStatement from "./_components/PositioningStatement";
 import WhyChooseMatrix from "./_components/WhyChooseMatrix";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 
 export const metadata: Metadata = {
   title: "Brand Management - S-Sense Media",
@@ -15,7 +15,17 @@ export const metadata: Metadata = {
 export default function BrandManagement() {
   return (
     <>
-      <BrandHero />
+      <BusinessServiceHero
+        eyeBrow="Brand strategy &amp; identity"
+        title="Brand management that makes you the obvious choice"
+        description="A brand is more than a tagline and a logo - it's the reason
+              people come back. We build, manage and grow brands end to end:
+              positioning, identity, content and the campaigns that carry them."
+        primaryLink="/contact-us"
+        primaryText="Get a free quote"
+        secondaryLink="/portfolio"
+        secondaryText=" See our case studies"
+      />
       <PositioningStatement />
       <PartnerBenefits />
       <WhyChooseMatrix />

@@ -31,7 +31,7 @@ export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-x-clip border-t border-dashed border-[#132B3F]/20 bg-[#FFF4DE] py-16 md:px-10 md:py-24"
+      className="relative overflow-x-clip border-t border-dashed border-[#132B3F]/20 md:bg-[#FFF4DE] py-16 md:px-10 md:py-24"
     >
       <DoodleLayer>
         <Halftone className="absolute top-10 right-[6%] hidden size-14 text-[#FF8A5C]/20 lg:block" />

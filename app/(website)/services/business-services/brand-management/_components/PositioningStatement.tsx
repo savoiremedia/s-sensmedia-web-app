@@ -60,7 +60,7 @@ export default function PositioningStatement() {
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-x-14">
           <div className="lg:col-span-8">
             <h2 className="text-[clamp(2.25rem,5.5vw,3.75rem)] leading-[1.05] font-black tracking-tight text-balance text-[#132B3F]">
-              <TypingText delay={0.1}>{POSITIONING.statement}</TypingText>
+              <TypingText speed={0.050}>{POSITIONING.statement}</TypingText>
             </h2>
             <Squiggle aria-hidden="true" className="mt-6 w-44 text-[#FF8A5C]" />
           </div>

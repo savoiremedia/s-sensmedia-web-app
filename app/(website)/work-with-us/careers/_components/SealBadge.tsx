@@ -2,11 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Sparkle } from "@/app/(website)/_components/Doodles";
 
-/**
- * Spinning circular text seal - the device the contact page uses for
- * "Let's talk". Words repeat so the loop never gaps. Set spin={false} and
- * drive its rotation from scroll instead.
- */
+
 export default function SealBadge({
   id,
   words,

@@ -129,7 +129,7 @@ export default function ApplyForm({
     return (
       <section
         id="apply-form"
-        className="border-t border-dashed border-[#132B3F]/20 bg-[#FFF4DE] py-16 md:px-10 md:py-24"
+        className="border-t border-dashed border-[#132B3F]/20 md:bg-[#FFF4DE] py-16 md:px-10 md:py-24"
       >
         <Reveal>
           <div
@@ -190,7 +190,7 @@ export default function ApplyForm({
   return (
     <section
       id="apply-form"
-      className="relative overflow-hidden border-t border-dashed border-[#132B3F]/20 bg-[#FFF4DE] py-16 md:px-10 md:py-24"
+      className="relative overflow-hidden border-t border-dashed border-[#132B3F]/20 md:bg-[#FFF4DE] py-16 md:px-10 md:py-24"
     >
       <SealBadge
         id="careers-apply-seal"

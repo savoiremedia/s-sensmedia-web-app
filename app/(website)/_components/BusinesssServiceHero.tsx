@@ -10,8 +10,27 @@ import {
 } from "@/app/(website)/_components/Doodles";
 import Reveal from "@/components/Reveal";
 import ScrollShape from "@/components/ScrollShape";
+import TypingText from "@/components/TypingText";
 
-export default function BrandHero() {
+type Content = {
+  eyeBrow: string;
+  title: string;
+  description: string;
+  primaryLink: string;
+  primaryText: string;
+  secondaryLink?: string;
+  secondaryText?: string;
+};
+
+export default function BusinessServiceHero({
+  description,
+  eyeBrow,
+  title,
+  primaryLink,
+  primaryText,
+  secondaryLink,
+  secondaryText,
+}: Content) {
   return (
     <header className="relative overflow-hidden rounded-3xl bg-[#132B3F] px-6 py-12 shadow-2xl md:px-10 md:py-16">
       <div
@@ -41,7 +60,7 @@ export default function BrandHero() {
         <div className="relative mt-2 flex flex-wrap items-center gap-2.5">
           <span className="inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FF8A5C] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.18em] text-white uppercase shadow-md">
             <Sparkle aria-hidden="true" className="size-3" />
-            Brand strategy &amp; identity
+            {eyeBrow}
           </span>
         </div>
       </Reveal>
@@ -49,9 +68,10 @@ export default function BrandHero() {
       <Reveal delay={0.1}>
         <div className="relative mt-8 grid gap-8 md:grid-cols-[1.35fr_1fr] md:items-end md:gap-12">
           <h1 className="text-[clamp(2.1rem,5vw,4rem)] leading-[1.04] font-black tracking-tight text-[#FFF4DE] text-balance">
-            Brand management that makes you the obvious{" "}
+            <TypingText speed={0.050}>
+            {title}
+            </TypingText>
             <span className="inline-block">
-              choice.
               <Sparkle
                 aria-hidden="true"
                 className="mt-[-0.18em] ml-[0.12em] inline-block size-[0.6em] animate-spin -rotate-12 text-[#FFD84D] motion-reduce:animate-none"
@@ -60,24 +80,29 @@ export default function BrandHero() {
           </h1>
           <div>
             <p className="max-w-xl text-lg leading-relaxed text-[#FFF4DE]/75">
-              A brand is more than a tagline and a logo - it&apos;s the reason
-              people come back. We build, manage and grow brands end to end:
-              positioning, identity, content and the campaigns that carry them.
+              {description}.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
-                href="/contact-us"
-                className={"inline-flex items-center gap-2 rounded-full bg-[#FF8A5C] px-4 py-2 text-xs font-extrabold tracking-[0.16em] text-white uppercase shadow-lg transition-colors duration-300 hover:bg-[#FFF4DE] hover:text-[#132B3F] focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none"}>
-                Get a free quote
+                href={primaryLink}
+                className={
+                  "inline-flex items-center gap-2 rounded-full bg-[#FF8A5C] px-4 py-2 text-xs font-extrabold tracking-[0.16em] text-white uppercase shadow-lg transition-colors duration-300 hover:bg-[#FFF4DE] hover:text-[#132B3F] focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none"
+                }
+              >
+                {primaryText}
                 <ArrowRight />
               </Link>
-              <Link
-                href="/portfolio"
-                className={"inline-flex items-center gap-2 rounded-full border-2 border-dashed border-[#FFF4DE]/40 px-4 py-2 text-xs font-extrabold tracking-[0.16em] text-[#FFF4DE] uppercase transition-colors duration-300 hover:border-[#FFF4DE] hover:bg-[#FFF4DE]/10 focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none"}
-              >
-                See our case studies
-                <ArrowUpRight />
-              </Link>
+              {secondaryLink && (
+                <Link
+                  href={secondaryLink}
+                  className={
+                    "inline-flex items-center gap-2 rounded-full border-2 border-dashed border-[#FFF4DE]/40 px-4 py-2 text-xs font-extrabold tracking-[0.16em] text-[#FFF4DE] uppercase transition-colors duration-300 hover:border-[#FFF4DE] hover:bg-[#FFF4DE]/10 focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none"
+                  }
+                >
+                  {secondaryText}
+                  <ArrowUpRight />
+                </Link>
+              )}
             </div>
           </div>
         </div>

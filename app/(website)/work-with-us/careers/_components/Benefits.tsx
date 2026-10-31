@@ -19,7 +19,7 @@ const TILE_STYLES = [
 export default function Benefits() {
   return (
     <section
-      className="relative overflow-x-clip border-t border-dashed border-[#132B3F]/20 bg-[#FFF4DE] py-16 md:px-10 md:py-24"
+      className="relative overflow-x-clip border-t border-dashed border-[#132B3F]/20 md:bg-[#FFF4DE] py-16 md:px-10 md:py-24"
       aria-label="Why join us"
     >
       <DoodleLayer>
