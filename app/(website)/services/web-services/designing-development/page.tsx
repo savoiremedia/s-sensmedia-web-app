@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
 import ServiceHero from "@/components/ServiceHero";
+import BuildSpec from "./_components/BuildSpec";
 import BuildTimeline from "./_components/BuildTimeline";
 import SiteSkeleton from "./_components/SiteSkeleton";
+import SpecStrip from "./_components/SpecStrip";
 import WhatYouGet from "./_components/WhatYouGet";
 import WhyChoose from "./_components/WhyChoose";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 
 export const metadata: Metadata = {
   title: "Website Designing & Development - S-Sense Media",
@@ -16,18 +19,21 @@ export const metadata: Metadata = {
 export default function DesigningDevelopment() {
   return (
     <>
-      <ServiceHero
+      <BusinessServiceHero
+      
         title="Your customers judge you by your website. Build one that holds up."
         description="A site that's slow, dated or hard to edit costs you work you never hear about. We design yours, build it properly and keep it running - so the first place people check you out becomes the reason they get in touch."
-        primary={{ label: "Get a free quote", href: "/contact-us" }}
-        secondary={{
-          label: "See our case studies",
-          href: "/portfolio/",
-        }}
+        primaryText="Get a free quote"
+        primaryLink="/contact-us"
+        secondaryText="See our case studies"
+        secondaryLink="/portfolio/"
+       
       />
+      <SpecStrip />
       <SiteSkeleton />
       <WhyChoose />
       <BuildTimeline />
+      <BuildSpec />
       <WhatYouGet />
       <RelatedServices
         current="/services/web-services/designing-development"

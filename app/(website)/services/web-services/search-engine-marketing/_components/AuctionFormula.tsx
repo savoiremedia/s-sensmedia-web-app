@@ -1,67 +1,148 @@
-import { Fragment } from "react";
-import Reveal from "@/components/Reveal";
-import { AUCTION_CELLS } from "@/lib/constant/search-engine-marketing";
-import { cn } from "@/lib/utils";
+"use client";
 
-const OPERATORS = ["×", "="];
+import {
+  motion,
+  useReducedMotion,
+} from "framer-motion";
+import { Squiggle } from "@/app/(website)/_components/Doodles";
+import WorksheetHead from "./WorksheetHead";
+import { AUCTION_CELLS, SEM_QUERY } from "@/lib/constant/search-engine-marketing";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function AuctionFormula() {
+  const reduced = useReducedMotion();
+
   return (
-    <section className="border-t py-16 md:px-10 md:py-20">
-      <Reveal>
-        <div className="grid gap-6 md:grid-cols-2 md:items-end md:gap-12">
-          <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
-            Every click is priced by a formula
-          </h2>
-          <p className="max-w-lg leading-relaxed text-muted-foreground">
-            You don't win the top slot by paying the most. You win it by paying
-            enough, for an ad that's relevant enough. That's the half we write.
+    <section
+      className="relative overflow-hidden border-t bg-[#132B3F] px-1 py-20 md:px-10 md:py-24"
+      aria-label="The auction formula"
+    >
+      <WorksheetHead
+       
+        title="Every click is priced by a formula"
+        tone="navy"
+      />
+
+      <div className="relative mt-16 grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+        <div className="lg:col-span-5">
+          <motion.p
+            initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+            transition={reduced ? { duration: 0 } : { duration: 0.7, ease: EASE }}
+            className="max-w-[24ch] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-snug font-bold text-[#FFF4DE]"
+          >
+            You don&rsquo;t win the top slot by paying the most. You win it by
+            paying enough, for an ad that&rsquo;s relevant enough.
+          </motion.p>
+          <Squiggle
+            aria-hidden="true"
+            className="mt-6 w-36 text-[#FFD84D]"
+          />
+          <p className="mt-8 max-w-md leading-relaxed text-[#FFF4DE]/70">
+            That&rsquo;s the half we write.
+          </p>
+
+          <p className="mt-10 border-t border-[#FFF4DE]/20 pt-5 font-mono text-[0.7rem] tracking-widest text-[#FFF4DE]/60">
+            bid &times; relevance = ad rank
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 rounded-4xl border border-border bg-muted/20 p-3 sm:p-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:gap-x-5 lg:gap-y-0 lg:p-6">
-          {AUCTION_CELLS.map(({ term, caption, detail }, index) => {
-            const isResult = index === AUCTION_CELLS.length - 1;
+        <motion.div
+          initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+          transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
+          className="relative mx-auto w-full max-w-xl lg:col-span-7 rotate-[-0.8deg]"
+        >
+          <div className="relative bg-[#FFFBF2] text-[#132B3F] shadow-[0_50px_100px_-40px_rgba(0,0,0,0.6)]">
+            <div className="flex items-baseline justify-between gap-4 border-b-2 border-dashed border-[#132B3F]/20 px-6 py-5 md:px-8">
+              <div>
+                <p className="font-mono text-[0.6rem] tracking-[0.2em] text-[#132B3F]/55 uppercase">
+                  Search auction &mdash; estimate
+                </p>
+                <p className="mt-1.5 font-mono text-sm font-bold">
+                  {SEM_QUERY}
+                </p>
+              </div>
+              <p className="shrink-0 font-mono text-[0.6rem] tracking-[0.16em] text-[#132B3F]/55 uppercase">
+                No. 1 slot
+              </p>
+            </div>
 
-            return (
-              <Fragment key={term}>
-                <div
-                  className={cn(
-                    "flex flex-col rounded-3xl p-5 sm:p-6 lg:p-7",
-                    isResult && "bg-foreground text-background",
-                  )}
-                >
-                  <h3 className="text-[clamp(1.35rem,2.2vw,1.85rem)] leading-tight font-medium tracking-tight">
+            {AUCTION_CELLS.map(({ term, caption, detail }, index) => (
+              <motion.div
+                key={term}
+                initial={reduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                transition={
+                  reduced
+                    ? { duration: 0 }
+                    : { duration: 0.55, delay: 0.45 + index * 0.14, ease: EASE }
+                }
+                className="border-b border-dashed border-[#132B3F]/15 px-6 py-5 md:px-8"
+              >
+                <div className="flex items-baseline gap-4">
+                  <span className="w-6 shrink-0 font-mono text-[0.65rem] tabular-nums text-[#132B3F]/45">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="flex-1 text-lg font-bold tracking-tight">
                     {term}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed font-medium">
-                    {caption}
-                  </p>
-                  <p
-                    className={cn(
-                      "mt-4 text-sm leading-relaxed",
-                      isResult ? "text-background/70" : "text-muted-foreground",
-                    )}
-                  >
-                    {detail}
-                  </p>
                 </div>
+                <p className="mt-1.5 pl-10 text-sm leading-relaxed font-semibold text-[#C2521F]">
+                  {caption}
+                </p>
+                <p className="mt-1.5 pl-10 text-sm leading-relaxed text-[#132B3F]/75">
+                  {detail}
+                </p>
+              </motion.div>
+            ))}
 
-                {OPERATORS[index] ? (
-                  <span
-                    aria-hidden="true"
-                    className="flex items-center gap-4 self-start text-3xl leading-none text-muted-foreground lg:justify-center lg:pt-7 lg:text-4xl"
-                  >
-                    <span className="h-px flex-1 bg-border lg:hidden" />
-                    {OPERATORS[index]}
-                    <span className="h-px flex-1 bg-border lg:hidden" />
-                  </span>
-                ) : null}
-              </Fragment>
-            );
-          })}
-        </div>
-      </Reveal>
+            <div className="flex items-baseline justify-between gap-4 px-6 py-5 md:px-8">
+              <span className="font-mono text-[0.6rem] tracking-[0.2em] text-[#132B3F]/55 uppercase">
+                Total
+              </span>
+              <span className="text-right text-lg font-black tracking-tight text-[#132B3F]">
+                The click you pay for
+              </span>
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-2 left-6 flex w-[42%] items-center justify-between opacity-40 md:left-8"
+            >
+              {Array.from({ length: 28 }).map((_, i) => (
+                <span
+                  key={i}
+                  className="block h-3 w-px bg-[#132B3F]"
+                  style={{ opacity: i % 3 === 0 ? 0.9 : 0.45 }}
+                />
+              ))}
+            </div>
+          </div>
+
+          <motion.span
+            initial={
+              reduced
+                ? { opacity: 1, scale: 1, rotate: 0 }
+                : { opacity: 0, scale: 1.35, rotate: 2 }
+            }
+            whileInView={{ opacity: 1, scale: 1, rotate: -7 }}
+            viewport={{ once: true }}
+            transition={
+              reduced
+                ? { duration: 0 }
+                : { duration: 0.35, delay: 1.15, ease: [0.34, 1.4, 0.64, 1] }
+            }
+            className="absolute top-16 -right-2 z-10 rounded-sm border-[2.5px] border-[#FF8A5C] px-3 py-1 font-mono text-[0.7rem] font-bold tracking-[0.18em] text-[#C2521F] uppercase"
+          >
+            Rank 1
+          </motion.span>
+        </motion.div>
+      </div>
     </section>
   );
 }

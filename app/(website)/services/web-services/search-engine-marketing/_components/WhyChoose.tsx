@@ -1,42 +1,90 @@
-import Image from "next/image";
-import Reveal from "@/components/Reveal";
+"use client";
+
+import {
+  motion,
+  useReducedMotion,
+} from "framer-motion";
+import { cn } from "@/lib/utils";
+import ParallaxImage from "@/components/ParallaxImage";
+import WorksheetHead from "./WorksheetHead";
 import { WHY_CHOOSE } from "@/lib/constant/search-engine-marketing";
 
-export default function WhyChoose() {
-  return (
-    <section className="border-t py-16 md:px-10 md:py-20">
-      <Reveal>
-        <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
-          Why choose S-Sense Media
-        </h2>
-        <p className="mt-4 max-w-[58ch] leading-relaxed text-muted-foreground">
-          How we work, and what you can expect once a campaign is live.
-        </p>
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-4xl border border-border bg-border sm:grid-cols-2">
-          {WHY_CHOOSE.map(({ title, description, image }) => (
-            <li key={title} className="bg-background">
-              <div className="relative aspect-video w-full overflow-hidden bg-muted">
-                <Image
+export default function WhyChoose() {
+  const reduced = useReducedMotion();
+
+  return (
+    <section
+      className="relative overflow-hidden border-t md:bg-[#FFF4DE] py-20 md:px-10 md:py-24"
+      aria-label="Why choose S-Sense Media"
+    >
+      <WorksheetHead
+      
+        title="How we work, and what you can expect once a campaign is live"
+        tone="cream"
+      />
+
+      <div className="mt-16">
+        {WHY_CHOOSE.map(({ title, description, image }, index) => (
+          <motion.div
+            key={title}
+            initial={reduced ? { opacity: 1 } : { opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+            transition={{ duration: 0.8, ease: EASE }}
+            className="grid items-center gap-6 border-t border-[#132B3F]/20 py-10 md:grid-cols-12 md:gap-10 md:py-12"
+          >
+            <div
+              className={cn(
+                "md:col-span-7 md:row-start-1",
+                index % 2 === 1 ? "md:col-start-6" : "md:col-start-1",
+              )}
+            >
+              <motion.div
+                initial={
+                  reduced
+                    ? { clipPath: "inset(0 0 0 0)" }
+                    : { clipPath: "inset(0 0 100% 0)" }
+                }
+                whileInView={{ clipPath: "inset(0 0 0 0)" }}
+                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                transition={{
+                  duration: reduced ? 0 : 0.9,
+                  delay: reduced ? 0 : 0.15,
+                  ease: EASE,
+                }}
+                className="relative overflow-hidden rounded-sm border border-[#132B3F]/25 bg-[#132B3F]"
+              >
+                <ParallaxImage
                   src={image.src}
                   alt={image.alt}
-                  fill
-                  sizes="(min-width: 640px) 50vw, 100vw"
-                  className="object-cover"
+                  className="aspect-16/10"
+                  sizes="(max-width: 768px) 100vw, 58vw"
+                  amount={9}
                 />
-              </div>
-              <div className="px-6 py-6 md:px-8 md:py-8">
-                <h3 className="text-[clamp(1.15rem,1.5vw,1.35rem)] leading-tight font-medium tracking-tight">
-                  {title}
-                </h3>
-                <p className="mt-3 max-w-[46ch] leading-relaxed text-muted-foreground">
-                  {description}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+              </motion.div>
+            </div>
+
+            <div
+              className={cn(
+                "md:col-span-5 md:row-start-1",
+                index % 2 === 1
+                  ? "md:col-start-1 md:pr-4"
+                  : "md:col-start-8 md:pl-4",
+              )}
+            >
+             
+              <h3 className="mt-3 max-w-[28ch] text-[clamp(1.5rem,2.2vw,4rem)] leading-tight font-black tracking-tight text-[#132B3F]">
+                {title}
+              </h3>
+              <p className="mt-4 max-w-[48ch] leading-relaxed text-[#132B3F]/75">
+                {description}
+              </p>
+            </div>
+          </motion.div>
+        ))}
+      </div>
     </section>
   );
 }

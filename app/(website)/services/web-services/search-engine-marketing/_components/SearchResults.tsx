@@ -1,105 +1,260 @@
-import { Search } from "lucide-react";
+"use client";
+
+import {
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 import Image from "next/image";
-import BrowserFrame from "@/components/BrowserFrame";
-import Reveal from "@/components/Reveal";
+import { Search } from "lucide-react";
+import {
+  DoodleLayer,
+  PlusGrid,
+} from "@/app/(website)/_components/Doodles";
+import WorksheetHead from "./WorksheetHead";
 import {
   ORGANIC_PLACEHOLDER,
   SEM_QUERY,
   SPONSORED_RESULTS,
 } from "@/lib/constant/search-engine-marketing";
 
-export default function SearchResults() {
-  return (
-    <section className="border-t py-16 md:px-10 md:py-20">
-      <Reveal>
-        <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
-          Be the first name they see
-        </h2>
-        <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
-          When someone types a query with buying intent, there are two kinds of
-          result. We work on the one at the very top - and on making the click
-          worth paying for.
-        </p>
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-        <BrowserFrame
-          url={`https://www.google.com/search?q=${encodeURIComponent(SEM_QUERY)}`}
-          className="mt-10"
+function Tape({ className }: { className?: string }) {
+  return (
+   <svg
+      aria-hidden="true"
+      viewBox="0 0 200 60"
+      className={`pointer-events-none absolute z-10 h-auto w-28 ${className ?? ""}`}
+    >
+      {/* tape body, torn on both ends */}
+      <path
+       d="M6 2 L194 0 L198 8 L192 15 L199 23 L193 31 L198 39 L192 47 L197 54 L194 60
+           L8 60 L3 52 L9 45 L2 37 L8 29 L2 21 L9 13 L3 7 Z"
+        fill="#FFD84D"
+        stroke="#B8920F"
+        strokeOpacity="0.35"
+        strokeWidth="1"
+      />
+
+      {/* sheen */}
+      <path
+        d="M12 9 L188 7 L188 15 L12 17 Z"
+        fill="#fff"
+        fillOpacity="0.25"
+      />
+    </svg>
+  );
+}
+
+export default function SearchResults() {
+  const reduced = useReducedMotion();
+
+  return (
+    <section
+      className="relative  border-t py-20 md:px-10 md:py-24"
+      aria-label="Search results"
+    >
+      <DoodleLayer>
+        <PlusGrid className="absolute bottom-12 left-[3%] hidden size-12 text-[#132B3F]/12 xl:block" />
+      </DoodleLayer>
+
+      <WorksheetHead
+        
+        title="Be the first name they see"
+        support="When someone types a query with buying intent, there are two kinds of result. We work on the one at the very top - and on making the click worth paying for."
+      />
+
+      <div className="relative mx-auto mt-16 ">
+        <motion.div
+          initial={
+            reduced
+              ? { opacity: 1, y: 0, rotate: 0 }
+              : { opacity: 0, y: 48, rotate: 3.5 }
+          }
+          whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+          viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+          transition={{ duration: 0.9, ease: EASE }}
+          className="relative"
         >
-          <div className="px-5 py-6 md:px-10 md:py-8">
-            <div className="flex items-center gap-3 rounded-full border border-border bg-muted/40 px-4 py-2.5 md:px-5 md:py-3">
-              <Search aria-hidden="true" className="size-4 shrink-0" />
-              <span className="truncate text-sm md:text-base">{SEM_QUERY}</span>
+          <Tape className="-top-6 -left-5 sm:left-8 -rotate-3 bg-white" />
+          <Tape className="-top-6 -right-5 sm:right-10 rotate-2" />
+
+          <div className="relative rounded-sm border border-[#132B3F]/15 bg-white shadow-[0_40px_90px_-50px_rgba(19,43,63,0.55)]">
+            <div className="flex items-center gap-2.5 border-b border-[#132B3F]/10 px-4 py-2.5">
+              <span aria-hidden="true" className="flex shrink-0 gap-1.5">
+                {[0, 1, 2].map((dot) => (
+                  <span
+                    key={dot}
+                    className="size-1.5 rounded-full bg-[#132B3F]/25"
+                  />
+                ))}
+              </span>
+              <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-[#132B3F]/55">
+                google.com/search?q={SEM_QUERY}
+              </span>
             </div>
 
-            <p className="mt-4 text-xs text-muted-foreground">
-              About 14,300 results (0.38 seconds)
-            </p>
+            <div className="px-5 py-6 md:px-9 md:py-8">
+              <div className="flex items-center gap-3 rounded-sm border border-[#132B3F]/20 bg-[#FFF4DE]/40 px-4 py-2.5">
+                <Search
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-[#132B3F]/60"
+                />
+                <span className="truncate text-sm md:text-base font-medium text-[#132B3F]">
+                  {SEM_QUERY}
+                </span>
+              </div>
 
-            <ul className="mt-5 divide-y divide-border">
-              {SPONSORED_RESULTS.map((result) => (
-                <li key={result.displayUrl} className="flex gap-4 py-5">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-border text-[10px] font-medium">
-                        y
-                      </span>
-                      <span className="truncate text-xs text-muted-foreground">
-                        {result.displayUrl}
-                      </span>
-                      <span className="shrink-0 rounded-full border border-border px-1.5 py-0.5 text-[10px] font-medium tracking-wide">
-                        Sponsored
-                      </span>
+              <p className="mt-4 font-mono text-[11px] text-[#132B3F]/60">
+                About 14,300 results (0.38 seconds)
+              </p>
+
+              <div role="list" className="mt-5">
+                {SPONSORED_RESULTS.map((result, index) => (
+                  <motion.article
+                    key={result.displayUrl}
+                    role="listitem"
+                    initial={
+                      reduced ? { opacity: 1 } : { opacity: 0, y: 18 }
+                    }
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                    transition={
+                      reduced
+                        ? { duration: 0 }
+                        : {
+                            duration: 0.6,
+                            delay: 0.5 + index * 0.12,
+                            ease: EASE,
+                          }
+                    }
+                    className={`relative flex gap-4 border-b border-[#132B3F]/10 py-5 ${
+                      index === 0 ? "bg-[#FFF4DE]/60 pr-3 pl-4" : ""
+                    }`}
+                  >
+                    {index === 0 && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-y-3 left-0 w-1 bg-[#FF8A5C]"
+                      />
+                    )}
+                    {index === 0 && (
+                      <motion.span
+                        aria-hidden="true"
+                        initial={reduced ? { scaleX: 1 } : { scaleX: 0 }}
+                        whileInView={{ scaleX: 1 }}
+                        viewport={{ once: true }}
+                        transition={
+                          reduced
+                            ? { duration: 0 }
+                            : { duration: 0.7, delay: 1.0, ease: EASE }
+                        }
+                        className="absolute bottom-0 left-0 h-1 w-56 origin-left bg-[#FF8A5C]"
+                      />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-[#132B3F]/20 text-[10px] font-semibold text-[#132B3F]/70">
+                          y
+                        </span>
+                        <span className="truncate font-mono text-[11px] text-[#132B3F]/60">
+                          {result.displayUrl}
+                        </span>
+                        <span className="shrink-0 rounded-sm border border-[#132B3F]/20 px-1.5 py-0.5 font-mono text-[10px] text-[#132B3F]/60">
+                          Sponsored
+                        </span>
+                        {index === 0 && (
+                          <span className="shrink-0 font-mono text-[10px] font-bold tracking-[0.1em] text-[#C2521F] uppercase">
+                            Position 01
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1.5 text-[1.0625rem] leading-snug font-bold text-[#132B3F] md:text-lg">
+                        {result.headline}
+                      </p>
+                      <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-[#132B3F]/70">
+                        {result.description}
+                      </p>
+                      {result.sitelinks ? (
+                        <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] text-[#132B3F]/55">
+                          {result.sitelinks.map((sitelink) => (
+                            <span key={sitelink}>{sitelink}</span>
+                          ))}
+                        </div>
+                      ) : null}
                     </div>
-                    <p className="mt-1.5 text-base leading-snug font-medium text-foreground md:text-lg">
-                      {result.headline}
-                    </p>
-                    <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-muted-foreground">
-                      {result.description}
-                    </p>
-                    {result.sitelinks ? (
-                      <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
-                        {result.sitelinks.map((sitelink) => (
-                          <span key={sitelink}>{sitelink}</span>
-                        ))}
+                    {result.image ? (
+                      <div className="relative hidden aspect-4/3 w-28 shrink-0 overflow-hidden rounded-sm border border-[#132B3F]/15 bg-[#FFF4DE] sm:block md:w-36">
+                        <Image
+                          src={result.image.src}
+                          alt={result.image.alt}
+                          fill
+                          sizes="144px"
+                          className="object-cover"
+                        />
                       </div>
                     ) : null}
-                  </div>
-                  {result.image ? (
-                    <div className="relative hidden aspect-4/3 w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:block md:w-36">
-                      <Image
-                        src={result.image.src}
-                        alt={result.image.alt}
-                        fill
-                        sizes="144px"
-                        className="object-cover"
-                      />
-                    </div>
-                  ) : null}
-                </li>
-              ))}
+                  </motion.article>
+                ))}
 
-              <li className="flex gap-4 py-5 opacity-70">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-border text-[10px] font-medium">
-                      d
-                    </span>
-                    <span className="truncate text-xs text-muted-foreground">
-                      {ORGANIC_PLACEHOLDER.displayUrl}
-                    </span>
+                <motion.article
+                  role="listitem"
+                  initial={reduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 0.55, y: 0 }}
+                  viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                  transition={
+                    reduced
+                      ? { duration: 0 }
+                      : { duration: 0.6, delay: 0.74, ease: EASE }
+                  }
+                  className="relative flex gap-4 border-b border-[#132B3F]/10 py-5"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-[#132B3F]/20 text-[10px] font-semibold text-[#132B3F]/50">
+                        d
+                      </span>
+                      <span className="truncate font-mono text-[11px] text-[#132B3F]/50">
+                        {ORGANIC_PLACEHOLDER.displayUrl}
+                      </span>
+                      <span className="shrink-0 border-b border-dashed border-[#132B3F]/40 pb-px font-mono text-[10px] tracking-[0.08em] text-[#132B3F]/50 uppercase">
+                        Not seen
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-[1.0625rem] leading-snug font-bold text-[#132B3F]/80">
+                      {ORGANIC_PLACEHOLDER.headline}
+                    </p>
+                    <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-[#132B3F]/60">
+                      {ORGANIC_PLACEHOLDER.description}
+                    </p>
                   </div>
-                  <p className="mt-1.5 text-base leading-snug font-medium">
-                    {ORGANIC_PLACEHOLDER.headline}
-                  </p>
-                  <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-muted-foreground">
-                    {ORGANIC_PLACEHOLDER.description}
-                  </p>
-                </div>
-              </li>
-            </ul>
+                </motion.article>
+              </div>
+            </div>
           </div>
-        </BrowserFrame>
-      </Reveal>
+
+          <motion.span
+            initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={
+              reduced ? { duration: 0 } : { duration: 0.4, delay: 0.9, ease: EASE }
+            }
+            className="absolute -right-3 -bottom-4 z-10 rotate-3 rounded-sm border-2 border-[#132B3F] bg-[#FFD84D] px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[#132B3F] uppercase shadow-lg"
+          >
+            The click you&rsquo;re buying
+          </motion.span>
+        </motion.div>
+      </div>
+
+      <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-[#132B3F]/15 pt-4">
+        <span className="font-mono text-[11px] text-[#132B3F]/65">
+          query &mdash; {SEM_QUERY}
+        </span>
+        <span className="font-mono text-[11px] text-[#132B3F]/65">
+          14,300 results &middot; 0.38 seconds
+        </span>
+      </div>
     </section>
   );
 }

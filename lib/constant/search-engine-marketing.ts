@@ -45,7 +45,7 @@ export const WHY_CHOOSE: Claim[] = [
   {
     title: "Strategies driven by data",
     description:
-      "We don't toss darts into the void. Our SEM specialists use data and analytics to build focused tactics with measurable outcomes.",
+      "We don't toss darts into the void. Our SEM specialists use data and analytics to build focused tactics with measurable outcomes. Every decision is backed by real insights and performance metrics. This approach ensures your marketing budget is spent wisely and effectively.",
     image: {
       src: "https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=900&q=75",
       alt: "A person working on a MacBook Pro",
@@ -54,7 +54,7 @@ export const WHY_CHOOSE: Claim[] = [
   {
     title: "Regular updates",
     description:
-      "Open communication is part of how we work. You'll never be left in the dark about how a campaign is actually performing.",
+      "Open communication is part of how we work. You'll never be left in the dark about how a campaign is actually performing. We provide detailed reports and insights at regular intervals. Our team is always available to discuss progress and answer your questions.",
     image: {
       src: "https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=900&q=75",
       alt: "A MacBook Pro open on a dark surface",
@@ -63,7 +63,7 @@ export const WHY_CHOOSE: Claim[] = [
   {
     title: "360° perspective",
     description:
-      "Our work extends beyond keywords - competitive analysis, on-page optimisation and the technical groundwork that lets paid clicks land somewhere worth landing.",
+      "Our work extends beyond keywords - competitive analysis, on-page optimisation and the technical groundwork that lets paid clicks land somewhere worth landing. We consider every aspect of your digital presence to maximize results. From user experience to conversion optimization, we cover all the bases.",
     image: {
       src: "https://images.unsplash.com/photo-1610376096719-9819725cfb00?auto=format&fit=crop&w=900&q=75",
       alt: "A black and white street sign against the sky",
@@ -72,7 +72,7 @@ export const WHY_CHOOSE: Claim[] = [
   {
     title: "Track record of success",
     description:
-      "We've helped businesses of all sizes achieve high rankings and notable lifts in traffic and conversions.",
+      "We've helped businesses of all sizes achieve high rankings and notable lifts in traffic and conversions. Our proven strategies have delivered consistent results across various industries. Client success stories and case studies demonstrate our ability to drive real business growth.",
     image: {
       src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=75",
       alt: "A laptop showing an analytics dashboard on a glass table",

@@ -7,6 +7,7 @@ import PaidVsOrganic from "./_components/PaidVsOrganic";
 import RankClimb from "./_components/RankClimb";
 import SearchResults from "./_components/SearchResults";
 import ServiceGroups from "./_components/ServiceGroups";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 
 export const metadata: Metadata = {
   title: "Search Engine Optimisation - S-Sense Media",
@@ -17,14 +18,14 @@ export const metadata: Metadata = {
 export default function SearchEngineOptimization() {
   return (
     <>
-      <ServiceHero
+      <BusinessServiceHero
         title="Having a website is no longer enough. It has to be found."
         description="Your site must reach the people who need it, at the proper time. That's the whole job of SEO, and it's what we do - technical fixes, content worth reading, and the authority that puts you at the top and keeps you there."
-        primary={{ label: "Get a free quote", href: "/contact-us" }}
-        secondary={{
-          label: "See our case studies",
-          href: "/portfolio/",
-        }}
+        primaryText="Get a free quote"
+        primaryLink="/contact-us"
+        secondaryText="See our case studies"
+        secondaryLink="/portfolio/"
+      
       />
       <SearchResults />
       <RankClimb />

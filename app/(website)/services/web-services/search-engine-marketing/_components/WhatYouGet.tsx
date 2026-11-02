@@ -1,41 +1,94 @@
-import Reveal from "@/components/Reveal";
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  DoodleLayer,
+  PlusGrid,
+  Squiggle,
+} from "@/app/(website)/_components/Doodles";
+import WorksheetHead from "./WorksheetHead";
 import { SEM_DELIVERABLES } from "@/lib/constant/search-engine-marketing";
-import { cn } from "@/lib/utils";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function WhatYouGet() {
-  return (
-    <section className="border-t py-16 md:px-10 md:py-20">
-      <Reveal>
-        <div className="grid gap-6 md:grid-cols-2 md:items-end md:gap-12">
-          <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
-            What you get with S-Sense Media
-          </h2>
-          <p className="max-w-2xl leading-relaxed text-muted-foreground">
-            Five things, done properly, instead of twelve done once. Nothing
-            here is a one-off - each one is revisited every week the campaign
-            runs.
-          </p>
-        </div>
+  const reduced = useReducedMotion();
 
-        <ul className="mt-12 border-t border-border">
-          {SEM_DELIVERABLES.map(({ title, description }, index) => (
-            <li
-              key={title}
-              className={cn(
-                "grid gap-2 py-7 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12",
-                index < SEM_DELIVERABLES.length - 1 && "border-b border-border",
-              )}
-            >
-              <h3 className="text-[clamp(1.15rem,1.5vw,1.35rem)] leading-tight font-medium tracking-tight md:pr-8">
-                {title}
-              </h3>
-              <p className="max-w-xl leading-relaxed text-muted-foreground">
-                {description}
+  return (
+    <section
+      className="relative overflow-hidden border-t py-20 md:px-10 md:py-24"
+      aria-label="What you get"
+    >
+      <DoodleLayer>
+        <PlusGrid className="absolute bottom-10 left-[3%] hidden size-12 text-[#132B3F]/12 xl:block" />
+      </DoodleLayer>
+
+      <WorksheetHead tone="paper" title="" />
+      <h2
+        className={"max-w-xl text-[clamp(2.1rem,4.6vw,3.6rem)] font-black leading-[1.02] tracking-tight text-balance text-[#0E2231]" }
+      >
+        What you get with S-Sense Media
+      </h2>
+
+      <div className="relative mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <aside className="lg:col-span-4">
+          <motion.div
+            initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+            transition={{ duration: 0.7, ease: EASE }}
+          >
+            <div className="border-t-2 border-[#132B3F] pt-5">
+             
+              <p className="mt-4 max-w-[34ch] text-[1.0625rem] leading-relaxed text-muted-foreground">
+                Five things, done properly, instead of twelve done once. Nothing
+                here is a one-off - each one is revisited every week the
+                campaign runs.
               </p>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+              <Squiggle
+                aria-hidden="true"
+                className="mt-7 w-32 text-[#FF8A5C]"
+              />
+              <p className="mt-7 font-mono uppercase text-[0.7rem] font-semibold text-[#132B3F]/65 ">
+               renewed weekly
+              </p>
+            </div>
+          </motion.div>
+        </aside>
+
+        <div className="lg:col-span-8">
+          <ol className="border-t border-[#132B3F]/20">
+            {SEM_DELIVERABLES.map(({ title, description }, index) => (
+              <motion.li
+                key={title}
+                initial={reduced ? { opacity: 1 } : { opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                transition={
+                  reduced
+                    ? { duration: 0 }
+                    : { duration: 0.6, delay: index * 0.08, ease: EASE }
+                }
+                className="group relative grid gap-3 border-b border-[#132B3F]/20 py-7  sm:gap-6"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[#FF8A5C] transition-transform duration-500 ease-out motion-safe:group-hover:scale-x-100 motion-reduce:transition-none"
+                />
+              
+                <div>
+                  <h3 className="max-w-lg text-[clamp(1.25rem,1.9vw,1.6rem)] leading-tight font-bold tracking-tight text-[#132B3F]">
+                    {title}
+                  </h3>
+                  <p className="mt-2.5 max-w-xl leading-relaxed text-muted-foreground">
+                    {description}
+                  </p>
+                </div>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+      </div>
     </section>
   );
 }

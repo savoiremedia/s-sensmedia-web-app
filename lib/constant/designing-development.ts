@@ -90,3 +90,52 @@ export const WEB_DELIVERABLES: Deliverable[] = [
       "Maintenance packages that keep the site safe, current and running at its best, plus someone who answers when a technical problem turns up.",
   },
 ];
+
+export type SpecItem = {
+  code: string;
+  label: string;
+  description: string;
+};
+
+/** Standards a site is checked against before it goes live. */
+export const BUILD_SPEC: SpecItem[] = [
+  {
+    code: "01",
+    label: "Performance",
+    description: "Loads on a mid-range phone, not just your laptop.",
+  },
+  {
+    code: "02",
+    label: "Accessibility",
+    description: "Keyboard, contrast and screen readers from the start.",
+  },
+  {
+    code: "03",
+    label: "SEO",
+    description: "Clean markup, real headings, metadata that resolves.",
+  },
+  {
+    code: "04",
+    label: "Editing",
+    description: "A CMS your team can update without calling us.",
+  },
+  {
+    code: "05",
+    label: "Responsive",
+    description: "Designed at 390px first, widened from there.",
+  },
+  {
+    code: "06",
+    label: "Handover",
+    description: "Repo access, docs and a walkthrough on launch day.",
+  },
+];
+
+export const TOOLKIT: string[] = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Tailwind",
+  "Headless CMS",
+  "Vercel",
+];

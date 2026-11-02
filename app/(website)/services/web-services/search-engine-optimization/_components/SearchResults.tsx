@@ -1,90 +1,207 @@
-import { Search } from "lucide-react";
+"use client";
+
 import Image from "next/image";
-import BrowserFrame from "@/components/BrowserFrame";
-import Reveal from "@/components/Reveal";
+import {
+  motion,
+  useReducedMotion,
+} from "framer-motion";
+import { Search } from "lucide-react";
+import {
+  DoodleLayer,
+  Halftone,
+} from "@/app/(website)/_components/Doodles";
+import LedgerHead from "./LedgerHead";
 import {
   SEO_QUERY,
   SEO_RESULT_IMAGE,
   SERP_ROWS,
 } from "@/lib/constant/search-engine-optimization";
+import { cn } from "@/lib/utils";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function SearchResults() {
-  return (
-    <section className="border-t py-16 md:px-10 md:py-20">
-      <Reveal>
-        <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
-          The result nobody has to know is bought
-        </h2>
-        <p className="mt-4 max-w-lg leading-relaxed text-muted-foreground">
-          People scroll past the sponsored slots. They trust the first result
-          that actually answers the question. Earning that position is slower
-          than renting it, and a great deal cheaper over time.
-        </p>
+  const reduced = useReducedMotion();
 
-        <BrowserFrame
-          url={`https://www.google.com/search?q=${encodeURIComponent(SEO_QUERY)}`}
-          className="mt-10"
+  return (
+    <section
+      className="relative overflow-hidden border-t bg-[#EEF2E6] py-20 md:px-10 md:py-24"
+      aria-label="The organic result"
+    >
+      <DoodleLayer>
+        <Halftone className="absolute top-16 right-0 hidden size-16 text-[#16261B]/10 lg:block" />
+      </DoodleLayer>
+
+      <LedgerHead
+      
+        title="The result nobody has to know is bought"
+        support="People scroll past the sponsored slots. They trust the first result that actually answers the question. Earning that position is slower than renting it - and a great deal cheaper over time."
+      />
+
+      <div className="relative mx-auto mt-14  md:mt-16">
+        <motion.div
+          initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+          transition={{ duration: 0.85, ease: EASE }}
+          className="relative"
         >
-          <div className="px-5 py-6 md:px-10 md:py-8">
-            <div className="flex items-center gap-3 rounded-full border border-border bg-muted/40 px-4 py-2.5 md:px-5 md:py-3">
-              <Search aria-hidden="true" className="size-4 shrink-0" />
-              <span className="truncate text-sm md:text-base">{SEO_QUERY}</span>
+          <div className="relative rounded-xs border border-[#16261B]/15 bg-white shadow-[0_40px_90px_-55px_rgba(22,38,27,0.55)]">
+            <div className="flex items-center gap-3 border-b border-[#16261B]/10 px-5 py-3">
+              <span
+                aria-hidden="true"
+                className="size-1.5 shrink-0 rounded-full bg-[#2F7D46]"
+              />
+              <span className="truncate font-mono text-[11px] text-[#75857A]">
+                google.com/search?q={SEO_QUERY.replaceAll(" ", "+")}
+              </span>
+              <span className="ml-auto hidden shrink-0 font-mono text-[10px] tracking-[0.14em] text-[#75857A] uppercase sm:block">
+                organic
+              </span>
             </div>
 
-            <ul className="mt-6 divide-y divide-border">
-              {SERP_ROWS.map(
-                ({ position, displayUrl, headline, description, isClient }) => (
-                  <li
-                    key={displayUrl}
-                    className="flex gap-4 py-5"
-                    aria-current={isClient ? "true" : undefined}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-1 flex size-6 shrink-0 items-center justify-center rounded-full border border-border text-[11px] font-medium tabular-nums"
+            <div className="px-5 py-6 md:px-9 md:py-8">
+              <div className="flex items-center gap-3 border border-[#16261B]/20 bg-[#F5F8F0] px-4 py-2.5">
+                <Search
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-[#16261B]/60"
+                />
+                <span className="truncate text-sm font-medium text-[#16261B] md:text-base">
+                  {SEO_QUERY}
+                </span>
+              </div>
+
+              <p className="mt-4 font-mono text-[11px] text-[#75857A]">
+                About 8,420,000 results &middot; page one shown
+              </p>
+
+              <ul className="mt-5">
+                {SERP_ROWS.map(
+                  (
+                    { position, displayUrl, headline, description, isClient },
+                    index,
+                  ) => (
+                    <motion.li
+                      key={displayUrl}
+                      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                      transition={
+                        reduced
+                          ? { duration: 0 }
+                          : {
+                              duration: 0.55,
+                              delay: 0.35 + index * 0.12,
+                              ease: EASE,
+                            }
+                      }
+                      className={cn(
+                        "flex gap-4 border-t border-[#CFD8C6] py-5 md:gap-5",
+                        index === 0 && "pt-5",
+                      )}
                     >
-                      {position}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <span className="block truncate text-xs text-muted-foreground">
-                        {displayUrl}
-                      </span>
-                      <p
-                        className={
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "mt-1 flex size-6 shrink-0 items-center justify-center rounded-[3px] font-mono text-[11px] font-semibold tabular-nums",
                           isClient
-                            ? "mt-1.5 text-base leading-snug font-medium text-foreground md:text-lg"
-                            : "mt-1.5 text-base leading-snug font-medium md:text-lg"
-                        }
+                            ? "bg-[#2F7D46] text-[#F1F4E9]"
+                            : "border border-[#16261B]/20 text-[#75857A]",
+                        )}
                       >
-                        {headline}
-                      </p>
-                      <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-muted-foreground">
-                        {description}
-                      </p>
-                      {isClient ? (
-                        <span className="mt-2.5 inline-block rounded-full bg-foreground px-2.5 py-0.5 text-[11px] font-medium text-background">
-                          That's you
+                        {position}
+                      </span>
+
+                      <div className="min-w-0 flex-1">
+                        <span className="block truncate font-mono text-[11px] text-[#75857A]">
+                          {displayUrl}
                         </span>
-                      ) : null}
-                    </div>
-                    {isClient ? (
-                      <div className="relative hidden aspect-4/3 w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:block md:w-36">
-                        <Image
-                          src={SEO_RESULT_IMAGE.src}
-                          alt={SEO_RESULT_IMAGE.alt}
-                          fill
-                          sizes="144px"
-                          className="object-cover"
-                        />
+                        <p className="mt-1.5 relative text-base leading-snug font-bold text-[#16261B] md:text-[1.0625rem]">
+                          {isClient ? (
+                            <motion.span
+                              aria-hidden="true"
+                              initial={
+                                reduced ? { scaleX: 1 } : { scaleX: 0 }
+                              }
+                              whileInView={{ scaleX: 1 }}
+                              viewport={{ once: true }}
+                              transition={
+                                reduced
+                                  ? { duration: 0 }
+                                  : { duration: 0.6, delay: 0.9, ease: EASE }
+                              }
+                              className="absolute -inset-x-2 inset-y-px origin-left -rotate-1 rounded-xs bg-[#A9D96B]/50"
+                            />
+                          ) : null}
+                          <span className="relative">{headline}</span>
+                        </p>
+                        <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-[#47594B]">
+                          {description}
+                        </p>
+
+                        {isClient ? (
+                          <motion.span
+                            initial={
+                              reduced
+                                ? { opacity: 1 }
+                                : { opacity: 0, scale: 0.85 }
+                            }
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true }}
+                            transition={
+                              reduced
+                                ? { duration: 0 }
+                                : { duration: 0.35, delay: 1.05, ease: EASE }
+                            }
+                            className="mt-3 inline-block -rotate-2 border border-[#2F7D46] px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.14em] text-[#2F7D46] uppercase"
+                          >
+                            position 01 &middot; earned, not rented
+                          </motion.span>
+                        ) : null}
                       </div>
-                    ) : null}
-                  </li>
-                ),
-              )}
-            </ul>
+
+                      {isClient ? (
+                        <motion.div
+                          initial={
+                            reduced
+                              ? { opacity: 1 }
+                              : { opacity: 0, scale: 0.92 }
+                          }
+                          whileInView={{ opacity: 1, scale: 1 }}
+                          viewport={{ once: true }}
+                          transition={
+                            reduced
+                              ? { duration: 0 }
+                              : { duration: 0.5, delay: 1.0, ease: EASE }
+                          }
+                          className="relative hidden aspect-4/3 w-28 shrink-0 overflow-hidden rounded-[2px] border border-[#16261B]/15 bg-[#EEF2E6] sm:block md:w-36"
+                        >
+                          <Image
+                            src={SEO_RESULT_IMAGE.src}
+                            alt={SEO_RESULT_IMAGE.alt}
+                            fill
+                            sizes="144px"
+                            className="object-cover"
+                          />
+                        </motion.div>
+                      ) : null}
+                    </motion.li>
+                  ),
+                )}
+              </ul>
+            </div>
           </div>
-        </BrowserFrame>
-      </Reveal>
+        </motion.div>
+
+        <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-[#CFD8C6] pt-4">
+          <span className="font-mono text-[11px] text-[#75857A]">
+            query &mdash; {SEO_QUERY}
+          </span>
+          <span className="font-mono text-[11px] text-[#75857A]">
+            page one &middot; nothing on it is sponsored
+          </span>
+        </div>
+      </div>
     </section>
   );
 }

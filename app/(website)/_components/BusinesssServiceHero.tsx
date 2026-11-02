@@ -13,7 +13,7 @@ import ScrollShape from "@/components/ScrollShape";
 import TypingText from "@/components/TypingText";
 
 type Content = {
-  eyeBrow: string;
+  eyeBrow?: string;
   title: string;
   description: string;
   primaryLink: string;
@@ -56,21 +56,21 @@ export default function BusinessServiceHero({
         />
       </DoodleLayer>
 
-      <Reveal delay={0.02}>
-        <div className="relative mt-2 flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FF8A5C] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.18em] text-white uppercase shadow-md">
-            <Sparkle aria-hidden="true" className="size-3" />
-            {eyeBrow}
-          </span>
-        </div>
-      </Reveal>
+      {eyeBrow && (
+        <Reveal delay={0.02}>
+          <div className="relative mt-2 flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FF8A5C] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.18em] text-white uppercase shadow-md">
+              <Sparkle aria-hidden="true" className="size-3" />
+              {eyeBrow}
+            </span>
+          </div>
+        </Reveal>
+      )}
 
       <Reveal delay={0.1}>
         <div className="relative mt-8 grid gap-8 md:grid-cols-[1.35fr_1fr] md:items-end md:gap-12">
           <h1 className="text-[clamp(2.1rem,5vw,4rem)] leading-[1.04] font-black tracking-tight text-[#FFF4DE] text-balance">
-            <TypingText speed={0.050}>
-            {title}
-            </TypingText>
+            <TypingText speed={0.05}>{title}</TypingText>
             <span className="inline-block">
               <Sparkle
                 aria-hidden="true"

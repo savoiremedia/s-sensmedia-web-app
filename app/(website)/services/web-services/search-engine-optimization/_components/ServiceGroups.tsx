@@ -1,48 +1,89 @@
-import Reveal from "@/components/Reveal";
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { SERVICE_GROUPS } from "@/lib/constant/search-engine-optimization";
+import LedgerHead from "./LedgerHead";
+import { cn } from "@/lib/utils";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function ServiceGroups() {
-  return (
-    <section className="border-t py-16 md:px-10 md:py-20">
-      <Reveal>
-        <div className="grid gap-6 md:grid-cols-2 md:items-end md:gap-12">
-          <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
-            The full suite, in three parts
-          </h2>
-          <p className="max-w-lg leading-relaxed text-muted-foreground">
-            SEO can be complex and slow. We break it into work you can see, in
-            an order that compounds.
-          </p>
-        </div>
+  const reduced = useReducedMotion();
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-4xl border border-border bg-border lg:grid-cols-3">
-          {SERVICE_GROUPS.map((group) => (
-            <div key={group.title} className="flex flex-col bg-background">
-              <div className="border-b border-border px-6 py-6 md:px-7">
-                <h3 className="text-[clamp(1.15rem,1.5vw,1.35rem)] leading-tight font-medium tracking-tight">
-                  {group.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {group.blurb}
-                </p>
-              </div>
-              <ul className="flex-1">
-                {group.items.map(({ name, detail }) => (
-                  <li
-                    key={name}
-                    className="border-b border-border px-6 py-5 last:border-b-0 md:px-7"
-                  >
-                    <p className="text-sm leading-snug font-medium">{name}</p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+  return (
+    <section
+      className="relative overflow-hidden border-t bg-[#EEF2E6] py-20 md:px-10 md:py-24"
+      aria-label="The full suite"
+    >
+      <div className="mx-auto ">
+        <LedgerHead
+         
+          title="The full suite, in three parts"
+          support="SEO is not a single task - it is work done in an order that compounds. The site gets crawlable first, then the rest of the web points at it, then the pages themselves earn the click."
+        />
+
+        <div className="mt-14 grid gap-y-12 md:grid-cols-3 md:gap-12 lg:gap-16">
+          {SERVICE_GROUPS.map(({ title, blurb, items }, index) => (
+            <motion.div
+              key={title}
+              initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              transition={
+                reduced
+                  ? { duration: 0 }
+                  : { duration: 0.65, delay: 0.12 + index * 0.1, ease: EASE }
+              }
+              className="relative"
+            >
+              {/* chapter mark */}
+              <div
+                className={cn(
+                  "absolute -inset-y-2 top-[calc(50%_-_1px)] left-0 w-[1px] bg-[#16261B]/25",
+                  index > 0 ? "" : "",
+                )}
+                aria-hidden="true"
+              />
+              <span
+                className="block -ml-1 inline-block border-l border-[#16261B]/25 pl-3 font-mono text-[0.75rem] font-bold tracking-[0.2em] text-[#16261B]/40"
+                aria-hidden="true"
+              >
+                0{index + 1}
+              </span>
+
+              <h3
+                className="mt-2 mb-5 text-[clamp(1.25rem,2vw,1.6rem)] leading-tight font-bold tracking-tight text-[#16261B] md:text-[clamp(1.4rem,2.2vw,1.9rem)]"
+              >
+                {title}
+              </h3>
+              <p className="mb-6 max-w-[42ch] leading-relaxed text-[#47594B]">
+                {blurb}
+              </p>
+
+              <ul className="divide-y divide-[#CFD8C6]/60">
+                {items.map(({ name, detail }) => (
+                  <li key={name} className="py-4 last:pb-0">
+                    <div className="relative flex items-center gap-3">
+                      <span
+                        className={cn(
+                          "shrink-0 size-5 border border-[#2F7D46] text-[#2F7D46]",
+                        )}
+                        aria-hidden="true"
+                      />
+                      <span className="flex-1 text-sm leading-snug font-medium text-[#16261B]">
+                        {name}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#75857A]">
                       {detail}
                     </p>
                   </li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           ))}
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

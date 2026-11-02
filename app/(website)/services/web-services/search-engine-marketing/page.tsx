@@ -7,6 +7,7 @@ import SearchResults from "./_components/SearchResults";
 import TargetingControls from "./_components/TargetingControls";
 import WhatYouGet from "./_components/WhatYouGet";
 import WhyChoose from "./_components/WhyChoose";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 
 export const metadata: Metadata = {
   title: "Search Engine Marketing - S-Sense Media",
@@ -17,14 +18,13 @@ export const metadata: Metadata = {
 export default function SearchEngineMarketing() {
   return (
     <>
-      <ServiceHero
+      <BusinessServiceHero
         title="Unlock the power of search - and the customers already looking for you."
         description="Visibility matters, but visibility alone doesn't pay for itself. We build search campaigns that bring qualified traffic to your site, then keep improving them until the numbers make sense."
-        primary={{ label: "Get a free quote", href: "/contact-us" }}
-        secondary={{
-          label: "See our case studies",
-          href: "/portfolio/",
-        }}
+        primaryText="Get a free quote"
+        primaryLink="/contact-us"
+        secondaryText="See our case studies"
+        secondaryLink="/portfolio/"
       />
       <SearchResults />
       <AuctionFormula />
