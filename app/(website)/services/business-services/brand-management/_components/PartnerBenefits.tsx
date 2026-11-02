@@ -14,7 +14,7 @@ export default function PartnerBenefits() {
           <ScrollStagger className="lg:col-span-7">
             <ScrollStaggerItem y={24}>
               <h2 className="max-w-xl text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[0.98] font-black tracking-tight text-[#132B3F] text-balance">
-                <TypingText delay={0.1} >
+                <TypingText speed={0.050} >
                 Benefits of partnering with us
                 </TypingText>
               </h2>

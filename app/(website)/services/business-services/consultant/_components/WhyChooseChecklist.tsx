@@ -25,11 +25,8 @@ import {
   CONSULTATION_CALENDLY_URL,
   WHY_CHOOSE,
 } from "@/lib/constant/consultant";
+import Link from "next/link";
 
-/**
- * Supporting detail for each reason in WHY_CHOOSE — the metric that
- * qualifies it, the capabilities underneath, and the mark that leads the row.
- */
 const REASON_DETAILS = [
   {
     icon: Target,
@@ -146,13 +143,11 @@ export default function WhyChooseChecklist() {
           </ScrollStaggerItem>
         </ScrollStagger>
 
-        {/* Two-column: portrait rail + reason ledger */}
         <div className="mt-16 grid items-start gap-12 lg:grid-cols-12 lg:gap-x-14">
-          {/* Left — the studio */}
           <div className="lg:sticky lg:top-20 lg:col-span-5">
             <ScrollStagger>
               <ScrollStaggerItem y={24}>
-                <div className="group relative overflow-hidden rounded-[2.5rem] bg-[#132B3F] p-6 text-[#FFF4DE] shadow-2xl ring-1 ring-white/10 md:p-8">
+                <div className="group relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#1a3a52] via-[#132B3F] to-[#0a1f2e] p-6 text-[#FFF4DE] shadow-2xl ring-1 ring-white/10 md:p-8">
                   <div
                     aria-hidden="true"
                     className="hero-dots hero-dots--light absolute inset-0 opacity-20"
@@ -161,35 +156,26 @@ export default function WhyChooseChecklist() {
                     aria-hidden="true"
                     className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-[#FF8A5C]/20 blur-3xl"
                   />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-12 -left-12 size-48 rounded-full bg-[#FFD84D]/10 blur-2xl"
+                  />
 
-                  <div className="relative z-10 flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 text-[0.65rem] font-extrabold tracking-[0.18em] text-[#FFF4DE]/60 uppercase">
-                      <span
-                        aria-hidden="true"
-                        className="size-1.5 rounded-full bg-[#FFD84D]"
-                      />
-                      Mumbai studio
-                    </span>
-                    <span className="inline-flex -rotate-1 items-center gap-1.5 rounded-full bg-[#FF8A5C] px-3 py-1 text-[0.65rem] font-extrabold tracking-wider text-white uppercase shadow-sm">
-                      <Sparkle className="size-2.5" />
-                      Direct access
-                    </span>
-                  </div>
-
-                  <dl className="relative z-10 mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-5">
-                    <div>
-                      <dd className="text-2xl font-black tabular-nums tracking-tight text-[#FFF4DE]">
+                
+                  <dl className="relative z-10 grid grid-cols-2  gap-y-4 border-b border-white/10 py-5">
+                    <div className="text-center bg-[#FFD84D]  text-[#FF8A5C] py-4 rounded-tl-4xl">
+                      <dd className="text-3xl font-black tabular-nums tracking-tight ">
                         98.4%
                       </dd>
-                      <dt className="mt-0.5 text-[0.62rem] font-bold tracking-[0.14em] text-[#FFF4DE]/55 uppercase">
+                      <dt className="mt-1 text-[0.62rem] font-bold tracking-[0.14em]  uppercase">
                         Client retention
                       </dt>
                     </div>
-                    <div>
-                      <dd className="text-2xl font-black tabular-nums tracking-tight text-[#FFF4DE]">
+                      <div className="text-center bg-[#FF8A5C] text-[#FFD84D] py-4 rounded-br-4xl">
+                      <dd className="text-3xl font-black tabular-nums tracking-tight ">
                         4.9/5
                       </dd>
-                      <dt className="mt-0.5 text-[0.62rem] font-bold tracking-[0.14em] text-[#FFF4DE]/55 uppercase">
+                      <dt className="mt-1 text-[0.62rem] font-bold tracking-[0.14em]  uppercase">
                         Client rating
                       </dt>
                     </div>
@@ -211,7 +197,7 @@ export default function WhyChooseChecklist() {
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#132B3F]/70 via-transparent to-black/20"
+                        className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#132B3F]/80 via-transparent to-black/30"
                       />
                     </motion.div>
 
@@ -220,13 +206,12 @@ export default function WhyChooseChecklist() {
                       words="• S-SENSE MEDIA • GROWTH STRATEGY • DIGITAL AGENCY"
                       textClass="fill-[#FFF4DE]"
                       size="size-28 md:size-32"
-                      className="absolute -top-5 -right-5 z-20 drop-shadow-lg"
+                      className="absolute -top-5 -left-5 z-20 drop-shadow-lg"
                       duration={24}
                     />
 
-                    {/* One sticker, not a cluster */}
-                    <div className="absolute -bottom-5 -left-3 z-20 inline-flex -rotate-3 items-center gap-2.5 rounded-2xl border border-white/20 bg-[#FF8A5C] px-4 py-2.5 text-white shadow-xl transition-transform duration-300 group-hover:rotate-0">
-                      <Sparkle className="size-4 shrink-0 text-[#FFD84D]" />
+                    <div className="absolute -bottom-5 -right-3 z-20 inline-flex rotate-3 items-center gap-2.5 rounded-2xl  border-4 border-dashed px-4 py-2.5 text-white shadow-xl transition-transform duration-300 group-hover:rotate-0 group-hover:scale-105">
+                      <Sparkle className="size-5 animate-spin shrink-0 text-[#FFD84D]" />
                       <div className="leading-tight">
                         <span className="block text-[0.6rem] font-extrabold tracking-widest text-white/80 uppercase">
                           Proof, not promises
@@ -239,55 +224,43 @@ export default function WhyChooseChecklist() {
                   </div>
 
                   <div className="relative z-10 mt-9 border-t border-white/10 pt-6">
-                    <p className="border-l-2 border-[#FF8A5C] pl-4 text-sm font-medium leading-relaxed text-[#FFF4DE]/85">
-                      &ldquo;We don&apos;t just advise on the sidelines. We
-                      engineer the exact creative, media, and funnel systems
-                      your brand needs to outscale competitors.&rdquo;
-                    </p>
+                    <div className="rounded-xl bg-white/5 p-4 backdrop-blur-sm">
+                      <p className="border-l-2 border-[#FF8A5C] pl-4 text-sm font-medium leading-relaxed text-[#FFF4DE]/90">
+                        “We don't just advise on the sidelines. We engineer the
+                        exact creative, media, and funnel systems your brand
+                        needs to outscale competitors.”
+                      </p>
+                    </div>
 
-                    <ul className="mt-6 space-y-2.5 text-xs font-medium text-[#FFF4DE]/75">
-                      <li className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="mt-[0.3rem] size-1.5 shrink-0 rounded-full bg-[#FF8A5C]"
-                        />
+                    <div className="mt-6 grid grid-cols-1 gap-3 md:gap-0 md:grid-cols-2">
+                      <div className="flex items-start gap-2.5 rounded-tl-2xl bg-[#FF8A5C] p-2.5 text-xs font-medium transition-colors ">
                         Full digital ad-spend & competitor gap analysis
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="mt-[0.3rem] size-1.5 shrink-0 rounded-full bg-[#FFD84D]"
-                        />
+                      </div>
+                      <div className="flex items-start gap-2.5 rounded-tr-2xl  bg-[#FFD84D] p-2.5 text-xs font-medium text-[#0e2130] transition-colors ">
                         Customized creative testing & hook architecture
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="mt-[0.3rem] size-1.5 shrink-0 rounded-full bg-[#FF8A5C]"
-                        />
+                      </div>
+                      <div className="flex items-start gap-2.5 rounded-b-2xl  bg-primary p-2.5 text-xs font-medium transition-colors  md:col-span-2">
                         Direct Slack channel with senior strategists
-                      </li>
-                    </ul>
-
-                    <a
-                      href={CONSULTATION_CALENDLY_URL}
+                      </div>
+                    </div>
+                    <Link
+                      href={
+                        CONSULTATION_CALENDLY_URL ||
+                        "https://calendly.com/s-sensemedia/30min"
+                      }
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-[#FF8A5C] px-5 py-3 text-xs font-extrabold tracking-[0.16em] text-white uppercase shadow-lg transition-all duration-300 hover:bg-[#FFD84D] hover:text-[#132B3F] hover:shadow-xl active:scale-[0.98] focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none"
+                      className="inline-flex mt-6 w-full border-l-8 border-r-8 hover:border-[#FF8A5C]  justify-center items-center gap-2 rounded-lg bg-[#FF8A5C] px-6 py-3 text-xs font-extrabold tracking-[0.16em] text-white uppercase shadow-lg transition-colors duration-300 hover:bg-[#FFF4DE] hover:text-[#132B3F] focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none"
                     >
                       Book a 30-minute consultation
                       <ArrowUpRight className="size-4" />
-                    </a>
-                    <p className="mt-3 text-center text-[0.7rem] font-semibold tracking-[0.1em] text-[#FFF4DE]/45 uppercase">
-                      Complimentary · Zero obligation
-                    </p>
+                    </Link>
                   </div>
-                </div>
+                </div>{" "}
               </ScrollStaggerItem>
             </ScrollStagger>
           </div>
 
-          {/* Right — the reason ledger */}
           <ScrollStagger className="lg:col-span-7">
             {WHY_CHOOSE.map(({ title, description }, index) => {
               const detail = REASON_DETAILS[index % REASON_DETAILS.length];
@@ -354,7 +327,6 @@ export default function WhyChooseChecklist() {
           </ScrollStagger>
         </div>
 
-        {/* Tilted proof ribbon */}
         <ScrollStagger className="mt-20">
           <ScrollStaggerItem y={18}>
             <div className="relative">

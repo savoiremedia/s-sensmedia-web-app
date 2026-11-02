@@ -13,8 +13,7 @@ import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { FORMATS, TIMELINE_IMAGE } from "@/lib/constant/graphic-designing";
 
-// The service has two halves — static design and moving image. The
-// specimen presents them as two labelled groups rather than one flat list.
+
 const DESIGN_COUNT = 5;
 
 function CropMarks({
@@ -106,7 +105,6 @@ export default function FormatSpecimen() {
           </div>
         </ScrollStaggerItem>
 
-        {/* The specimen: two labelled groups, formats set as type */}
         <div className="mt-14 grid gap-x-14 gap-y-12 md:grid-cols-2">
           {groups.map((group) => (
             <ScrollStagger key={group.label} gap={0.06}>
@@ -147,7 +145,6 @@ export default function FormatSpecimen() {
           ))}
         </div>
 
-        {/* The edit suite, framed like a contact sheet */}
         <ScrollStaggerItem y={36} className="mt-16">
           <div className="relative">
             <div className="relative aspect-[12/6] overflow-hidden rounded-3xl border border-border bg-muted">

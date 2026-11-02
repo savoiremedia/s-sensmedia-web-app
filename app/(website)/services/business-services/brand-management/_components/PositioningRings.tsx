@@ -10,11 +10,6 @@ import { useRef } from "react";
 
 const RINGS = [54, 38, 22];
 
-/**
- * Concentric "positioning target" that draws itself in on scroll — the
- * visual metaphor for "we start with positioning, everything else follows."
- * Decorative only; stroke inherits currentColor from the parent.
- */
 export default function PositioningRings({
   className,
 }: {

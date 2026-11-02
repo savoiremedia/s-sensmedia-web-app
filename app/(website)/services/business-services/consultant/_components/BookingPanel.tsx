@@ -33,8 +33,7 @@ export default function BookingPanel() {
     offset: ["start end", "end start"],
   });
 
-  // The frame behind the photo slips a few pixels out of register as the
-  // section scrolls — a print-registration effect instead of a generic zoom.
+  
   const slip = useTransform(
     scrollYProgress,
     [0, 1],
@@ -42,7 +41,7 @@ export default function BookingPanel() {
   );
 
   return (
-    <section className="relative overflow-hidden bg-[#FFF4DE] py-16 md:px-10 md:py-24">
+    <section className="relative overflow-hidden md:bg-[#FFF4DE] py-16 md:px-10 md:py-24">
       <DoodleLayer>
         <Halftone className="absolute top-8 right-[6%] hidden size-16 text-[#132B3F]/10 lg:block" />
         <PlusGrid className="absolute bottom-10 left-[5%] hidden size-12 text-[#FF8A5C]/20 xl:block" />
@@ -57,7 +56,6 @@ export default function BookingPanel() {
 
       <ScrollStagger className="relative mx-auto max-w-7xl">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-x-14">
-          {/* Left — the pitch */}
           <div className="lg:col-span-5">
             <ScrollStaggerItem y={20}>
               <span className="inline-flex -rotate-1 items-center gap-2 rounded-full border-2 border-dashed border-[#132B3F] bg-[#FFF4DE] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.18em] text-[#132B3F] uppercase">
@@ -100,11 +98,9 @@ export default function BookingPanel() {
             </ScrollStaggerItem>
           </div>
 
-          {/* Right — the studio, framed like a print registration */}
           <div ref={frameRef} className="relative lg:col-span-7">
             <ScrollStaggerItem y={28}>
               <div className="relative">
-                {/* Registration frame behind the photo — only its edge peeks out */}
                 <motion.div
                   aria-hidden="true"
                   style={{ x: slip }}
@@ -125,19 +121,17 @@ export default function BookingPanel() {
                   />
                 </div>
 
-                {/* Rotating badge sitting on the photo, on its own cream disc */}
                 <CircleTextBadge
                   id="consultation-seal"
                   words="Thirty minutes · Free first call · "
                   textClass="fill-[#132B3F]"
                   size="size-24 md:size-28"
-                  className="absolute bottom-4 left-4 rounded-full border-2 border-[#132B3F] bg-[#FFF4DE] drop-shadow-lg"
+                  className="absolute bottom-13 left-4 rounded-full border-2 border-[#132B3F] bg-[#FFF4DE] drop-shadow-lg"
                   duration={22}
                   reverse
                 />
 
-                {/* Caption strip */}
-                <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-[#132B3F]/20 pt-4">
+                <div className="mt-5 ml-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-[#132B3F]/20 pt-4">
                   <span className="text-xs font-extrabold tracking-[0.18em] text-[#132B3F] uppercase">
                     The first conversation
                   </span>

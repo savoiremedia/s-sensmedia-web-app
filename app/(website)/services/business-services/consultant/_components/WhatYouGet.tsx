@@ -76,7 +76,7 @@ export default function WhatYouGet() {
           />
         </div>
 
-        <div className="mt-10 grid gap-y-12 md:grid-cols-3 md:gap-y-0">
+        <div className="mt-10 grid gap-10 sm:grid-cols-2 gap-y-12 lg:grid-cols-3 lg:gap-y-0">
           {DELIVERABLES.map(({ title, description }, index) => (
             <ScrollStaggerItem
               key={title}
