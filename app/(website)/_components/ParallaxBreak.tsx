@@ -20,7 +20,7 @@ export default function ParallaxBreak({
         <div aria-hidden="true" className="absolute inset-0 bg-foreground/60" />
         <ScrollReveal className="absolute inset-0 flex flex-col justify-end px-4 pb-10 md:px-10 md:pb-14">
           <p className="mt-4 max-w-4xl text-[clamp(1.5rem,4.2vw,3rem)] leading-[1.08] font-black tracking-tight text-background text-balance uppercase">
-            <TypingText speed={0.012}>
+            <TypingText speed={0.040}>
               {"One team for the whole journey - brand, campaigns, website"}
             </TypingText>
           </p>

@@ -183,7 +183,7 @@ export default function HomeHero() {
           transition={{ ...HERO_LINE.show.transition, delay: 0.55 }}
           className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
         >
-          S-Sense Media is a creative and marketing studio in Mumbai. We build
+          S-Sense Media is a 360deg digital marketing solution in Mumbai. We build
           the brand, run the campaigns behind it, and design the website it
           lives in - one team for the whole journey.
         </motion.p>

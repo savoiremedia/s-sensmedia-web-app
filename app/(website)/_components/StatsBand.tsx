@@ -22,7 +22,8 @@ export default function StatsBand() {
             >
               <CountUp
                 value={stat.value}
-                delay={index * 0.1}
+                delay={index * 0.5}
+                duration={5}
                 className="block text-[clamp(1.75rem,3vw,2.5rem)] leading-none font-semibold tracking-tight"
               />
               <p className="mt-2 text-sm text-muted-foreground">{stat.label}</p>

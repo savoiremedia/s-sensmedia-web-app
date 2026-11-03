@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
-import ServiceHero from "@/components/ServiceHero";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 import ProgrammeIntro from "./_components/ProgrammeIntro";
 import ProgrammeLedger from "./_components/ProgrammeLedger";
 import ReferralPanel from "./_components/ReferralPanel";
@@ -16,14 +16,14 @@ export const metadata: Metadata = {
 export default function AffiliateMarketing() {
   return (
     <>
-      <ServiceHero
+      <BusinessServiceHero
+        eyeBrow="Affiliate marketing"
         title="Extra earning potential: become an affiliate partner."
-        description="Unlock a world of revenue opportunities - whether you're a seasoned marketer or just starting, we equip you with the tools and support to maximize your earning."
-        primary={{ label: "Become an affiliate", href: "/contact-us" }}
-        secondary={{
-          label: "See our case studies",
-          href: "/portfolio",
-        }}
+        description="Unlock a world of revenue opportunities - whether you're a seasoned marketer or just starting, we equip you with the tools and support to maximize your earning"
+        primaryLink="/contact-us"
+        primaryText="Become an affiliate"
+        secondaryLink="/portfolio"
+        secondaryText="See our case studies"
       />
       <ReferralPanel />
       <ProgrammeIntro />

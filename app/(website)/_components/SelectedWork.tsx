@@ -34,7 +34,7 @@ export default function SelectedWork() {
       <Reveal y={20}>
         <div className="relative flex flex-wrap items-end justify-between gap-4">
           <h2 className="text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight font-semibold tracking-tight text-balance">
-            Selected work.
+            The some art of the work.
           </h2>
           <Link
             href="/portfolio"

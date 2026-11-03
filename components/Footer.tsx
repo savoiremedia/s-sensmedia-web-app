@@ -68,7 +68,7 @@ export default function Footer({ year }: { year: number }) {
             <h2 className="mt-6 max-w-3xl text-[clamp(2rem,5.5vw,4.25rem)] leading-[1.05] font-semibold tracking-tight">
               Have an idea?{" "}
               <span className="text-background/45">
-                Let&rsquo;s bring it to life.
+                Let&rsquo;s bring it to real world.
               </span>
             </h2>
           </div>

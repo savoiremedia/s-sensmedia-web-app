@@ -1,6 +1,6 @@
 
-export const COMMISSION_RATE = 0.15;
-export const COMMISSION_LABEL = "15%";
+export const COMMISSION_RATE = 0.10;
+export const COMMISSION_LABEL = "10%";
 
 export const REFERRAL_EMAIL = "info@s-sensemedia.com";
 

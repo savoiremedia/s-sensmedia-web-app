@@ -1,11 +1,8 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import RollingText from "@/components/RollingText";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { COMMISSION_LABEL, REFERRAL_STEPS } from "@/lib/constant/refer";
 import { DoodleLayer, Halftone, Sparkle } from "./Doodles";
@@ -32,14 +29,25 @@ export default function ReferBand() {
         />
       </DoodleLayer>
       <Reveal y={20}>
-        <div className="relative max-w-3xl">
-          <h2 className="max-w-lg text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight font-semibold tracking-tight text-balance">
-            Know someone who needs an agency?
-          </h2>
-          <p className="mt-5 max-w-xl text-[clamp(1.375rem,2.4vw,1.75rem)] leading-snug font-normal tracking-tight text-balance">
-            Send them our way. When they sign their first project, you earn{" "}
-            <CountUp value={COMMISSION_LABEL} duration={2}/> of it.
-          </p>
+        <div className="flex justify-between items-center gap-2 flex-wrap">
+          <div className="relative max-w-3xl">
+            <h2 className="max-w-lg text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight font-semibold tracking-tight text-balance">
+              Know someone who needs an agency?
+            </h2>
+            <p className="mt-5 max-w-xl text-[clamp(1.375rem,2.4vw,1.75rem)] leading-snug font-normal tracking-tight text-balance">
+              Send them our way. When they sign their first project, you earn{" "}
+              <CountUp value={COMMISSION_LABEL} duration={2} /> of it.
+            </p>
+          </div>
+          <Link
+            href={"/work-with-us/refer-&-earn"}
+            className={
+              "inline-flex items-center gap-2 rounded-full hover:bg-[#FF8A5C] hover:text-white hover:-rotate-2 transition-all   px-4 py-2 text-xs font-extrabold tracking-[0.16em]  uppercase  duration-300  border-4 border-dashed focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none"
+            }
+          >
+            Refer & Earn
+            <ArrowUpRight />
+          </Link>
         </div>
       </Reveal>
 
