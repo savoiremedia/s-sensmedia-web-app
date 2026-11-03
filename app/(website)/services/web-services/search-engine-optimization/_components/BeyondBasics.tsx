@@ -1,69 +1,105 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  Halftone,
+  Orbit,
+  Sparkle,
+  Squiggle,
+} from "@/app/(website)/_components/Doodles";
+import {  ScrollStaggerItem } from "@/components/ScrollReveal";
 import { BEYOND_BASES } from "@/lib/constant/search-engine-optimization";
+import { cn } from "@/lib/utils";
+import LedgerHead from "./LedgerHead";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const TILES = [
+  {
+    bg: "bg-[#FF8A5C]",
+    text: "text-white",
+    soft: "text-white/75",
+    num: "text-white/40",
+  },
+  {
+    bg: "bg-[#FFD84D]",
+    text: "text-[#132B3F]",
+    soft: "text-[#132B3F]/70",
+    num: "text-[#132B3F]/30",
+  },
+  {
+    bg: "bg-[#132B3F]",
+    text: "text-[#FFF4DE]",
+    soft: "text-[#FFF4DE]/70",
+    num: "text-[#FFF4DE]/20",
+  },
+  {
+    bg: "bg-primary",
+    text: "text-white",
+    soft: "text-white/75",
+    num: "text-white/40",
+  },
+] as const;
+
+const TILE_DOODLES = [
+  { Icon: Sparkle, className: "text-white/60" },
+  { Icon: Squiggle, className: "text-[#132B3F]/40" },
+  { Icon: Orbit, className: "text-[#FFF4DE]/50" },
+  { Icon: Halftone, className: "text-white/30" },
+] as const;
 
 export default function BeyondBasics() {
-  const reduced = useReducedMotion();
-
   return (
     <section
-      className="relative overflow-hidden border-t bg-[#EEF2E6] py-20 md:px-10 md:py-24"
+      className="relative border-t py-16 md:px-10 md:py-20"
       aria-label="Beyond the basics"
     >
-        <div className="">
-          
-          <div className="md:col-span-10 md:border-t-2 md:pt-4 md:border-[#16261B]">
-            <h2 className="max-w-[24ch] text-balance text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.04] font-black tracking-[-0.02em] text-[#16261B]">
-              Beyond the basics
-            </h2>
-            <p className="mt-5 max-w-[56ch] leading-relaxed text-[#47594B]">
-              Three specialised services, for when the fundamentals are already
-              handled and you want the edge.
-            </p>
-          </div>
-        </div>
 
-        <div className="mt-14 grid gap-0 divide-y divide-[#CFD8C6]/60 md:mt-16">
+        <LedgerHead
+          title="Beyond the basics"
+          support=" Three specialised services, for when the fundamentals are already
+            handled and you want the edge."
+        />
+
+        <div className="mt-10 grid gap-px overflow-hidden rounded-4xl border border-border bg-border md:grid-cols-2">
           {BEYOND_BASES.map(({ title, detail }, index) => {
-            const isLast = index === BEYOND_BASES.length - 1;
-            return (
-              <motion.div
-                key={title}
-                initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-                transition={
-                  reduced
-                    ? { duration: 0 }
-                    : { duration: 0.6, delay: 0.12 + index * 0.1, ease: EASE }
-                }
-                className="relative py-8 last:pb-0 md:py-10"
-              >
-                <span
-                  className="absolute left-[-6px] top-1/2 -translate-y-1/2 font-black text-[clamp(2rem,5vw,4rem)] leading-none tabular-nums text-[#2F7D46]/15"
-                  aria-hidden="true"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+            const tile = TILES[index % TILES.length];
+            const { Icon, className: doodleClass } =
+              TILE_DOODLES[index % TILE_DOODLES.length];
 
-                <div className="relative z-10 pr-4 md:pr-0">
-                  <h3 className="max-w-[44ch] text-[clamp(1.25rem,1.8vw,1.5rem)] leading-tight font-bold tracking-tight text-[#16261B]">
+            return (
+              <ScrollStaggerItem key={title} y={20} className={tile.bg}>
+                <div
+                  className={cn(
+                    "relative h-full overflow-hidden rounded-3xl px-6 py-8 transition-all duration-300 ease-out",
+                    "hover:-translate-y-1.5 hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+                  )}
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className={cn("absolute top-5 right-5 size-7", doodleClass)}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "block text-[4rem] font-black leading-none tabular-nums",
+                      tile.num,
+                    )}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3
+                    className={cn(
+                      "mt-3 font-semibold tracking-tight",
+                      tile.text,
+                    )}
+                  >
                     {title}
                   </h3>
-                  <p className="mt-3 max-w-[50ch] leading-relaxed text-[#47594B]">
+                  <p className={cn("mt-2 text-sm leading-relaxed", tile.soft)}>
                     {detail}
                   </p>
-                  {!isLast && (
-                    <span className="block mt-6 h-[1px] w-full bg-[#16261B]/10" aria-hidden="true" />
-                  )}
                 </div>
-              </motion.div>
+              </ScrollStaggerItem>
             );
           })}
         </div>
+      
     </section>
   );
 }

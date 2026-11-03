@@ -20,7 +20,7 @@ export default function RankClimb() {
 
   return (
     <section
-      className="relative overflow-hidden border-t bg-[#12241A] py-20 md:px-10 md:py-24"
+      className="relative overflow-hidden border-t bg-[#12241A] px-5 py-20 md:px-10 md:py-24"
       aria-label="The rank climb"
     >
       <div className="mx-auto mt-14 max-w-5xl md:mt-16 lg:max-w-[90ch]">
@@ -56,12 +56,12 @@ export default function RankClimb() {
                 ? { duration: 0 }
                 : { duration: 0.9, delay: 0.35, ease: EASE }
             }
-            className="relative mt-12 md:mt-16 overflow-x-auto sm:overflow-visible scrollbar-hide"
+            className="relative mt-12 md:mt-16 overflow-x-auto sm:overflow-visible scrollbar-hide "
           >
-            <div className="relative w-full max-w-[700px] mx-auto">
+            <div className="relative w-full  mx-auto">
               <svg
                 aria-hidden="true"
-                className="w-full max-h-[420px] sm:max-h-[480px] md:max-h-[520px] md:max-w-none"
+                className="w-full  "
                 viewBox="0 0 700 520"
                 preserveAspectRatio="xMidYMid meet"
               >
@@ -125,7 +125,7 @@ export default function RankClimb() {
                           ? { duration: 0 }
                           : { duration: 0.45, delay: 1.0 + i * 0.12, ease: EASE }
                       }
-                      className="relative flex-1"
+                      className="relative flex px-12 py-4 flex-col justify-center items-center"
                     >
                       <span
                         className={cn(
@@ -136,11 +136,11 @@ export default function RankClimb() {
                         <span
                           aria-hidden="true"
                           className={cn(
-                            "absolute inset-0 pointer-events-none rounded-[2px]",
+                            "absolute inset-0 pointer-events-none rounded-md",
                             isTop ? "bg-[#A9D96B]/15" : "bg-[#1E3A2F]/60",
                           )}
                         />
-                        <span className="relative z-10">{position}</span>
+                        <span className="relative z-10 tece">{position}</span>
                       </span>
                       <p className={cn(
                         "mt-2 font-mono text-[0.7rem] font-medium tracking-[0.12em] uppercase",
@@ -164,7 +164,7 @@ export default function RankClimb() {
                 ? { duration: 0 }
                 : { duration: 0.4, delay: 1.6, ease: EASE }
             }
-            className="block mt-8 font-mono text-[0.85rem] leading-relaxed text-[#F1F4E9]/75 md:text-[1rem] md:mt-10"
+            className="block mt-8  mx-auto  font-mono text-[0.85rem] leading-relaxed text-[#F1F4E9]/75 md:text-[1rem] md:mt-10"
           >
             This is the part ads can&rsquo;t do. Position one compounds - you
             stop paying for the click once you own the page.

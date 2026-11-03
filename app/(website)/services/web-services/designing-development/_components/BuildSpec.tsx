@@ -61,7 +61,7 @@ export default function BuildSpec() {
 
   return (
     <section
-      className="relative overflow-hidden border-t bg-[#FFF4DE] py-16 md:px-10 md:py-20"
+      className="relative overflow-hidden border-t md:bg-[#FFF4DE] py-16 md:px-10 md:py-20"
       aria-label="The build spec"
     >
       <DoodleLayer>

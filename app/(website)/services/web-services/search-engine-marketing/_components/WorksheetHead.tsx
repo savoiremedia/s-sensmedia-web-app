@@ -3,10 +3,7 @@ import { cn } from "@/lib/utils";
 
 type Tone = "paper" | "cream" | "navy";
 
-const TONES: Record<
-  Tone,
-  {  dash: string; title: string; support: string }
-> = {
+const TONES: Record<Tone, { dash: string; title: string; support: string }> = {
   paper: {
     dash: "bg-[#132B3F]/25",
     title: "text-[#0E2231]",
@@ -38,16 +35,20 @@ export default function WorksheetHead({
   const t = TONES[tone];
 
   return (
-    <header className={cn("grid gap-y-5 md:grid-cols-12 md:gap-x-8", className)}>
-    
-      <div className="md:col-span-10">
-        <h2 className={cn("max-w-[21ch] text-[clamp(2.1rem,4.6vw,3.6rem)] font-black leading-[1.02] tracking-[-0.025em] text-balance", t.title)}>
+    <header className={cn("", className)}>
+      <div className="flex flex-col md:flex-row justify-between items-center ">
+        <h2
+          className={cn(
+            " text-[clamp(2.1rem,4.6vw,3.6rem)] max-w-2xl font-black leading-[1.02] tracking-tight text-balance",
+            t.title,
+          )}
+        >
           {title}
         </h2>
         {support ? (
           <p
             className={cn(
-              "mt-6 max-w-[56ch] text-[1.0625rem] leading-relaxed",
+              "mt-6 max-w-xl  text-[1.0625rem] leading-relaxed",
               t.support,
             )}
           >

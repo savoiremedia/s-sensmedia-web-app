@@ -74,7 +74,7 @@ export default function WhyChooseMatrix() {
           })}
 
           <ScrollStaggerItem y={20} className="bg-primary">
-            <div className="relative h-full overflow-hidden rounded-3xl bg-primary px-6 py-8 transition-all duration-300 ease-out motion-reduce:transition-none hover:-translate-y-1.5 hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+            <div className="relative h-full overflow-hidden rounded-3xl bg-primary px-6 py-8 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <Sparkle
                 aria-hidden="true"
                 className="absolute top-5 right-5 size-7 text-primary-foreground/70"

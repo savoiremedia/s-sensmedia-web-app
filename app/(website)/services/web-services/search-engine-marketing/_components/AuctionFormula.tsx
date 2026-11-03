@@ -139,7 +139,7 @@ export default function AuctionFormula() {
             }
             className="absolute top-16 -right-2 z-10 rounded-sm border-[2.5px] border-[#FF8A5C] px-3 py-1 font-mono text-[0.7rem] font-bold tracking-[0.18em] text-[#C2521F] uppercase"
           >
-            Rank 1
+            #Rank 1
           </motion.span>
         </motion.div>
       </div>

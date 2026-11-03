@@ -3,87 +3,100 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { SERVICE_GROUPS } from "@/lib/constant/search-engine-optimization";
 import LedgerHead from "./LedgerHead";
-import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+const CHAPTERS = [
+  { ink: "#2F7D46", mark: "#A9D96B" },
+  { ink: "#1E6B3A", mark: "#CFD8C6" },
+  { ink: "#164E2A", mark: "#EEF2E6" },
+] as const;
 
 export default function ServiceGroups() {
   const reduced = useReducedMotion();
 
   return (
     <section
-      className="relative overflow-hidden border-t bg-[#EEF2E6] py-20 md:px-10 md:py-24"
+      className="relative overflow-hidden border-t bg-[#F8FAF6] py-24 md:px-12 "
       aria-label="The full suite"
     >
-      <div className="mx-auto ">
         <LedgerHead
-         
           title="The full suite, in three parts"
           support="SEO is not a single task - it is work done in an order that compounds. The site gets crawlable first, then the rest of the web points at it, then the pages themselves earn the click."
         />
 
-        <div className="mt-14 grid gap-y-12 md:grid-cols-3 md:gap-12 lg:gap-16">
-          {SERVICE_GROUPS.map(({ title, blurb, items }, index) => (
-            <motion.div
-              key={title}
-              initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-              transition={
-                reduced
-                  ? { duration: 0 }
-                  : { duration: 0.65, delay: 0.12 + index * 0.1, ease: EASE }
-              }
-              className="relative"
-            >
-              {/* chapter mark */}
-              <div
-                className={cn(
-                  "absolute -inset-y-2 top-[calc(50%_-_1px)] left-0 w-[1px] bg-[#16261B]/25",
-                  index > 0 ? "" : "",
-                )}
-                aria-hidden="true"
-              />
-              <span
-                className="block -ml-1 inline-block border-l border-[#16261B]/25 pl-3 font-mono text-[0.75rem] font-bold tracking-[0.2em] text-[#16261B]/40"
-                aria-hidden="true"
+        <div className="mt-16 grid gap-8 md:grid-cols-3 md:gap-10 lg:gap-14">
+          {SERVICE_GROUPS.map(({ title, blurb, items }, index) => {
+            const { ink, mark } = CHAPTERS[index % CHAPTERS.length];
+            return (
+              <motion.div
+                key={title}
+                initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                transition={
+                  reduced
+                    ? { duration: 0 }
+                    : { duration: 0.65, delay: 0.12 + index * 0.1, ease: EASE }
+                }
+                className="group relative rounded-2xl border-2 bg-white/80 backdrop-blur-sm p-8 md:p-12 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.02]"
+                style={{ borderColor: `${ink}20` }}
               >
-                0{index + 1}
-              </span>
+                <div
+                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-5 transition-opacity duration-500 pointer-events-none"
+                  style={{ background: `linear-gradient(135deg, ${ink}, ${mark})` }}
+                  aria-hidden="true"
+                />
 
-              <h3
-                className="mt-2 mb-5 text-[clamp(1.25rem,2vw,1.6rem)] leading-tight font-bold tracking-tight text-[#16261B] md:text-[clamp(1.4rem,2.2vw,1.9rem)]"
-              >
-                {title}
-              </h3>
-              <p className="mb-6 max-w-[42ch] leading-relaxed text-[#47594B]">
-                {blurb}
-              </p>
+                <div className="relative flex items-start gap-4 mb-3">
+                 
+                  <h3
+                    className="text-[clamp(1.25rem,2vw,1.75rem)] leading-tight font-extrabold tracking-tight text-[#16261B] mt-1"
+                  >
+                    {title}
+                  </h3>
+                </div>
 
-              <ul className="divide-y divide-[#CFD8C6]/60">
-                {items.map(({ name, detail }) => (
-                  <li key={name} className="py-4 last:pb-0">
-                    <div className="relative flex items-center gap-3">
-                      <span
-                        className={cn(
-                          "shrink-0 size-5 border border-[#2F7D46] text-[#2F7D46]",
-                        )}
-                        aria-hidden="true"
-                      />
-                      <span className="flex-1 text-sm leading-snug font-medium text-[#16261B]">
-                        {name}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#75857A]">
-                      {detail}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
+                <p className="mt-5 max-w-xl leading-relaxed text-[#47594B] text-base">
+                  {blurb}
+                </p>
+
+                <ul className="mt-8 space-y-4">
+                  {items.map(({ name, detail }, itemIndex) => (
+                    <li
+                      key={name}
+                      className="relative pl-8 py-3 rounded-lg hover:bg-[#F8FAF6] transition-colors duration-200"
+                    >
+                      <div className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center gap-3">
+                        <span
+                          className="shrink-0 w-6 h-6 rounded-full border-3 flex items-center justify-center transition-all duration-300"
+                          style={{ 
+                            borderColor: ink,
+                            backgroundColor: 'transparent'
+                          }}
+                          aria-hidden="true"
+                        >
+                          <span 
+                            className="w-2 h-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                            style={{ backgroundColor: ink }}
+                          />
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-sm leading-snug font-semibold text-[#16261B]">
+                          {name}
+                        </span>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#75857A]">
+                          {detail}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            );
+          })}
         </div>
-      </div>
     </section>
   );
 }
