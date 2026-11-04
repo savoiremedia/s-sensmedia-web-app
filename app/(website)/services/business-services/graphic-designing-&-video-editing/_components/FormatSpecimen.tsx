@@ -161,7 +161,6 @@ export default function FormatSpecimen() {
               />
             </div>
 
-            {/* Crop marks, drawn in on arrival */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-3 -left-3 hidden size-8 text-[#FF8A5C] sm:block"
@@ -175,7 +174,6 @@ export default function FormatSpecimen() {
               <CropMarks className="size-full" />
             </div>
 
-            {/* Spec caption */}
             <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-border pt-3">
               <span className="text-[0.68rem] font-extrabold tracking-[0.18em] text-foreground uppercase">
                 Edit suite

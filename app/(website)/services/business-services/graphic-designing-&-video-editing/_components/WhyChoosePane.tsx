@@ -53,7 +53,6 @@ export default function WhyChoosePane() {
           </div>
         </ScrollStaggerItem>
 
-        {/* Four frames on a contact sheet */}
         <div className="mt-14 grid border-t border-border md:grid-cols-2">
           {WHY_CHOOSE.map(({ title, description }, index) => (
             <ScrollStaggerItem
@@ -68,7 +67,6 @@ export default function WhyChoosePane() {
                   index % 2 === 0 ? "md:pr-10" : "md:pl-10"
                 }`}
               >
-                {/* Frame number, set like a contact sheet */}
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="text-[clamp(1.75rem,3.5vw,2.5rem)] leading-none font-black tracking-tighter text-foreground/20 transition-colors duration-500 group-hover:text-[#FF8A5C] motion-reduce:transition-none">
                     {String(index + 1).padStart(2, "0")}
@@ -85,7 +83,6 @@ export default function WhyChoosePane() {
                   {description}
                 </p>
 
-                {/* Sprocket edge along the bottom of each frame */}
                 <span
                   aria-hidden="true"
                   className="mt-7 flex h-2 gap-1.5 opacity-40"

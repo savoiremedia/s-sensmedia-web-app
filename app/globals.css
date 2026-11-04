@@ -319,6 +319,23 @@
   }
 }
 
+/* sparkline draw-in (WhyChooseClaims performance tiles) */
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* vertical loop inside the social-media phone mockup */
+@keyframes phone-feed {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
 @keyframes marquee-right {
   from {
     transform: translate3d(-50%, 0, 0);
@@ -334,8 +351,67 @@
   will-change: transform;
 }
 
+/* blueprint spec sheet (CampaignDeliverables) */
+.spec-row {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.spec-row.animate-in {
+  animation: spec-row 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.stamp-in {
+  opacity: 0;
+  transform: rotate(-6deg) scale(0.8);
+}
+.stamp-in.stamp-in {
+  animation: stamp-hit 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes spec-row {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes stamp-hit {
+  0% {
+    opacity: 0;
+    transform: rotate(-6deg) scale(0.8);
+  }
+  60% {
+    opacity: 0.9;
+    transform: rotate(-6deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-6deg) scale(1);
+  }
+}
+
+/* highlighter swipe across the best-day planner column (ContentCalendar) */
+@keyframes highlighter-swipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.highlighter-swipe {
+  animation: highlighter-swipe 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-row {
     animation-play-state: paused;
+  }
+  .highlighter-swipe {
+    animation: none;
+    clip-path: none;
+  }
+  .spec-row,
+  .stamp-in {
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 }

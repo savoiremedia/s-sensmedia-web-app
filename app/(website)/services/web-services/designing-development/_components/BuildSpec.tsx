@@ -106,7 +106,6 @@ export default function BuildSpec() {
       </ScrollReveal>
 
       <div className="relative mt-14 grid items-start gap-12 lg:grid-cols-12 lg:gap-x-14">
-        {/* The build, photographed */}
         <div ref={posterRef} className="lg:col-span-7">
           <ScrollReveal y={36}>
             <motion.div style={{ rotate: tilt }} className="relative">
@@ -186,7 +185,6 @@ export default function BuildSpec() {
           </ScrollReveal>
         </div>
 
-        {/* The spec ledger */}
         <div ref={ledgerRef} className="relative pl-7 lg:col-span-5">
           <span
             aria-hidden="true"

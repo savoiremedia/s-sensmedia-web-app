@@ -58,13 +58,7 @@ export default function Footer({ year }: { year: number }) {
         />
         <div className="relative flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            {/* <span className="inline-flex items-center gap-2 rounded-full border border-background/15 bg-background/5 px-3 py-1 text-xs text-background/70">
-              <span className="relative flex size-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-75" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-current" />
-              </span>
-              Available for new projects
-            </span> */}
+           
             <h2 className="mt-6 max-w-3xl text-[clamp(2rem,5.5vw,4.25rem)] leading-[1.05] font-semibold tracking-tight">
               Have an idea?{" "}
               <span className="text-background/45">

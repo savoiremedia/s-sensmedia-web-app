@@ -73,12 +73,10 @@ export default function DeliverablesPoster() {
           </div>
         </ScrollStaggerItem>
 
-        {/* Poster spread: the studio image beside the four outcomes */}
         <div className="mt-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-x-14">
           <div ref={frameRef} className="lg:col-span-7">
             <ScrollStaggerItem y={28}>
               <motion.div style={{ rotate: tilt }} className="relative">
-                {/* Offset frame behind the photo */}
                 <span
                   aria-hidden="true"
                   className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-3xl border-2 border-[#FF8A5C]"
@@ -97,7 +95,6 @@ export default function DeliverablesPoster() {
                     className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#132B3F]/40 to-transparent"
                   />
 
-                  {/* Poster caption, taped on */}
                   <div className="absolute bottom-4 left-4 inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FFF4DE] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.16em] text-[#132B3F] uppercase shadow-lg">
                     <Sparkle className="size-3 text-[#FF8A5C]" />
                     Design & video under one roof
@@ -107,7 +104,6 @@ export default function DeliverablesPoster() {
             </ScrollStaggerItem>
           </div>
 
-          {/* The ledger of outcomes */}
           <ScrollStagger className="lg:col-span-5">
             {LEDGER.map(({ title, description }, index) => (
               <ScrollStaggerItem

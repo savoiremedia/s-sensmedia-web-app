@@ -26,7 +26,6 @@ function Tape({ className }: { className?: string }) {
       viewBox="0 0 200 60"
       className={`pointer-events-none absolute z-10 h-auto w-28 ${className ?? ""}`}
     >
-      {/* tape body, torn on both ends */}
       <path
        d="M6 2 L194 0 L198 8 L192 15 L199 23 L193 31 L198 39 L192 47 L197 54 L194 60
            L8 60 L3 52 L9 45 L2 37 L8 29 L2 21 L9 13 L3 7 Z"
@@ -36,7 +35,6 @@ function Tape({ className }: { className?: string }) {
         strokeWidth="1"
       />
 
-      {/* sheen */}
       <path
         d="M12 9 L188 7 L188 15 L12 17 Z"
         fill="#fff"

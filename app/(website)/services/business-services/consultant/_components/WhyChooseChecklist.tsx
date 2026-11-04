@@ -118,7 +118,6 @@ export default function WhyChooseChecklist() {
       </DoodleLayer>
 
       <div className="relative">
-        {/* Section header */}
         <ScrollStagger className="max-w-4xl">
           <ScrollStaggerItem y={18}>
             <span className="inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#132B3F] px-4 py-2 text-xs font-black tracking-[0.18em] text-[#FFF9F0] uppercase shadow-md">

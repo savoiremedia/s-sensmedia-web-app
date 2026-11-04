@@ -58,7 +58,6 @@ export default function Benefits() {
           </p>
         </Reveal>
 
-        {/* Ruled ledger: the list is the layout, no card grid. */}
         <ScrollStagger className="border-t border-[#132B3F]/20">
           <ol className="border-t border-[#132B3F]/20">
             {CAREER_BENEFITS.map(({ icon: Icon, title, description }, index) => (

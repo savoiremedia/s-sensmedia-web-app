@@ -112,10 +112,10 @@ export default function WhatYouGet() {
                           <h3 className="text-base font-bold tracking-tight text-[#132B3F] sm:text-lg">
                             {title}
                           </h3>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#132B3F]/[0.06] px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-wider text-[#132B3F]/60">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-green-500/6 px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-wider text-[#132B3F]/60">
                             <Check
                               aria-hidden="true"
-                              className="size-3 text-[#FF8A5C]"
+                              className="size-3 text-green-500"
                             />
                             Included
                           </span>
@@ -135,7 +135,6 @@ export default function WhatYouGet() {
                 })}
               </ul>
 
-              {/* panel footer */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#132B3F]/10 bg-white/60 px-5 py-4 sm:px-6">
                 <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-[#132B3F]/50">
                   4 deliverables · 1 team · zero handoffs

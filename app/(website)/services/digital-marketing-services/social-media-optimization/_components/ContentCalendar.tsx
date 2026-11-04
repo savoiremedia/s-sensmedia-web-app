@@ -1,66 +1,164 @@
-import Reveal from "@/components/Reveal";
+"use client";
+
+import { useInView } from "framer-motion";
+import { useRef } from "react";
+import {
+  DoodleLayer,
+  SketchArrow,
+  Sparkle,
+} from "@/app/(website)/_components/Doodles";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import {
   CALENDAR_DAYS,
   SAMPLE_WEEK,
 } from "@/lib/constant/social-media-optimization";
+import { cn } from "@/lib/utils";
+
+/** sticker color per content type */
+const CHIP_STYLE: Record<string, string> = {
+  Reel: "bg-[#FF8A5C] text-white border-[#FF8A5C] shadow-[#FF8A5C]/30",
+  Story: "bg-[#FFD84D] text-[#132B3F] border-[#FFD84D] shadow-[#FFD84D]/40",
+  Post: "bg-[#132B3F] text-[#FFF4DE] border-[#132B3F] shadow-[#132B3F]/30",
+  Carousel:
+    "bg-[#FFF4DE] text-[#132B3F] border-[#132B3F]/25 shadow-[#132B3F]/15",
+};
+
+const CHIP_TILT = ["-rotate-1", "rotate-1", "rotate-2", "-rotate-2"];
+
+const BEST_DAY = "Wed";
 
 export default function ContentCalendar() {
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(sheetRef, { once: true, amount: 0.3 });
+
   return (
-    <section className="border-t py-16 md:px-10 md:py-20">
-      <Reveal>
-        <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
-          Consistency, planned in advance
-        </h2>
-        <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
-          Regularity is what makes optimization work - so every week of content
-          is mapped before it is published. Here&rsquo;s how one looks.
-        </p>
+    <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-[#FFFDF8]">
+      <DoodleLayer>
+        <Sparkle
+          aria-hidden="true"
+          className="absolute top-10 right-[8%] hidden size-11 text-[#FFD84D]/25 lg:block"
+        />
+      </DoodleLayer>
 
-        <div className="mt-10  overflow-hidden rounded-4xl border border-border">
-          <div className="grid grid-cols-7 border-b border-border bg-muted/40">
-            {CALENDAR_DAYS.map((day) => (
-              <div
-                key={day}
-                className="px-1.5 py-3 text-center text-[11px] font-medium text-muted-foreground md:text-sm"
-              >
-                {day}
-              </div>
-            ))}
+      <ScrollStagger className="relative">
+        <ScrollStaggerItem y={20}>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex -rotate-1 items-center gap-2 rounded-full bg-[#FF8A5C] px-3 py-1.5 text-[0.65rem] font-extrabold tracking-[0.18em] text-white uppercase shadow-md">
+              <Sparkle aria-hidden="true" className="size-3" /> Planner
+            </span>
+            <span className="text-sm font-semibold text-muted-foreground">
+              the week, mapped
+            </span>
           </div>
+          <h2 className="mt-5 max-w-2xl text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
+            Consistency, planned in advance
+          </h2>
+          <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
+            Regularity is what makes optimization work - so every week of
+            content is mapped before it is published. Here&rsquo;s how one
+            looks.
+          </p>
+        </ScrollStaggerItem>
 
-          <div className="grid grid-cols-7">
-            {SAMPLE_WEEK.map(({ day, items }, index) => (
-              <div
-                key={day}
-                className={`min-h-24 p-1.5 md:min-h-32 md:p-3 ${
-                  index < CALENDAR_DAYS.length - 1
-                    ? "border-r border-border"
-                    : ""
-                }`}
-              >
-                <ul className="space-y-1.5">
-                  {items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-1.5 rounded-full border border-border px-1.5 py-1 text-[10px] font-medium md:px-2.5 md:py-1.5 md:text-xs"
+        <ScrollStaggerItem y={26}>
+          <div ref={sheetRef} className="relative mt-12 ">
+            <div
+              aria-hidden="true"
+              className="absolute -top-4 left-1/2 z-10 h-8 w-40 -translate-x-1/2 -rotate-2 bg-[repeating-linear-gradient(45deg,#FF8A5C_0_8px,#FFD84D_8px_16px)] opacity-85 shadow-sm"
+            />
+
+            <div className="rotate-[-0.6deg] rounded-2xl border border-[#132B3F]/12 bg-white p-3 shadow-[0_18px_40px_-20px_rgba(19,43,63,0.35)] transition-transform duration-300 hover:rotate-0 motion-reduce:transition-none md:p-5">
+              <div className="flex items-baseline justify-between px-1 pb-3">
+                <span className="text-[0.65rem] font-black tracking-[0.22em] text-[#132B3F]/60 uppercase">
+                  week 38 · content plan
+                </span>
+                <span className="text-[0.6rem] font-bold tracking-wider text-[#FF8A5C] uppercase">
+                  draft → scheduled
+                </span>
+              </div>
+
+              <div className="overflow-hidden rounded-xl border border-[#132B3F]/12">
+                <div className="grid grid-cols-7 border-b border-[#132B3F]/12 bg-[#FFF4DE]/70">
+                  {CALENDAR_DAYS.map((day) => (
+                    <div
+                      key={day}
+                      className={cn(
+                        "px-1.5 py-3 text-center text-[11px] font-extrabold tracking-wider uppercase md:text-sm",
+                        day === BEST_DAY
+                          ? "bg-[#FFD84D]/40 text-[#132B3F]"
+                          : "text-[#132B3F]/55",
+                      )}
                     >
-                      <span
-                        aria-hidden="true"
-                        className="size-1.5 shrink-0 rounded-full bg-primary"
-                      />
-                      {item}
-                    </li>
+                      {day}
+                    </div>
                   ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
+                </div>
 
-        <p className="mt-3 text-xs text-muted-foreground">
-          A sample content week - a teal dot means the post is scheduled.
-        </p>
-      </Reveal>
+                <div className="grid grid-cols-7">
+                  {SAMPLE_WEEK.map(({ day, items }, index) => (
+                    <div
+                      key={day}
+                      className={cn(
+                        "relative min-h-24 p-1.5 md:min-h-32 md:p-2.5",
+                        index < CALENDAR_DAYS.length - 1 &&
+                          "border-r border-[#132B3F]/10",
+                        day === BEST_DAY && "bg-[#FFD84D]/10",
+                      )}
+                    >
+                      {day === BEST_DAY ? (
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "absolute inset-x-0 top-0 h-full bg-[#FFD84D]/25",
+                            inView && "highlighter-swipe",
+                          )}
+                          style={{
+                            animationDelay: "0.5s",
+                            clipPath: inView ? undefined : "inset(0 100% 0 0)",
+                          }}
+                        />
+                      ) : null}
+                      <ul className="relative space-y-1.5">
+                        {items.map((item, i) => (
+                          <li
+                            key={item}
+                            className={cn(
+                              "inline-flex w-full items-center gap-1 rounded-lg border px-1.5 py-1 text-[10px] font-extrabold tracking-wide shadow-sm md:px-2 md:py-1.5 md:text-xs",
+                              CHIP_STYLE[item] ?? CHIP_STYLE.Post,
+                              CHIP_TILT[(index + i) % CHIP_TILT.length],
+                            )}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="size-1.5 shrink-0 rounded-full bg-current opacity-70"
+                            />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-3 flex items-center gap-2 px-1 text-[#132B3F]/55">
+                <SketchArrow
+                  aria-hidden="true"
+                  className="size-7 shrink-0 text-[#FF8A5C] -scale-x-100"
+                />
+                <span className="text-[0.7rem] font-bold italic">
+                  your best posting window — we schedule around it
+                </span>
+              </div>
+            </div>
+
+            <p className="mt-4 text-center text-xs text-muted-foreground">
+              A sample content week - color-coded sticker means the post is
+              scheduled.
+            </p>
+          </div>
+        </ScrollStaggerItem>
+      </ScrollStagger>
     </section>
   );
 }

@@ -114,8 +114,7 @@ export default function MeetTeam() {
         </div>
       </div>
 
-      {/* Sticker wall: three cards slide in from opposite sides and settle
-          into a readable row. Transforms only - no image, no layout thrash. */}
+    
       <div
         ref={wallRef}
         className="relative mx-auto mt-14 max-w-7xl lg:mt-16 lg:h-[120vh]"

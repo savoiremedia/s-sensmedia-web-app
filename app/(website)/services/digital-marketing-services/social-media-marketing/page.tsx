@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import CrossedRibbons from "@/components/CrossedRibbons";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
 import ServiceHero from "@/components/ServiceHero";
+import { HASHTAG_RIBBON } from "@/lib/constant/social-media-marketing";
 import DifferentiatorSheet from "./_components/DifferentiatorSheet";
 import FeedList from "./_components/FeedList";
 import ServicesAccordion from "./_components/ServicesAccordion";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 
 export const metadata: Metadata = {
   title: "Social Media Marketing - S-Sense Media",
@@ -15,16 +18,16 @@ export const metadata: Metadata = {
 export default function SocialMediaMarketing() {
   return (
     <>
-      <ServiceHero
+      <BusinessServiceHero
         title="Ignite your business into a brand with social media."
         description="A strategically planned presence that expands your voice, starts daily conversations and turns followers into brand evangelists."
-        primary={{ label: "Get a free audit", href: "/contact-us" }}
-        secondary={{
-          label: "See our case studies",
-          href: "/portfolio/",
-        }}
+        primaryText="Get a free audit"
+        primaryLink="/contact-us"
+        secondaryText=" See our case studies"
+        secondaryLink="/portfolio/"
       />
       <FeedList />
+      <CrossedRibbons words={HASHTAG_RIBBON} className="border-t" />
       <DifferentiatorSheet />
       <ServicesAccordion />
       <RelatedServices

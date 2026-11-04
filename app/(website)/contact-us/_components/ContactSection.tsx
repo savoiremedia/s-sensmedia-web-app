@@ -255,7 +255,6 @@ export default function ContactSection() {
           </ScrollStaggerItem>
         </ScrollStagger>
 
-        {/* The form as a dealt sticker card - straightens while in use */}
         <Reveal y={30} className="lg:col-span-7">
           <div className="motion-safe:rotate-0 md:-rotate-1 transition-transform duration-300 ease-out focus-within:rotate-0">
             <ContactForm />

@@ -36,12 +36,10 @@ export default function WhySelectLedger() {
         </ScrollStaggerItem>
 
         <div className="mt-10 grid items-start gap-10 lg:grid-cols-12 lg:gap-x-14">
-          {/* Ledger: colorful tile cards */}
           <div className="lg:col-span-7 grid gap-3">
             {WHY_SELECT.map(({ title, description }, index) => (
               <ScrollStaggerItem key={title} y={20}>
                 <div className="group relative overflow-hidden rounded-3xl border-2 border-[#132B3F]/10 bg-[#FFFDF8] px-6 py-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#FF8A5C]/40 hover:shadow-lg motion-reduce:transition-none md:px-8">
-                  {/* Sticky note / price-tag accent */}
                   <div className="absolute -top-2 -right-2 rotate-12">
                     <PriceTag aria-hidden="true" className={`size-10 ${index % 2 === 0 ? "text-[#FF8A5C]" : "text-[#FFD84D]"}`} />
                   </div>
@@ -62,7 +60,6 @@ export default function WhySelectLedger() {
             ))}
           </div>
 
-          {/* Right column: ROI card + store image */}
           <div className="grid gap-6 lg:col-span-5">
             <ScrollStaggerItem y={24}>
               <article className="relative overflow-hidden rounded-3xl bg-[#132B3F] px-6 py-8 text-[#FFF4DE] shadow-2xl md:px-8">

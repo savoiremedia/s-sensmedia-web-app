@@ -60,7 +60,6 @@ export default function ProgrammeIntro() {
           </div>
         </ScrollStaggerItem>
 
-        {/* Categories, set as rotated sticker chips */}
         <ScrollStaggerItem y={26} className="mt-10">
           <ul className="flex flex-wrap items-center gap-3">
             {CATEGORIES.map((category, index) => (
@@ -78,7 +77,6 @@ export default function ProgrammeIntro() {
           </ul>
         </ScrollStaggerItem>
 
-        {/* Partner image, framed like a printed plate */}
         <ScrollStaggerItem y={36} className="mt-14">
           <div className="relative">
             <span
@@ -90,7 +88,7 @@ export default function ProgrammeIntro() {
               <ParallaxImage
                 src={PARTNER_IMAGE.src}
                 alt={PARTNER_IMAGE.alt}
-                className="aspect-4/3 sm:aspect-16/9"
+                className="aspect-4/3 sm:aspect-video"
                 sizes="(max-width: 1024px) 92vw, 80vw"
                 amount={8}
               />

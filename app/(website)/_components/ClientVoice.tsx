@@ -81,13 +81,11 @@ export default function ClientVoice() {
           </div>
         </Reveal>
 
-        {/* Fanned hand of review cards - shared component, dealt in once */}
         <FanTestimonials items={TESTIMONIALS} className="mt-10 md:mt-16" />
 
-        {/* Brand marquee, kept inside the cream band */}
         <Reveal>
           <div className="group mt-12 overflow-hidden text-base mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] md:text-lg">
-            <div className="flex w-max animate-[brand-marquee_40s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+            <div className="flex w-max animate-[brand-marquee_40s_linear_infinite] group-hover:paused motion-reduce:animate-none">
               <ul className="flex shrink-0 items-center gap-10 pr-10 md:gap-14 md:pr-14">
                 {names}
               </ul>

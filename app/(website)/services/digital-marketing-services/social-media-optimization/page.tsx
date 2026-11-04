@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import CrossedRibbons from "@/components/CrossedRibbons";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
-import ServiceHero from "@/components/ServiceHero";
+import { RIBBON_WORDS } from "@/lib/constant/social-media-optimization";
 import ContentCalendar from "./_components/ContentCalendar";
 import SmoOutcomes from "./_components/SmoOutcomes";
 import WhyChooseSmo from "./_components/WhyChooseSmo";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 
 export const metadata: Metadata = {
   title: "Social Media Optimization - S-Sense Media",
@@ -15,17 +17,20 @@ export const metadata: Metadata = {
 export default function SocialMediaOptimization() {
   return (
     <>
-      <ServiceHero
+      <BusinessServiceHero
         title="Grow reach with social media optimization."
         description="A strong social media presence is essential, not an extravagance. We navigate the changing landscape with data-driven optimization - so your reach keeps growing."
-        primary={{ label: "Get a free audit", href: "/contact-us" }}
-        secondary={{
-          label: "See our case studies",
-          href: "/portfolio/",
-        }}
+        primaryText="Get a free audit"
+        primaryLink="/contact-us"
+        secondaryText="See our case studies"
+        secondaryLink="/portfolio/"
       />
       <ContentCalendar />
       <WhyChooseSmo />
+      <CrossedRibbons
+        words={RIBBON_WORDS}
+        className="border-t bg-white py-12 md:py-16"
+      />
       <SmoOutcomes />
       <RelatedServices
         current="/services/digital-marketing-services/social-media-optimization"

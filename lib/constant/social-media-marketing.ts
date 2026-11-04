@@ -16,6 +16,9 @@ export type FeedPost = {
   icon: IconType;
   title: string;
   description: string;
+  handle: string;
+  likes: string;
+  hashtags: string[];
 };
 
 export const FEED_POSTS: FeedPost[] = [
@@ -25,6 +28,9 @@ export const FEED_POSTS: FeedPost[] = [
     title: "Increased brand recognition",
     description:
       "A strategically planned presence that puts your brand at the forefront - expanding your voice until the right people see and hear you.",
+    handle: "@ssensemedia",
+    likes: "12.4k",
+    hashtags: ["#BrandVoice", "#Reels"],
   },
   {
     platform: "YouTube",
@@ -32,6 +38,9 @@ export const FEED_POSTS: FeedPost[] = [
     title: "Daily intake of engagements",
     description:
       "Content that starts discussions, creates connections and turns sporadic fans into devoted brand evangelists.",
+    handle: "@ssensemedia",
+    likes: "9.8k",
+    hashtags: ["#Community", "#Video"],
   },
   {
     platform: "LinkedIn",
@@ -39,6 +48,9 @@ export const FEED_POSTS: FeedPost[] = [
     title: "Drive conversions",
     description:
       "Focused programs for website traffic, quality prospects and faster sales - with results you can point at.",
+    handle: "S-Sense Media",
+    likes: "6.2k",
+    hashtags: ["#B2B", "#Leads"],
   },
   {
     platform: "Facebook",
@@ -46,7 +58,57 @@ export const FEED_POSTS: FeedPost[] = [
     title: "Permanent connections",
     description:
       "A vibrant community where customers feel important and heard - relationships that strengthen brand allegiance.",
+    handle: "@ssensemedia",
+    likes: "15.1k",
+    hashtags: ["#Loyalty", "#Local"],
   },
+];
+
+/** mini-post content scrolling inside the phone mockup */
+export type FeedSnippet = {
+  handle: string;
+  caption: string;
+  likes: string;
+};
+
+export const PHONE_FEED: FeedSnippet[] = [
+  {
+    handle: "@ssensemedia",
+    caption: "New campaign, same obsession 💥",
+    likes: "1,204",
+  },
+  {
+    handle: "@yourbrand",
+    caption: "Behind the scenes of shoot day 🎬",
+    likes: "3,892",
+  },
+  {
+    handle: "@ssensemedia",
+    caption: "This hook stopped the scroll ⤵️",
+    likes: "845",
+  },
+  {
+    handle: "@yourbrand",
+    caption: "Before / after — full rebrand ✨",
+    likes: "5,610",
+  },
+];
+
+/** decorative timestamps + like counts for the comment thread */
+export const DIFF_META: { time: string; likes: string }[] = [
+  { time: "2h", likes: "128" },
+  { time: "4h", likes: "96" },
+  { time: "6h", likes: "214" },
+  { time: "1d", likes: "73" },
+];
+
+/** hashtag ribbon words for CrossedRibbons */
+export const HASHTAG_RIBBON: string[] = [
+  "#BrandVoice",
+  "#Reels",
+  "#Community",
+  "#ContentCalendar",
+  "#Engagement",
 ];
 
 export type Differentiator = {

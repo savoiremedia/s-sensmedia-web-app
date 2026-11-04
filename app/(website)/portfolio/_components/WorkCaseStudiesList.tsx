@@ -30,7 +30,6 @@ export default function WorkCaseStudiesList({
 
   return (
     <div className="relative isolate mt-12 lg:mt-16">
-      {/* Background Doodle Layer */}
       <DoodleLayer className="pointer-events-none">
         <ScrollShape
           rotate={38}
@@ -53,14 +52,12 @@ export default function WorkCaseStudiesList({
         />
       </DoodleLayer>
 
-      {/* Filter Tabs */}
       <FilterTabs
         projects={projects}
         activeCategory={activeCategory}
         onChange={setActiveCategory}
       />
 
-      {/* Case Study Sections */}
       <div className="mt-12 lg:mt-16">
         {sectionsWithDepth.length === 0 ? (
           <EmptyState onReset={() => setActiveCategory("all")} />

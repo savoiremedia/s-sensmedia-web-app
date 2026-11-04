@@ -1,49 +1,239 @@
 "use client";
 
-import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
-import { DoodleLayer, Star, Target } from "@/app/(website)/_components/Doodles";
+import { animate, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import {
+  FaBullhorn,
+  FaChartLine,
+  FaClipboardList,
+  FaStar,
+  FaUsers,
+} from "react-icons/fa";
+import {
+  DoodleLayer,
+  Sparkle,
+  Star,
+  Target,
+} from "@/app/(website)/_components/Doodles";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import { DELIVERABLES } from "@/lib/constant/paid-advertising";
+import { cn } from "@/lib/utils";
+
+const ICONS: Record<string, React.ElementType> = {
+  Managed: FaUsers,
+  Planned: FaClipboardList,
+  Targeted: FaChartLine,
+  Designed: FaBullhorn,
+  Optimising: FaStar,
+};
+
+const PHASE_CHIP: Record<string, string> = {
+  Managed: "bg-[#FF8A5C] text-white border-[#FF8A5C]/40",
+  Planned: "bg-[#FFF4DE] text-[#132B3F] border-[#FFF4DE]/40",
+  Targeted: "bg-[#FFD84D] text-[#132B3F] border-[#FFD84D]/40",
+  Designed: "bg-[#FF8A5C]/20 text-[#FF8A5C] border-[#FF8A5C]/50",
+  Optimising: "bg-[#132B3F] text-[#FFF4DE] border-[#FFF4DE]/30",
+};
+
+/* hand-drawn leader line that draws in on scroll-in */
+function LeaderLine({ delay }: { delay: number }) {
+  const ref = useRef<SVGSVGElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.7 });
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (!inView) return;
+    const path = ref.current?.querySelector("path");
+    if (!path) return;
+    if (reduced) {
+      path.style.strokeDashoffset = "0";
+      return;
+    }
+    const length = path.getTotalLength();
+    path.style.strokeDasharray = `${length} ${length}`;
+    path.style.strokeDashoffset = `${length}`;
+    const controls = animate(
+      path,
+      { strokeDashoffset: 0 },
+      {
+        duration: 0.6,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    );
+    return () => controls.stop();
+  }, [inView, reduced, delay]);
+
+  return (
+    <svg
+      ref={ref}
+      aria-hidden="true"
+      viewBox="0 0 48 24"
+      preserveAspectRatio="none"
+      className="absolute -left-6 top-1/2 -translate-y-1/2 w-6 h-4 opacity-70"
+    >
+      <path
+        d="M42 12 Q24 12 12 14 Q2 16 0 14"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        style={{ strokeDashoffset: reduced ? 0 : 200 }}
+      />
+    </svg>
+  );
+}
+
+function PhaseIcon({ phase }: { phase: string }) {
+  const Comp =
+    ICONS[phase as keyof typeof ICONS] ?? (FaStar as React.ElementType);
+  return (
+    <Comp
+      aria-hidden="true"
+      className="size-4 text-[#FFF4DE]/50"
+      style={{ display: "inline-block" }}
+    />
+  );
+}
 
 export default function CampaignDeliverables() {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(wrapperRef, { once: true, amount: 0.2 });
+
   return (
-    <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-[#FFFDF8]">
+    <section
+      className="relative overflow-hidden border-t py-16 md:px-10 md:py-24 bg-[#132B3F]"
+      aria-label="Campaign specification"
+    >
+      <div
+        aria-hidden="true"
+        className="hero-dots hero-dots--light  absolute inset-0 opacity-40"
+      />
       <DoodleLayer>
-        <Star aria-hidden="true" className="absolute top-8 left-[8%] hidden size-10 text-[#FF8A5C]/15 lg:block" />
-        <Target aria-hidden="true" className="absolute bottom-8 right-[10%] hidden size-12 text-[#FFD84D]/15 lg:block" />
+        <Star
+          aria-hidden="true"
+          className="absolute top-10 left-[6%] hidden size-14 text-[#FFD84D]/15 lg:block rotate-12"
+        />
+        <Target
+          aria-hidden="true"
+          className="absolute bottom-10 right-[6%] hidden size-12 text-[#FF8A5C]/15 lg:block"
+        />
+        <Sparkle
+          aria-hidden="true"
+          className="absolute top-1/2 left-[50%] -translate-x-1/2 hidden size-8 text-[#FFF4DE]/30 lg:block animate-pulse motion-reduce:animate-none"
+        />
       </DoodleLayer>
 
-      <ScrollStagger className="relative">
+      <ScrollStagger className="relative  px-4 md:px-0">
         <ScrollStaggerItem y={20}>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex -rotate-1 items-center gap-2 rounded-full bg-[#132B3F] px-3 py-1.5 text-[0.65rem] font-extrabold tracking-[0.18em] text-[#FFF4DE] uppercase shadow-md"><Target aria-hidden="true" className="size-3 text-[#FF8A5C]" /> Deliverables</span>
-          </div>
-          <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">Campaign deliverables</h2>
+          <h2 className="text-[clamp(1.75rem,4vw,3rem)] leading-tight font-black tracking-tighter text-[#FFF4DE]">
+            Campaign specification
+          </h2>
+          <p className="mt-3 max-w-[48ch] text-[#FFF4DE]/60 leading-relaxed md:text-lg">
+            Every line below is built into every paid campaign we run — drawn up
+            front, issued once, executed in full.
+          </p>
         </ScrollStaggerItem>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {DELIVERABLES.map(({ title, description }, index) => (
-            <ScrollStaggerItem key={title} y={22}>
-              <div className={`group relative overflow-hidden rounded-3xl border-2 border-[#132B3F]/10 bg-white px-6 py-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:border-[#FF8A5C]/30 ${index % 2 === 0 ? "rotate-[0.5deg]" : "-rotate-[0.5deg]"}`}>
-                <span aria-hidden="true" className="absolute -top-2 -right-2 inline-flex rotate-6 rounded-full bg-[#FF8A5C] px-2.5 py-0.5 text-[0.6rem] font-extrabold text-white uppercase shadow-md">01</span>
-                <h3 className="text-lg font-bold tracking-tight text-foreground group-hover:text-[#FF8A5C] transition-colors">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
-                <div className="mt-5 flex items-center gap-2 border-t border-border pt-3">
-                  <Star aria-hidden="true" className="size-4 text-[#FFD84D]" />
-                  <span className="text-[0.65rem] font-extrabold tracking-[0.12em] text-[#132B3F]/60 uppercase">Included</span>
-                </div>
-              </div>
-            </ScrollStaggerItem>
-          ))}
-        </div>
+        <ScrollStaggerItem y={24}>
+          <div
+            ref={wrapperRef}
+            className={cn(
+              "relative mt-10 border-2 border-[#FFF4DE]/25 bg-[#132B3F]/60 px-7 md:px-10 py-8 md:py-12 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)]",
+              inView && "is-blueprinting",
+            )}
+          >
+            <div
+              aria-hidden="true"
+              className="absolute top-2 md:top-5 left-2 md:left-7 flex items-center gap-1 text-[0.55rem] font-extrabold tracking-wider uppercase text-[#FFF4DE]/40"
+            >
+              <span className="h-px flex-1 border-t border-[#FFF4DE]/30" />
+              <span>SCALE 1 : 1</span>
+              <span className="h-px flex-1 border-t border-[#FFF4DE]/30" />
+            </div>
 
-        <ScrollStaggerItem y={28} className="mt-14 rounded-3xl bg-gradient-to-br from-[#FF8A5C]/10 to-[#FFD84D]/10 px-8 py-10 text-center border-2 border-[#FF8A5C]/10">
-          <h3 className="text-2xl font-black tracking-tight text-[#132B3F] md:text-3xl">Want this for your brand?</h3>
-          <p className="mt-3 text-base text-muted-foreground max-w-xl mx-auto">Campaigns built by research — not hope. Tell us what you sell, and we'll tell you where to put the budget.</p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/contact-us" className={buttonVariants({ size: "lg", className: "bg-[#FF8A5C] text-white shadow-lg" })}>Get a free quote</Link>
-            <Link href="/portfolio/" className={buttonVariants({ variant: "outline", size: "lg" })}>See our case studies</Link>
+            <div
+              aria-hidden="true"
+              className="absolute top-0 md:top-5 right-2 md:right-7 flex items-center gap-1 text-right"
+            >
+              <span className="text-[0.55rem] font-extrabold tracking-wider uppercase text-[#FFF4DE]/40">
+                SPECIFICATION
+              </span>
+              <span className="text-[1.1rem] font-black tracking-tight text-[#FFF4DE]/60">
+                R·A
+              </span>
+            </div>
+
+            <ul className="space-y-6 md:space-y-8">
+              {DELIVERABLES.map(({ title, description, sku, phase }, index) => (
+                <li
+                  key={sku}
+                  className={cn(
+                    "spec-row relative group flex items-start gap-5 ",
+                    inView && "animate-in",
+                  )}
+                  style={{ animationDelay: `${0.35 + index * 0.15}s` }}
+                >
+                  <div className="flex-1 border border-[#FFF4DE]/15 rounded-xl bg-[#FFF4DE]/5 px-5 py-4 shadow-sm transition-all duration-300 group-hover:border-[#FFF4DE]/40 group-hover:bg-[#FFF4DE]/10 motion-reduce:transition-none">
+                    <div className="flex flex-wrap items-baseline gap-2 mb-2">
+                      <span className="text-[0.6rem] font-extrabold tracking-wider text-[#FFF4DE]/50 uppercase">
+                        {sku}
+                      </span>
+                      <span
+                        className={cn(
+                          "inline-flex items-center rounded-md border px-2 py-0.5 text-[0.6rem] font-extrabold tracking-wider uppercase",
+                          PHASE_CHIP[phase],
+                        )}
+                      >
+                        {phase}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-bold leading-tight tracking-tight text-[#FFF4DE] group-hover:text-[#FFD84D] transition-colors duration-300 motion-reduce:transition-none">
+                      {title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#FFF4DE]/60">
+                      {description}
+                    </p>
+                    <div className="mt-4 flex w-fit items-center gap-1.5 rounded-full border border-[#FFF4DE]/20 bg-[#FFF4DE]/10 px-3 py-1.5">
+                      <PhaseIcon phase={phase} />
+                      <span className="text-[0.55rem] font-bold tracking-wider text-[#FFF4DE]/40 uppercase">
+                        spec'd
+                      </span>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div
+              aria-hidden="true"
+              className="absolute right-7 bottom-3 flex flex-col items-end gap-4"
+            >
+              <div
+                className={cn(
+                  "relative inline-flex -rotate-6 items-center gap-1 rounded-md border-[2px] border-double border-[#FF8A5C]/70 px-4 py-2 text-[#FF8A5C]/80 font-black tracking-[0.2em] uppercase shadow-[0_0_0_4px_rgba(255,138,92,0.25)]",
+                  inView && "stamp-in",
+                )}
+              >
+                ISSUED
+              </div>
+              <span className="text-[0.6rem] font-extrabold tracking-wider text-[#FFF4DE]/40 uppercase">
+                rev a · approved for build
+              </span>
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="absolute left-7 bottom-3 flex flex-col gap-1"
+            >
+              {[0, 1, 2, 3].map((i) => (
+                <span
+                  key={i}
+                  className="h-0.5 w-4 rounded bg-[#FFF4DE]/30"
+                  style={{ animationDelay: `${0.5 + i * 0.08}s` }}
+                />
+              ))}
+            </div>
           </div>
         </ScrollStaggerItem>
       </ScrollStagger>
