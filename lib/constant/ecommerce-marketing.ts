@@ -4,6 +4,10 @@ export const STORE_IMAGE = {
   alt: "A laptop showing an e-commerce order and revenue dashboard",
 };
 
+export const REVEAL_IMAGE = {
+  src: "https://images.unsplash.com/photo-1617802690658-1173a812650d?auto=format&fit=crop&w=1200&q=75",  alt: "A mixed reality headset showing e-commerce product selection",
+};
+
 export type FunnelStage = {
   number: string;
   title: string;

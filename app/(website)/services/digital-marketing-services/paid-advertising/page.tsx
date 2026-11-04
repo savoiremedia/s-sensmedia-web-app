@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
-import ServiceHero from "@/components/ServiceHero";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 import AdAnatomy from "./_components/AdAnatomy";
 import CampaignDeliverables from "./_components/CampaignDeliverables";
 import ChannelTable from "./_components/ChannelTable";
@@ -16,14 +16,14 @@ export const metadata: Metadata = {
 export default function PaidAdvertising() {
   return (
     <>
-      <ServiceHero
+      <BusinessServiceHero
+        eyeBrow="Paid advertising"
         title="Reach your target audience with powerful paid advertising."
-        description="Unlock targeted advertising and real business growth - campaigns placed by research and analytics, not hope."
-        primary={{ label: "Get a free quote", href: "/contact-us" }}
-        secondary={{
-          label: "See our case studies",
-          href: "/portfolio/",
-        }}
+        description="Unlock targeted advertising and real business growth — campaigns placed by research and analytics, not hope."
+        primaryLink="/contact-us"
+        primaryText="Get a free quote"
+        secondaryLink="/portfolio"
+        secondaryText="See our case studies"
       />
       <AdAnatomy />
       <ChannelTable />
@@ -38,7 +38,7 @@ export default function PaidAdvertising() {
       />
       <CtaBand
         heading="Ready to take your marketing to the next level?"
-        description="Tell us what you're advertising today - we'll tell you where the budget should go. The first conversation is free."
+        description="Tell us what you're advertising today — we'll tell you where the budget should go. The first conversation is free."
         primary={{ label: "Get a free quote", href: "/contact-us" }}
       />
     </>

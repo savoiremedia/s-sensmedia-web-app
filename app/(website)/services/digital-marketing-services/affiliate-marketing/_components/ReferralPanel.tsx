@@ -18,7 +18,7 @@ export default function ReferralPanel() {
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20">
       <ScrollStagger className="relative">
         <ScrollStaggerItem y={24}>
-          <div className="relative overflow-hidden rounded-4xl bg-[#132B3F] px-6 py-14 md:px-12 lg:py-16">
+          <div className="relative overflow-hidden rounded-4xl bg-[#132B3F]  py-14 md:px-12 lg:py-16">
             <div
               aria-hidden="true"
               className="hero-dots hero-dots--light absolute inset-0 opacity-40"
@@ -42,7 +42,7 @@ export default function ReferralPanel() {
             </DoodleLayer>
 
             <div className="relative grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-              <div>
+              <div className="px-6">
                 <span className="inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FF8A5C] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.18em] text-white uppercase shadow-md">
                   <Sparkle aria-hidden="true" className="size-3" />
                   How it works
@@ -73,7 +73,6 @@ export default function ReferralPanel() {
                 </Link>
               </div>
 
-              {/* The link card, presented like a printed slip */}
               <div className="relative">
                 <span
                   aria-hidden="true"

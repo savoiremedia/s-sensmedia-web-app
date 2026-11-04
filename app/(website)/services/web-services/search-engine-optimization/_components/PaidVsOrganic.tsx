@@ -12,7 +12,7 @@ export default function PaidVsOrganic() {
 
   return (
     <section
-      className="relative overflow-hidden border-t bg-[#EEF2E6] py-20 md:px-10 md:py-24"
+      className="relative overflow-hidden border-t md:bg-[#EEF2E6] py-20 md:px-10 md:py-24"
       aria-label="Paid versus organic"
     >
      

@@ -71,9 +71,7 @@ export default function ProgrammeLedger() {
                   >
                     {label}
                   </span>
-                  <span className="text-[0.68rem] font-semibold tracking-[0.14em] text-muted-foreground/60 uppercase">
-                    {items.length} items
-                  </span>
+                 
                 </div>
               </ScrollStaggerItem>
 

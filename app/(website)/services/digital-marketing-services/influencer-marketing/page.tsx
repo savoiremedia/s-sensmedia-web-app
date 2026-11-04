@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
-import ServiceHero from "@/components/ServiceHero";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 import CollaborationSteps from "./_components/CollaborationSteps";
 import MatchBand from "./_components/MatchBand";
 import TheNetwork from "./_components/TheNetwork";
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
 export default function InfluencerMarketing() {
   return (
     <>
-      <ServiceHero
+      <BusinessServiceHero
+        eyeBrow="Influencer marketing"
         title="Influencer marketing that reaches the right people."
-        description="We act as matchmakers in the influencer sphere - selecting the ideal collaboration for your brand, audience and goals, then running it end to end."
-        primary={{ label: "Get a free trial", href: "/contact-us" }}
-        secondary={{
-          label: "See our case studies",
-          href: "/portfolio/",
-        }}
+        description="We act as matchmakers in the influencer sphere — selecting the ideal collaboration for your brand, audience and goals, then running it end to end."
+        primaryLink="/contact-us"
+        primaryText="Get a free trial"
+        secondaryLink="/portfolio"
+        secondaryText="See our case studies"
       />
       <MatchBand />
       <TheNetwork />
@@ -40,8 +40,12 @@ export default function InfluencerMarketing() {
       />
       <CtaBand
         heading="Ready to find your creator match?"
-        description="Tell us who you want to reach - we'll tell you who we'd put in front of them. The first conversation is free."
+        description="Tell us who you want to reach — we'll tell you who we'd put in front of them. The first conversation is free."
         primary={{ label: "Get a free trial", href: "/contact-us" }}
+        secondary={{
+          label: "See our case studies",
+          href: "/portfolio",
+        }}
       />
     </>
   );

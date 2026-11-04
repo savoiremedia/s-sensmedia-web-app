@@ -17,7 +17,7 @@ export default function ServiceGroups() {
 
   return (
     <section
-      className="relative overflow-hidden border-t bg-[#F8FAF6] py-24 md:px-12 "
+      className="relative overflow-hidden border-t md:bg-[#F8FAF6] py-24 md:px-12 "
       aria-label="The full suite"
     >
         <LedgerHead

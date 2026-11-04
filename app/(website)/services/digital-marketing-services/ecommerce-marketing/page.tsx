@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
-import ServiceHero from "@/components/ServiceHero";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 import IntroStatement from "./_components/IntroStatement";
 import StoreJourney from "./_components/StoreJourney";
 import WhySelectLedger from "./_components/WhySelectLedger";
@@ -15,14 +15,14 @@ export const metadata: Metadata = {
 export default function EcommerceMarketing() {
   return (
     <>
-      <ServiceHero
+      <BusinessServiceHero
+        eyeBrow="E-commerce marketing"
         title="Unlock the power of e-commerce marketing."
         description="Take control of the digital environment and increase your online sales - with campaigns built on data, not guesswork."
-        primary={{ label: "Get a free quote", href: "/contact-us" }}
-        secondary={{
-          label: "See our case studies",
-          href: "/portfolio",
-        }}
+        primaryLink="/contact-us"
+        primaryText="Get a free quote"
+        secondaryLink="/portfolio"
+        secondaryText="See our case studies"
       />
       <IntroStatement />
       <StoreJourney />
