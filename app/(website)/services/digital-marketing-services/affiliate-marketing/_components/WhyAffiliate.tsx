@@ -17,7 +17,7 @@ const SPROCKETS = Array.from({ length: 12 }, (_, i) => `sprocket-${i}`);
 export default function WhyAffiliate() {
   return (
     <section
-      className="relative overflow-hidden border-t py-16 md:px-10 md:py-20"
+      className="relative overflow-hidden md:bg-[#FFF4DE] border-t py-16 md:px-10 md:py-20"
       aria-label="Why affiliate marketing works"
     >
       <DoodleLayer>

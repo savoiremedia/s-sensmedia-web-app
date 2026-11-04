@@ -40,10 +40,7 @@ export default function ChannelTable() {
 
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-[#132B3F]">
-      <div
-        aria-hidden="true"
-        className="hero-dots hero-dots--light  absolute inset-0 opacity-40"
-      />
+    
 
       <DoodleLayer>
         <Target

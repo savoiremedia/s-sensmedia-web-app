@@ -25,8 +25,8 @@ export default function AffiliateMarketing() {
         secondaryLink="/portfolio"
         secondaryText="See our case studies"
       />
-      <ReferralPanel />
       <ProgrammeIntro />
+      <ReferralPanel />
       <ProgrammeLedger />
       <WhyAffiliate />
       <RelatedServices

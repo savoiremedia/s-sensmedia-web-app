@@ -26,8 +26,8 @@ export default function InfluencerMarketing() {
         secondaryLink="/portfolio"
         secondaryText="See our case studies"
       />
-      <MatchBand />
       <TheNetwork />
+      <MatchBand />
       <CollaborationSteps />
       <WhyChoose />
       <WhatYouGet />

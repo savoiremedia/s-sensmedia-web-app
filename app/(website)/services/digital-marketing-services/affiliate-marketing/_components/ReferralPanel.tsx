@@ -19,10 +19,10 @@ export default function ReferralPanel() {
       <ScrollStagger className="relative">
         <ScrollStaggerItem y={24}>
           <div className="relative overflow-hidden rounded-4xl bg-[#132B3F]  py-14 md:px-12 lg:py-16">
-            <div
+            {/* <div
               aria-hidden="true"
               className="hero-dots hero-dots--light absolute inset-0 opacity-40"
-            />
+            /> */}
 
             <DoodleLayer>
               <Halftone className="absolute top-8 right-[8%] hidden size-14 text-[#FFF4DE]/15 lg:block" />

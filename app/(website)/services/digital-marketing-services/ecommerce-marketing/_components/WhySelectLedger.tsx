@@ -16,7 +16,7 @@ import { ROI_FEATURE, STORE_IMAGE, WHY_SELECT } from "@/lib/constant/ecommerce-m
 
 export default function WhySelectLedger() {
   return (
-    <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-white">
+    <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 md:bg-[#FFF4DE]">
       <DoodleLayer>
         <Halftone className="absolute top-10 left-[5%] hidden size-14 text-[#132B3F]/8 lg:block" />
         <Orbit className="doodle-drift absolute bottom-8 right-[6%] hidden size-24 text-[#FFD84D]/15 lg:block" />

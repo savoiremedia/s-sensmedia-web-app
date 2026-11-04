@@ -6,7 +6,6 @@ import {
   Heart,
   Star,
 } from "@/app/(website)/_components/Doodles";
-import ScrollShape from "@/components/ScrollShape";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import { CREATOR_IMAGE, MATCH } from "@/lib/constant/influencer-marketing";
 import Image from "next/image";
