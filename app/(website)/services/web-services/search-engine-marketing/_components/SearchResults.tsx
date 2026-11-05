@@ -1,33 +1,27 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-} from "framer-motion";
-import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import { Search } from "lucide-react";
-import {
-  DoodleLayer,
-  PlusGrid,
-} from "@/app/(website)/_components/Doodles";
-import WorksheetHead from "./WorksheetHead";
+import Image from "next/image";
+import { DoodleLayer, PlusGrid } from "@/app/(website)/_components/Doodles";
 import {
   ORGANIC_PLACEHOLDER,
   SEM_QUERY,
   SPONSORED_RESULTS,
 } from "@/lib/constant/search-engine-marketing";
+import WorksheetHead from "./WorksheetHead";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 function Tape({ className }: { className?: string }) {
   return (
-   <svg
+    <svg
       aria-hidden="true"
       viewBox="0 0 200 60"
       className={`pointer-events-none absolute z-10 h-auto w-28 ${className ?? ""}`}
     >
       <path
-       d="M6 2 L194 0 L198 8 L192 15 L199 23 L193 31 L198 39 L192 47 L197 54 L194 60
+        d="M6 2 L194 0 L198 8 L192 15 L199 23 L193 31 L198 39 L192 47 L197 54 L194 60
            L8 60 L3 52 L9 45 L2 37 L8 29 L2 21 L9 13 L3 7 Z"
         fill="#FFD84D"
         stroke="#B8920F"
@@ -35,11 +29,7 @@ function Tape({ className }: { className?: string }) {
         strokeWidth="1"
       />
 
-      <path
-        d="M12 9 L188 7 L188 15 L12 17 Z"
-        fill="#fff"
-        fillOpacity="0.25"
-      />
+      <path d="M12 9 L188 7 L188 15 L12 17 Z" fill="#fff" fillOpacity="0.25" />
     </svg>
   );
 }
@@ -57,9 +47,8 @@ export default function SearchResults() {
       </DoodleLayer>
 
       <WorksheetHead
-        
         title="Be the first name they see"
-        support="When someone types a query with buying intent, there are two kinds of result. We work on the one at the very top - and on making the click worth paying for."
+        support="When someone types a query with buying intent, there are two kinds of result. We work on the one at the very top - and on making the click worth paying for. The best company in Ambernath for search engine marketing."
       />
 
       <div className="relative mx-auto mt-16 ">
@@ -112,9 +101,7 @@ export default function SearchResults() {
                   <motion.article
                     key={result.displayUrl}
                     role="listitem"
-                    initial={
-                      reduced ? { opacity: 1 } : { opacity: 0, y: 18 }
-                    }
+                    initial={reduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "0px 0px -8% 0px" }}
                     transition={
@@ -236,7 +223,9 @@ export default function SearchResults() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={
-              reduced ? { duration: 0 } : { duration: 0.4, delay: 0.9, ease: EASE }
+              reduced
+                ? { duration: 0 }
+                : { duration: 0.4, delay: 0.9, ease: EASE }
             }
             className="absolute -right-3 -bottom-4 z-10 rotate-3 rounded-sm border-2 border-[#132B3F] bg-[#FFD84D] px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[#132B3F] uppercase shadow-lg"
           >

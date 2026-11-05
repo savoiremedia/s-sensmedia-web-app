@@ -59,6 +59,10 @@ export default function WhyChooseClaims() {
           <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
             Why choose S-Sense Media
           </h2>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
+            The best company in Ambernath for paid advertising — performance
+            snapshots, not promises.
+          </p>
         </ScrollStaggerItem>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -82,7 +86,6 @@ export default function WhyChooseClaims() {
                       {status}
                     </span>
                   </div>
-             
 
                   <div className="mt-4 flex flex-1 flex-col gap-2">
                     <h3 className="text-lg font-bold leading-snug tracking-tight">

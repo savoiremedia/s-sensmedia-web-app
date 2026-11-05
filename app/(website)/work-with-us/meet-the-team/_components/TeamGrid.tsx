@@ -31,14 +31,14 @@ export default function TeamGrid() {
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-12 grid sm:grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-3 ">
           {TEAM_MEMBERS.map((member, index) => (
             <ScrollStaggerItem
               key={member.name}
               className="text-center"
               y={40}
             >
-              <div className="relative mx-auto aspect-square w-full max-w-52">
+              <div className="relative mx-auto aspect-square w-full max-w-52 ">
                 <div
                   className={cn(
                     "absolute inset-0 transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:rotate-2 motion-reduce:transition-none",
@@ -52,7 +52,7 @@ export default function TeamGrid() {
                     alt={member.name}
                     fill
                     sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 20vw"
-                    className="relative -top-2 h-[108%] w-full object-cover object-top grayscale transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:rotate-2 motion-reduce:transition-none"
+                    className="relative -top-2 h-[108%] w-full object-cover object-top  transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:rotate-2 motion-reduce:transition-none"
                   />
                 ) : (
                   <span

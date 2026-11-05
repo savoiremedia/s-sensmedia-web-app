@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
-import ServiceHero from "@/components/ServiceHero";
 import BeyondBasics from "./_components/BeyondBasics";
 import PaidVsOrganic from "./_components/PaidVsOrganic";
 import RankClimb from "./_components/RankClimb";
 import SearchResults from "./_components/SearchResults";
 import ServiceGroups from "./_components/ServiceGroups";
-import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 
 export const metadata: Metadata = {
-  title: "Search Engine Optimisation - S-Sense Media",
+  title:
+    "Search Engine Optimization Company in Ambernath | Best Company in Ambernath",
   description:
-    "Having a website alone isn't enough. We get you found by the people who need to know, at the proper time - with technical fixes, content and authority that compound.",
+    "S-Sense Media is the best search engine optimization company in Ambernath - we get you found by the people who need to know, with technical fixes, content and authority that compound.",
+  keywords: [
+    "Search Engine Optimization best company in Ambernath",
+    "search engine optimization company in Ambernath",
+    "best company in Ambernath",
+  ],
 };
 
 export default function SearchEngineOptimization() {
@@ -20,12 +25,11 @@ export default function SearchEngineOptimization() {
     <>
       <BusinessServiceHero
         title="Having a website is no longer enough. It has to be found."
-        description="Your site must reach the people who need it, at the proper time. That's the whole job of SEO, and it's what we do - technical fixes, content worth reading, and the authority that puts you at the top and keeps you there."
+        description="Grow with the search engine optimization best company in Ambernath. Your site must reach the people who need it, at the proper time. That's the whole job of SEO, and it's what we do - technical fixes, content worth reading, and the authority that puts you at the top and keeps you there."
         primaryText="Get a free quote"
         primaryLink="/contact-us"
         secondaryText="See our case studies"
         secondaryLink="/portfolio/"
-      
       />
       <SearchResults />
       <RankClimb />
@@ -41,7 +45,7 @@ export default function SearchEngineOptimization() {
       />
       <CtaBand
         heading="Want to know where you actually rank?"
-        description="We'll look at your site and tell you what's holding it back - honestly, and whether or not you hire us. The first conversation is free."
+        description="We'll look at your site and tell you what's holding it back - honestly, and whether or not you hire us. The first conversation is free. Partner with Ambernath's best company for search engine optimization."
         primary={{ label: "Get a free quote", href: "/contact-us" }}
       />
     </>

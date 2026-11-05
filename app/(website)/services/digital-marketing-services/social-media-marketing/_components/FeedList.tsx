@@ -29,7 +29,6 @@ const PLATFORM_CHIP: Record<string, string> = {
   YouTube: "bg-red-600",
 };
 
-
 function PhoneFeed() {
   return (
     <div className="relative mx-auto w-full max-w-72">
@@ -131,7 +130,6 @@ function PhoneFeed() {
   );
 }
 
-
 export default function FeedList() {
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-white">
@@ -149,7 +147,6 @@ export default function FeedList() {
       <ScrollStagger className="relative">
         <ScrollStaggerItem y={20}>
           <div className="flex flex-wrap items-center gap-3">
-          
             <span className="text-sm font-semibold text-muted-foreground">
               how we help on social media
             </span>
@@ -157,6 +154,10 @@ export default function FeedList() {
           <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
             Four things a well-run presence does for your brand
           </h2>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
+            As the best company in Ambernath for social media marketing, we
+            build the daily rhythm that keeps brands visible.
+          </p>
         </ScrollStaggerItem>
 
         <div className="mt-10 gap-10 grid items-start  lg:grid-cols-12">

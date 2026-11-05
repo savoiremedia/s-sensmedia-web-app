@@ -1,12 +1,19 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import CountUp from "@/app/(website)/_components/CountUp";
+import {
+  DoodleLayer,
+  Halftone,
+  Orbit,
+  PlusGrid,
+  Sparkle,
+  Squiggle,
+} from "@/app/(website)/_components/Doodles";
+import SealBadge from "@/app/(website)/work-with-us/careers/_components/SealBadge";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import Reveal from "@/components/Reveal";
 import ScrollShape from "@/components/ScrollShape";
-import { DoodleLayer, Halftone, Orbit, PlusGrid, Sparkle, Squiggle } from "@/app/(website)/_components/Doodles";
-import SealBadge from "@/app/(website)/work-with-us/careers/_components/SealBadge";
 import { COMMISSION_LABEL } from "@/lib/constant/refer";
-import CountUp from "@/app/(website)/_components/CountUp";
 
 const primaryButton =
   "inline-flex items-center gap-2 rounded-full bg-[#FF8A5C] px-6 py-3.5 text-xs font-extrabold tracking-[0.16em] text-white uppercase shadow-lg transition-colors duration-300 hover:bg-[#FFF4DE] hover:text-[#132B3F] focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none";
@@ -65,12 +72,15 @@ export default function ReferHero() {
           <Reveal className="lg:col-span-7">
             <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.98] font-black tracking-tight text-[#FFF4DE] text-balance">
               Know someone who
-              <span className="block text-[#FF8A5C]">needs better marketing?</span>
+              <span className="block text-[#FF8A5C]">
+                needs better marketing?
+              </span>
             </h1>
 
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-[#FFF4DE]/75">
-              Send them our way. We&rsquo;ll do the work, they&rsquo;ll sign,
-              and you take your cut the moment the project kicks off.
+              Send them to the Refer &amp; Earn best company in Ambernath.
+              We&rsquo;ll do the work, they&rsquo;ll sign, and you take your cut
+              the moment the project kicks off.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">

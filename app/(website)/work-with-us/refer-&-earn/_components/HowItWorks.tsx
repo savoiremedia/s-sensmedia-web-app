@@ -1,7 +1,12 @@
+import {
+  DoodleLayer,
+  Halftone,
+  Sparkle,
+  Squiggle,
+} from "@/app/(website)/_components/Doodles";
 import Reveal from "@/components/Reveal";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import { REFERRAL_RULES, REFERRAL_STEPS } from "@/lib/constant/refer";
-import { DoodleLayer, Halftone, Sparkle, Squiggle } from "@/app/(website)/_components/Doodles";
 import { cn } from "@/lib/utils";
 
 const STEP_INKS = [
@@ -26,7 +31,7 @@ const STEP_INKS = [
 ] as const;
 
 export default function HowItWorks() {
-  const lastIndex = REFERRAL_STEPS.length - 1;
+  const _lastIndex = REFERRAL_STEPS.length - 1;
 
   return (
     <section
@@ -56,7 +61,8 @@ export default function HowItWorks() {
 
           <ScrollStaggerItem>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#132B3F]/75">
-              It takes about a minute on your end - the rest is on us.
+              It takes about a minute on your end - the rest is on us. The best
+              company in Ambernath for referral income.
             </p>
           </ScrollStaggerItem>
         </ScrollStagger>
@@ -95,7 +101,12 @@ export default function HowItWorks() {
                   <h3 className="relative mt-5 text-xl font-black tracking-tight text-balance">
                     {step.title}
                   </h3>
-                  <p className={cn("relative mt-3 text-sm leading-relaxed", ink.muted)}>
+                  <p
+                    className={cn(
+                      "relative mt-3 text-sm leading-relaxed",
+                      ink.muted,
+                    )}
+                  >
                     {step.description}
                   </p>
 

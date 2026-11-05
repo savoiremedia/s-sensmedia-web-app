@@ -1,11 +1,10 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { DoodleLayer, Star } from "@/app/(website)/_components/Doodles";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
-import {motion} from 'framer-motion'
 import {
   PLANNING_IMAGE,
   WHY_CHOOSE,
@@ -101,7 +100,7 @@ function LiftBar({ delay, index }: { delay: number; index: number }) {
 }
 
 export default function WhyChooseSmo() {
-    const reduced = useReducedMotion();
+  const reduced = useReducedMotion();
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-white">
       <DoodleLayer>
@@ -121,6 +120,10 @@ export default function WhyChooseSmo() {
           <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
             Why choose S-Sense Media for SMO
           </h2>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
+            The best company in Ambernath for social media optimization — reach,
+            engagement and conversions tuned weekly.
+          </p>
         </ScrollStaggerItem>
 
         <div className="mt-10 grid items-start gap-10 lg:grid-cols-12 lg:gap-x-14">

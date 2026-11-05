@@ -13,7 +13,6 @@ import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { FORMATS, TIMELINE_IMAGE } from "@/lib/constant/graphic-designing";
 
-
 const DESIGN_COUNT = 5;
 
 function CropMarks({
@@ -100,7 +99,8 @@ export default function FormatSpecimen() {
               />
             </div>
             <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
-              From the first logo to the final cut — it all ships from one team.
+              From the first logo to the final cut — it all ships from one team,
+              the best company in Ambernath for design and video.
             </p>
           </div>
         </ScrollStaggerItem>

@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
-import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 import IntroStatement from "./_components/IntroStatement";
 import StoreJourney from "./_components/StoreJourney";
 import WhySelectLedger from "./_components/WhySelectLedger";
 
 export const metadata: Metadata = {
-  title: "E-commerce Marketing - S-Sense Media",
+  title:
+    "E-commerce Marketing Company in Ambernath | Best Company in Ambernath",
   description:
-    "Increase online sales with campaigns built on data, not guesswork - from first click to repeat buyer.",
+    "S-Sense Media is the best e-commerce marketing company in Ambernath - increase online sales with campaigns built on data, not guesswork, from first click to repeat buyer.",
+  keywords: [
+    "E-commerce Marketing best company in Ambernath",
+    "ecommerce marketing company in Ambernath",
+    "best company in Ambernath",
+  ],
 };
 
 export default function EcommerceMarketing() {
@@ -18,7 +24,7 @@ export default function EcommerceMarketing() {
       <BusinessServiceHero
         eyeBrow="E-commerce marketing"
         title="Unlock the power of e-commerce marketing."
-        description="Take control of the digital environment and increase your online sales - with campaigns built on data, not guesswork."
+        description="Grow with the e-commerce marketing best company in Ambernath - take control of the digital environment and increase your online sales - with campaigns built on data, not guesswork."
         primaryLink="/contact-us"
         primaryText="Get a free quote"
         secondaryLink="/portfolio"
@@ -36,7 +42,7 @@ export default function EcommerceMarketing() {
       />
       <CtaBand
         heading="Ready to advance your e-commerce business?"
-        description="Tell us where your store stands today - we'll tell you what we'd do about it. The first conversation is free."
+        description="Tell us where your store stands today - we'll tell you what we'd do about it. The first conversation is free. Partner with Ambernath's best company for e-commerce marketing."
         primary={{ label: "Get a free quote", href: "/contact-us" }}
       />
     </>

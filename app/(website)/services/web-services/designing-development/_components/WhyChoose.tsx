@@ -6,10 +6,7 @@ import {
   Sparkle,
   Squiggle,
 } from "@/app/(website)/_components/Doodles";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { WHY_CHOOSE } from "@/lib/constant/designing-development";
 
@@ -39,14 +36,11 @@ export default function WhyChoose() {
               <br />
               we hold to
             </h2>
-            <Squiggle
-              aria-hidden="true"
-              className="mt-4 w-32 text-[#FFD84D]"
-            />
+            <Squiggle aria-hidden="true" className="mt-4 w-32 text-[#FFD84D]" />
           </div>
           <p className="max-w-lg leading-relaxed text-background/70">
             The story, the engineering and the person who answers afterwards -
-            what each one changes about the site you end up with.
+            the best company in Ambernath for website designing & development.
           </p>
         </div>
 

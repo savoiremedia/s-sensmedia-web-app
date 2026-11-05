@@ -44,7 +44,7 @@ export default function RankClimb() {
           <p className="mt-5 max-w-[48ch] leading-relaxed text-[#F1F4E9]/70">
             SEO is a curve, not a switch. Nothing much happens in month one -
             then the work starts compounding, and it keeps going after you stop
-            paying anyone.
+            paying anyone. The best company in Ambernath for SEO.
           </p>
 
           <motion.div
@@ -75,9 +75,13 @@ export default function RankClimb() {
                   d={path}
                   strokeDasharray="2000"
                   initial={
-                    reduced ? { strokeDashoffset: 0 } : { strokeDashoffset: 2000 }
+                    reduced
+                      ? { strokeDashoffset: 0 }
+                      : { strokeDashoffset: 2000 }
                   }
-                  whileInView={reduced ? { strokeDashoffset: 0 } : { strokeDashoffset: 0 }}
+                  whileInView={
+                    reduced ? { strokeDashoffset: 0 } : { strokeDashoffset: 0 }
+                  }
                   viewport={{ once: true }}
                   transition={
                     reduced
@@ -117,13 +121,19 @@ export default function RankClimb() {
                   return (
                     <motion.div
                       key={month}
-                      initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+                      initial={
+                        reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }
+                      }
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={
                         reduced
                           ? { duration: 0 }
-                          : { duration: 0.45, delay: 1.0 + i * 0.12, ease: EASE }
+                          : {
+                              duration: 0.45,
+                              delay: 1.0 + i * 0.12,
+                              ease: EASE,
+                            }
                       }
                       className="relative flex px-12 py-4 flex-col justify-center items-center"
                     >
@@ -142,10 +152,12 @@ export default function RankClimb() {
                         />
                         <span className="relative z-10 tece">{position}</span>
                       </span>
-                      <p className={cn(
-                        "mt-2 font-mono text-[0.7rem] font-medium tracking-[0.12em] uppercase",
-                        isTop ? "text-[#A9D96B]" : "text-[#F1F4E9]/60",
-                      )}>
+                      <p
+                        className={cn(
+                          "mt-2 font-mono text-[0.7rem] font-medium tracking-[0.12em] uppercase",
+                          isTop ? "text-[#A9D96B]" : "text-[#F1F4E9]/60",
+                        )}
+                      >
                         {month}
                       </p>
                     </motion.div>

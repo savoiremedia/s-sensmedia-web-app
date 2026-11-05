@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 import CrossedRibbons from "@/components/CrossedRibbons";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
@@ -7,12 +8,17 @@ import { HASHTAG_RIBBON } from "@/lib/constant/social-media-marketing";
 import DifferentiatorSheet from "./_components/DifferentiatorSheet";
 import FeedList from "./_components/FeedList";
 import ServicesAccordion from "./_components/ServicesAccordion";
-import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 
 export const metadata: Metadata = {
-  title: "Social Media Marketing - S-Sense Media",
+  title:
+    "Social Media Marketing Company in Ambernath | Best Company in Ambernath",
   description:
-    "A strategically planned social presence - expanding your voice, starting daily conversations and turning followers into brand evangelists.",
+    "S-Sense Media is the best social media marketing company in Ambernath - a strategically planned social presence that turns followers into brand evangelists.",
+  keywords: [
+    "Social Media Marketing best company in Ambernath",
+    "social media marketing company in Ambernath",
+    "best company in Ambernath",
+  ],
 };
 
 export default function SocialMediaMarketing() {
@@ -20,7 +26,7 @@ export default function SocialMediaMarketing() {
     <>
       <BusinessServiceHero
         title="Ignite your business into a brand with social media."
-        description="A strategically planned presence that expands your voice, starts daily conversations and turns followers into brand evangelists."
+        description="Partner with the social media marketing best company in Ambernath - a strategically planned presence that expands your voice, starts daily conversations and turns followers into brand evangelists."
         primaryText="Get a free audit"
         primaryLink="/contact-us"
         secondaryText=" See our case studies"
@@ -39,7 +45,7 @@ export default function SocialMediaMarketing() {
       />
       <CtaBand
         heading="Ready to turn followers into fans?"
-        description="Tell us where your presence stands today - we'll tell you what we'd do about it. The first conversation is free."
+        description="Tell us where your presence stands today - we'll tell you what we'd do about it. The first conversation is free. Partner with Ambernath's best company for social media marketing."
         primary={{ label: "Get a free audit", href: "/contact-us" }}
       />
     </>

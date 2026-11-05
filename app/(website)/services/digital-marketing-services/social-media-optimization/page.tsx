@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 import CrossedRibbons from "@/components/CrossedRibbons";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
@@ -6,12 +7,17 @@ import { RIBBON_WORDS } from "@/lib/constant/social-media-optimization";
 import ContentCalendar from "./_components/ContentCalendar";
 import SmoOutcomes from "./_components/SmoOutcomes";
 import WhyChooseSmo from "./_components/WhyChooseSmo";
-import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 
 export const metadata: Metadata = {
-  title: "Social Media Optimization - S-Sense Media",
+  title:
+    "Social Media Optimization Company in Ambernath | Best Company in Ambernath",
   description:
-    "A strong social presence is essential, not an extravagance - SMO that grows your reach, engagement and conversions with data-driven optimization.",
+    "S-Sense Media is the best social media optimization company in Ambernath - SMO that grows your reach, engagement and conversions with data-driven optimization.",
+  keywords: [
+    "Social Media Optimization best company in Ambernath",
+    "social media optimization company in Ambernath",
+    "best company in Ambernath",
+  ],
 };
 
 export default function SocialMediaOptimization() {
@@ -19,7 +25,7 @@ export default function SocialMediaOptimization() {
     <>
       <BusinessServiceHero
         title="Grow reach with social media optimization."
-        description="A strong social media presence is essential, not an extravagance. We navigate the changing landscape with data-driven optimization - so your reach keeps growing."
+        description="Grow with the social media optimization best company in Ambernath. A strong social media presence is essential, not an extravagance. We navigate the changing landscape with data-driven optimization - so your reach keeps growing."
         primaryText="Get a free audit"
         primaryLink="/contact-us"
         secondaryText="See our case studies"
@@ -41,7 +47,7 @@ export default function SocialMediaOptimization() {
       />
       <CtaBand
         heading="Ready to make every week count?"
-        description="Tell us what you're posting today - we'll tell you what we'd schedule instead. The first conversation is free."
+        description="Tell us what you're posting today - we'll tell you what we'd schedule instead. The first conversation is free. Grow with Ambernath's best company for social media optimization."
         primary={{ label: "Get a free audit", href: "/contact-us" }}
       />
     </>

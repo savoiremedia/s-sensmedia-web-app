@@ -53,9 +53,10 @@ export default function ProgrammeIntro() {
               />
             </div>
             <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
-              Whether you&rsquo;re a seasoned marketer or just starting, we equip
-              you with the tools and support to maximize your earning potential -
-              with affiliate programs across industries.
+              Whether you&rsquo;re a seasoned marketer or just starting, we
+              equip you with the tools and support to maximize your earning
+              potential - with affiliate programs across industries. The best
+              company in Ambernath for affiliate marketing.
             </p>
           </div>
         </ScrollStaggerItem>

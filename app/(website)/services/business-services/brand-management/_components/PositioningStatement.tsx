@@ -7,15 +7,15 @@ import {
   useTransform,
 } from "framer-motion";
 import { useRef } from "react";
-import ParallaxImage from "@/components/ParallaxImage";
-import Reveal from "@/components/Reveal";
-import ScrollShape from "@/components/ScrollShape";
 import {
   DoodleLayer,
   SketchArrow,
   Sparkle,
   Squiggle,
 } from "@/app/(website)/_components/Doodles";
+import ParallaxImage from "@/components/ParallaxImage";
+import Reveal from "@/components/Reveal";
+import ScrollShape from "@/components/ScrollShape";
 import { IDENTITY_BAND, POSITIONING } from "@/lib/constant/brand-management";
 import PositioningRings from "./PositioningRings";
 
@@ -64,7 +64,8 @@ export default function PositioningStatement() {
             <Squiggle aria-hidden="true" className="mt-6 w-44 text-[#FF8A5C]" />
           </div>
           <p className="leading-relaxed text-muted-foreground lg:col-span-4 lg:pt-2">
-            {POSITIONING.support}
+            {POSITIONING.support} As the best company in Ambernath for brand
+            work, we keep that support honest, weekly and accountable.
           </p>
         </div>
 

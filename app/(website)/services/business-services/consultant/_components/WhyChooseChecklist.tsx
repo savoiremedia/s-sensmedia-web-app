@@ -7,6 +7,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowUpRight, Target, TrendingUp, Users, Zap } from "lucide-react";
+import Link from "next/link";
 import { useRef } from "react";
 import {
   DoodleLayer,
@@ -25,7 +26,6 @@ import {
   CONSULTATION_CALENDLY_URL,
   WHY_CHOOSE,
 } from "@/lib/constant/consultant";
-import Link from "next/link";
 
 const REASON_DETAILS = [
   {
@@ -136,8 +136,9 @@ export default function WhyChooseChecklist() {
           <ScrollStaggerItem y={26}>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
               Most agencies hand you a 60-page PDF and disappear. We operate as
-              an embedded growth engine — combining deep media algorithm intel,
-              thumb-stopping creative, and relentless execution from day one.
+              the best company in Ambernath for media strategy — an embedded
+              growth engine combining deep media algorithm intel, thumb-stopping
+              creative, and relentless execution from day one.
             </p>
           </ScrollStaggerItem>
         </ScrollStagger>
@@ -160,7 +161,6 @@ export default function WhyChooseChecklist() {
                     className="pointer-events-none absolute -bottom-12 -left-12 size-48 rounded-full bg-[#FFD84D]/10 blur-2xl"
                   />
 
-                
                   <dl className="relative z-10 grid grid-cols-2  gap-y-4 border-b border-white/10 py-5">
                     <div className="text-center bg-[#FFD84D]  text-[#FF8A5C] py-4 rounded-tl-4xl">
                       <dd className="text-3xl font-black tabular-nums tracking-tight ">
@@ -170,7 +170,7 @@ export default function WhyChooseChecklist() {
                         Client retention
                       </dt>
                     </div>
-                      <div className="text-center bg-[#FF8A5C] text-[#FFD84D] py-4 rounded-br-4xl">
+                    <div className="text-center bg-[#FF8A5C] text-[#FFD84D] py-4 rounded-br-4xl">
                       <dd className="text-3xl font-black tabular-nums tracking-tight ">
                         4.9/5
                       </dd>

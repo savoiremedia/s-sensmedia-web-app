@@ -7,9 +7,9 @@ export const RESPONSE_TIME = "within hours";
 export const OFFICE_HOURS = "Monday – Friday, 09:00 AM – 06:00 PM";
 
 
-export const STUDIO_ADDRESS = "Shop no 01, Bk no 208 Working Hours Mon - Fri, 8am - 6pm Bewas Chowk Ulhasnagar-1 Maharashtra-421001";
+export const STUDIO_ADDRESS = "1st floor, Empire Industrial Centrum. A-4 Rashtrakuta Office no 100A, near lotus lake, Ambernath, Maharashtra 421503";
 export const STUDIO_MAPS_HREF =
-  "https://www.google.com/maps?cid=9432232006273654445&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF";
+  "https://maps.app.goo.gl/MbwYKB6ZTo7wzqSb9";
 
 export const SUBJECT_OPTIONS = [
   "A new project",
