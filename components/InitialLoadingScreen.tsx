@@ -1,22 +1,55 @@
 "use client";
 
 import { useLenis } from "lenis/react";
-import { type ReactNode, useEffect, useLayoutEffect, useState } from "react";
+import {
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import LoadingScreen from "@/components/LoadingScreen";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+const VISITED_KEY = "sensmedia:initial-loader:visited";
+
+const markVisited = () => {
+  try {
+    sessionStorage.setItem(VISITED_KEY, "1");
+  } catch {
+    // Storage unavailable (private mode) — the screen just plays every load.
+  }
+};
 
 export default function InitialLoadingScreen({
   children,
 }: {
   children: ReactNode;
 }) {
-  const [isLoading, setIsLoading] = useState(true);
+  const [phase, setPhase] = useState<"loading" | "exiting" | "done">("loading");
   const [progress, setProgress] = useState(1);
   const lenis = useLenis();
+  const active = phase !== "done";
+  const skipRef = useRef(false);
+
+  
+  useIsomorphicLayoutEffect(() => {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(VISITED_KEY) === "1";
+    } catch {
+      // Storage unavailable — fall back to playing it every load.
+    }
+    if (seen) {
+      skipRef.current = true;
+      setPhase("done");
+    }
+  }, []);
 
   useEffect(() => {
+    if (skipRef.current) return;
     let animationFrame = 0;
     let dismissTimer = 0;
     let pageLoaded = document.readyState === "complete";
@@ -45,8 +78,17 @@ export default function InitialLoadingScreen({
     const startFinalHalf = () => {
       if (finalHalfStarted) return;
       finalHalfStarted = true;
-      animateCount(50, 100, 950, () => {
-        dismissTimer = window.setTimeout(() => setIsLoading(false), 180);
+      animateCount(50, 100, 800, () => {
+        markVisited();
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        if (reduced) {
+          setPhase("done");
+          return;
+        }
+        setPhase("exiting");
+        dismissTimer = window.setTimeout(() => setPhase("done"), 1000);
       });
     };
 
@@ -55,10 +97,8 @@ export default function InitialLoadingScreen({
       if (firstHalfComplete) startFinalHalf();
     };
 
-    // The loader always counts its first half. If the page takes longer, it
-    // rests naturally at 50%; if it is already ready, the second half begins
-    // as soon as this first stage finishes.
-    animateCount(1, 50, 1300, () => {
+
+    animateCount(1, 50, 1200, () => {
       firstHalfComplete = true;
       if (pageLoaded) startFinalHalf();
     });
@@ -75,7 +115,7 @@ export default function InitialLoadingScreen({
   }, []);
 
   useIsomorphicLayoutEffect(() => {
-    if (!isLoading) return;
+    if (!active || skipRef.current) return;
 
     const { body, documentElement } = document;
     const documentOverflow =
@@ -101,20 +141,21 @@ export default function InitialLoadingScreen({
       body.removeAttribute("data-prev-overflow");
       lenis?.start();
     };
-  }, [isLoading, lenis]);
+  }, [active, lenis]);
 
   return (
     <>
       {children}
-      {isLoading && (
+      {active && (
         <output
           aria-live="polite"
-          className="fixed inset-0 z-[100] touch-none overflow-hidden overscroll-none"
+          data-initial-loader
+          className="fixed inset-0 z-[200] touch-none overflow-hidden overscroll-none"
         >
           <span className="sr-only">
             Loading the site: {Math.round(progress)}%
           </span>
-          <LoadingScreen progress={progress} />
+          <LoadingScreen progress={progress} exiting={phase === "exiting"} />
         </output>
       )}
     </>

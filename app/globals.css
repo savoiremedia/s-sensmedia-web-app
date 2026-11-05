@@ -404,6 +404,10 @@
   .marquee-row {
     animation-play-state: paused;
   }
+  .hero-sticker,
+  .doodle-drift {
+    animation: none;
+  }
   .highlighter-swipe {
     animation: none;
     clip-path: none;
@@ -414,4 +418,12 @@
     transform: none;
     animation: none;
   }
+}
+
+/* The initial loader ships in the server HTML. On a repeat visit of the same
+   session the inline body script tags <html> before first paint, so the
+   loader is hidden from the very first frame instead of flashing until
+   hydration removes it. */
+html[data-loader-seen="1"] [data-initial-loader] {
+  display: none;
 }

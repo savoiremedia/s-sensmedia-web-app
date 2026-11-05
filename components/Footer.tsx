@@ -3,11 +3,13 @@
 import { Button } from "@base-ui/react";
 import { cn } from "cn";
 import { useLenis } from "lenis/react";
-import { ArrowUp, ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { FaPhone, FaPhoneAlt } from "react-icons/fa";
 import { NAVBAR_MENU, type NavbarItem, SOCIALS } from "@/lib/constant";
+import { submitLead } from "@/lib/lead";
 
 const hasNestedGroups = (item: NavbarItem) =>
   item.subMenu?.some((sub) => Boolean(sub.subMenu?.length)) ?? false;
@@ -58,7 +60,6 @@ export default function Footer({ year }: { year: number }) {
         />
         <div className="relative flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-           
             <h2 className="mt-6 max-w-3xl text-[clamp(2rem,5.5vw,4.25rem)] leading-[1.05] font-semibold tracking-tight">
               Have an idea?{" "}
               <span className="text-background/45">
@@ -95,21 +96,30 @@ export default function Footer({ year }: { year: number }) {
           </p>
 
           <form
-            onSubmit={(event) => {
+            onSubmit={async (event) => {
               event.preventDefault();
+              const form = event.currentTarget;
+              const input = form.elements.namedItem(
+                "footer-phone",
+              ) as HTMLInputElement | null;
+              await submitLead("footer-phone", {
+                phone: input?.value.trim(),
+              });
               setSubscribed(true);
             }}
             className="mt-8 flex w-full max-w-sm items-center gap-2 rounded-4xl border border-background/15 bg-background/5 p-1.5 pl-4 transition-colors focus-within:border-background/40"
           >
-            <Mail aria-hidden="true" className="size-4 text-background/50" />
-            <label htmlFor="footer-email" className="sr-only">
-              Email address
+            <FaPhoneAlt aria-hidden="true" className="size-4 text-background/50" />
+            <label htmlFor="footer-phone" className="sr-only">
+              Phone number
             </label>
             <input
-              id="footer-email"
-              type="email"
+              id="footer-phone"
+              name="footer-phone"
+              type="tel"
               required
-              placeholder="Your email address"
+              autoComplete="tel"
+              placeholder="+91"
               className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-background/40"
             />
             <Button
@@ -179,7 +189,7 @@ export default function Footer({ year }: { year: number }) {
       </div>
 
       <div className="flex flex-col items-center justify-between gap-4 border-t border-background/10 px-6 py-6 text-xs text-background/50 md:flex-row md:px-10">
-        <p>© {year} Sensemedia. All rights reserved.</p>
+        <p>© {year} S-sensemedia. All rights reserved.</p>
         <div className="flex items-center gap-6">
           <span className="hidden items-center gap-1.5 sm:inline-flex">
             <MapPin aria-hidden="true" className="size-3.5" />

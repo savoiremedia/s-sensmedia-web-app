@@ -84,7 +84,7 @@ export default function CaseCard({
           </div>
 
           <div
-            className="flex flex-col px-5 pt-5 transition-all duration-500 ease-out sm:px-6 sm:pb-5 fine-pointer:absolute fine-pointer:inset-x-0 fine-pointer:bottom-0 fine-pointer:w-0 fine-pointer:bg-white/95 fine-pointer:backdrop-blur-sm group-hover:w-auto motion-reduce:transition-none"
+            className="flex flex-col px-5 pt-5 pb-5 transition-all duration-500 ease-out sm:px-6 fine-pointer:absolute fine-pointer:inset-x-0 fine-pointer:bottom-0 fine-pointer:px-5 fine-pointer:pt-5 fine-pointer:pb-0 fine-pointer:bg-white/95 fine-pointer:backdrop-blur-sm fine-pointer:opacity-0 group-hover:opacity-100 motion-reduce:transition-none"
             style={{ transitionDelay: "0.08s" }}
           >
             <div className="flex md:hidden flex-wrap gap-4 justify-between items-center">
@@ -110,7 +110,7 @@ export default function CaseCard({
               </p>
 
               {challengeText && (
-                <p className="mt-2 line-clamp-1 text-xs leading-relaxed text-[#132B3F]/60">
+                <p className="mb-3 line-clamp-1 text-xs leading-relaxed text-[#132B3F]/60">
                   Challenge: {challengeText}
                 </p>
               )}

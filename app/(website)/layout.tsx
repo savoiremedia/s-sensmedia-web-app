@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
+import FloatingCta from "@/components/FloatingCta";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import VisitPopup from "@/components/VisitPopup";
 
 async function getCopyrightYear() {
   "use cache";
@@ -17,6 +19,8 @@ export default async function WebsiteLayout({
   return (
     <>
       <Navbar />
+      <FloatingCta />
+      <VisitPopup />
       <main className="flex-1 p-5">{children}</main>
       <Footer year={year} />
     </>
