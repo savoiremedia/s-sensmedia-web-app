@@ -427,3 +427,14 @@
 html[data-loader-seen="1"] [data-initial-loader] {
   display: none;
 }
+
+/* Protect images site-wide (including the team portraits in /assets):
+   stop drag-out, long-press callouts and text-style selection on media.
+   Right-click / open-in-new-tab blocking lives in ImageProtection. */
+img {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}

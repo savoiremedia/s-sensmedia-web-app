@@ -80,7 +80,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Video Editior",
     email: "bhargav@savoiremedia.com",
     initials: "BK",
-    photo: "/assets/bhargav-kalan.png",
+    photo: "/assets/bhargavkalan.png",
   },
 
 ];

@@ -3,7 +3,14 @@ import Link from "next/link";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import Reveal from "@/components/Reveal";
 import ScrollShape from "@/components/ScrollShape";
-import { DoodleLayer, Halftone, Orbit, PlusGrid, Sparkle, Squiggle } from "@/app/(website)/_components/Doodles";
+import {
+  DoodleLayer,
+  Halftone,
+  Orbit,
+  PlusGrid,
+  Sparkle,
+  Squiggle,
+} from "@/app/(website)/_components/Doodles";
 import SealBadge from "@/app/(website)/work-with-us/careers/_components/SealBadge";
 
 const primaryButton =
@@ -77,7 +84,7 @@ export default function TeamHero() {
                 The full roster
               </p>
               <p className="text-2xl font-black tracking-tight text-[#FFF4DE]">
-                Eight people
+                Five core team members
                 <span className="block text-base font-bold text-[#FFF4DE]/60">
                   and counting - each one a specialist, not a freelancer.
                 </span>

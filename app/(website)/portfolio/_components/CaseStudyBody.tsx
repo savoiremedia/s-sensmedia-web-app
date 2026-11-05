@@ -23,7 +23,7 @@ export default function CaseStudyBody({ body }: CaseStudyBodyProps) {
 
             return (
               <ScrollStaggerItem key={key}>
-                <div className="mt-12 first:mt-0 ">
+                <div className="mt-10  ">
                   <h2 className="text-[clamp(1.35rem,2.6vw,1.9rem)] leading-[1.15] font-black tracking-tight text-[#132B3F] text-balance">
                     {block.text}
                   </h2>
@@ -42,7 +42,7 @@ export default function CaseStudyBody({ body }: CaseStudyBodyProps) {
           if (block.type === "list") {
             return (
               <ScrollStaggerItem key={key}>
-                <ul className="mt-6 space-y-3">
+                <ul className="mt-6 space-y-2">
                   {block.items.map((item) => (
                     <li
                       key={item}

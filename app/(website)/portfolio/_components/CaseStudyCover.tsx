@@ -1,16 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { cn } from "@/lib/utils";
-import ParallaxImage from "@/components/ParallaxImage";
-import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import { Sparkle } from "@/app/(website)/_components/Doodles";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
+import { cn } from "@/lib/utils";
 
 type CaseStudyCoverProps = {
   src: string;
   alt: string;
   client: string;
   year: string;
+  /** Extra case-study images — when present, all images render as a bento layout. */
+  images?: { src: string; alt: string }[];
 };
 
 export default function CaseStudyCover({
@@ -18,26 +19,53 @@ export default function CaseStudyCover({
   alt,
   client,
   year,
+  images,
 }: CaseStudyCoverProps) {
+  const all = images && images.length > 0 ? images : [{ src, alt }];
+  const isTwo = all.length === 2;
+
   return (
     <ScrollStagger className="mx-auto mt-12 max-w-5xl md:mt-16">
       <ScrollStaggerItem>
         <div className="relative rounded-[2rem] bg-[#132B3F] p-2 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.45)]">
-          <div className="relative aspect-16/10 overflow-hidden rounded-[1.6rem] bg-muted sm:aspect-16/9">
-            <ParallaxImage
-              src={src}
-              alt={alt}
-              amount={10}
-              sizes="(min-width: 1024px) 80vw, 100vw"
-              className="absolute inset-0"
-            />
+          <div
+            className={cn(
+              "relative overflow-hidden rounded-[1.6rem] bg-muted grid gap-2",
+              all.length === 1 && "grid-cols-1 aspect-16/10 sm:aspect-16/9",
+              isTwo && "grid-cols-1 aspect-auto",
+              all.length === 3 &&
+                "grid-cols-2 aspect-4/3 sm:aspect-16/9 [&>*:first-child]:col-span-2",
+              all.length === 4 && "grid-cols-2 aspect-4/3 sm:aspect-16/9",
+            )}
+          >
+            {all.map((img, i) => (
+              <div
+                key={`${img.src}-${i}`}
+                className={cn(
+                  "relative overflow-hidden rounded-xl",
+                  isTwo
+                    ? i === 0
+                      ? "aspect-16/9 sm:aspect-video md:aspect-[21/9]"
+                      : "aspect-16/10 sm:aspect-16/9 md:aspect-[21/9]"
+                    : "min-h-[180px] sm:min-h-[220px]",
+                )}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  priority={i === 0}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="hero-dots hero-dots--light absolute inset-0 opacity-20"
+                />
+              </div>
+            ))}
 
-            <div
-              aria-hidden="true"
-              className="hero-dots hero-dots--light absolute inset-0 opacity-20"
-            />
-
-            <span className="absolute top-4 left-4 inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FF8A5C] px-3.5 py-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-white uppercase shadow-md">
+            <span className="absolute top-4 left-4 inset-auto inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FF8A5C] px-3.5 py-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-white uppercase shadow-md">
               <Sparkle className="size-3" />
               {client}
             </span>

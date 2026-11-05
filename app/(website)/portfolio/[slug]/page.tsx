@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import {
+  bentoImages,
   getNextProject,
   getProject,
   getProjects,
@@ -63,7 +64,8 @@ async function CaseStudyContent({ params }: { params: Params }) {
   const serviceHref = service
     ? `/portfolio?service=${encodeURIComponent(service.slug)}`
     : "/portfolio";
-  const fileNumber = getProjects().findIndex((p) => p.slug === project.slug) + 1;
+  const fileNumber =
+    getProjects().findIndex((p) => p.slug === project.slug) + 1;
 
   return (
     <article className="pb-14 md:px-10 md:pb-20">
@@ -84,6 +86,7 @@ async function CaseStudyContent({ params }: { params: Params }) {
         alt={project.cover.alt}
         client={project.client}
         year={project.year}
+        images={bentoImages(project)}
       />
 
       <CaseStudyStats stats={project.stats} />

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import ScrollShape from "@/components/ScrollShape";
-import { cn } from "@/lib/utils";
 import {
   DoodleLayer,
   Halftone,

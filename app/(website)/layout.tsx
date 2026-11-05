@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import FloatingCta from "@/components/FloatingCta";
 import Footer from "@/components/Footer";
+import ImageProtection from "@/components/ImageProtection";
 import Navbar from "@/components/Navbar";
 import VisitPopup from "@/components/VisitPopup";
 
@@ -19,6 +20,7 @@ export default async function WebsiteLayout({
   return (
     <>
       <Navbar />
+      <ImageProtection />
       <FloatingCta />
       <VisitPopup />
       <main className="flex-1 p-5">{children}</main>

@@ -27,6 +27,9 @@ export default function CaseCard({
   const theme = TAB_INKS[styleIndex % TAB_INKS.length] as TabInkTheme;
   const stat1 = project.stats[0];
   const stat2 = project.stats[1];
+  const websiteHref = project.websiteViaHub
+    ? "https://portfolio.s-sensemedia.com/our-portfolio"
+    : project.website;
 
   const challengeBlock = project.body.find((b, idx) => {
     if (b.type !== "paragraph") return false;
@@ -38,17 +41,9 @@ export default function CaseCard({
   const challengeText =
     challengeBlock && "text" in challengeBlock ? challengeBlock.text : null;
 
-  const tilt =
-    index % 2 === 0 ? "motion-safe:-rotate-1" : "motion-safe:rotate-1";
-
   return (
     <div className="group relative rounded-[2.4rem]">
-      <article
-        className={cn(
-          "relative block rounded-[2rem] bg-white ring-1 ring-[#132B3F]/10 shadow-sm transition-transform duration-300 ease-out group-hover:rotate-0 group-hover:shadow-xl group-hover:shadow-[#132B3F]/10",
-          tilt,
-        )}
-      >
+      <article className="relative block rounded-[2rem] bg-white ring-1 ring-[#132B3F]/10 shadow-sm transition-shadow duration-300 ease-out group-hover:shadow-xl group-hover:shadow-[#132B3F]/10">
         <Link
           href={`/portfolio/${project.slug}`}
           className="absolute inset-0 z-0 rounded-[2rem] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
@@ -66,7 +61,7 @@ export default function CaseCard({
             )}
           >
             <Link
-              href={project.website || ""}
+              href={websiteHref || "#"}
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-xl bg-[#FFD84D]  absolute top-0 right-0 z-20 md:hidden"
@@ -77,6 +72,7 @@ export default function CaseCard({
               src={project.cover.src}
               alt={project.cover.alt}
               fill
+              loading="eager"
               priority={index < 2}
               sizes={wide ? "100vw" : "(min-width: 1024px) 50vw, 100vw"}
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none"
@@ -181,9 +177,9 @@ export default function CaseCard({
               {service?.name}
             </span>
 
-            {project.website ? (
+            {websiteHref ? (
               <a
-                href={project.website}
+                href={websiteHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden pointer-events-auto md:inline-flex -rotate-1 items-center gap-1.5 rounded-full bg-[#FFD84D] px-3.5 py-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-[#132B3F] uppercase shadow-md transition-transform duration-300 hover:rotate-0 motion-reduce:transition-none"
