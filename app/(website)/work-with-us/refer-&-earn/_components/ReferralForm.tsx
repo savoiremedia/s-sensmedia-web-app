@@ -11,6 +11,7 @@ import {
   REFERRAL_EMAIL,
   SERVICE_OPTIONS,
 } from "@/lib/constant/refer";
+import { submitLead } from "@/lib/lead";
 
 const inputClassName =
   "w-full rounded-2xl border-2 border-[#132B3F]/15 bg-[#FFF4DE] px-4 py-3 text-base text-[#132B3F] outline-none transition-colors placeholder:text-[#132B3F]/35 focus-visible:border-[#132B3F]/50 focus-visible:ring-[3px] focus-visible:ring-[#132B3F]/20";
@@ -44,11 +45,20 @@ export default function ReferralForm() {
     ? digitGroupFormatter.format(Number(budget))
     : "";
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    // TODO: send referral details to your backend or email service
-    // (e.g. a server action, Formspree, or an API route) - for now this
-    // only shows a confirmation state.
+    await submitLead("refer", {
+      refer: {
+        yourName,
+        yourEmail,
+        yourPhone,
+        theirName,
+        theirCompany,
+        theirContact,
+        service,
+        budget,
+      },
+    });
     setSubmitted(true);
   };
 
