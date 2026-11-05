@@ -149,9 +149,7 @@ export default function LoadingScreen({
           </span>
         </div>
 
-        <p className="font-mono text-[0.65rem] font-bold tracking-[0.3em] text-[#FFF4DE]/70 uppercase md:text-xs">
-          Loading the site
-        </p>
+       
       </div>
 
       <div
