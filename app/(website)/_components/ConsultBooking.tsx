@@ -2,10 +2,7 @@ import { Calendar } from "lucide-react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import RollingText from "@/components/RollingText";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { buttonVariants } from "@/components/ui/button";
 import { CONSULTATION_CALENDLY_URL } from "@/lib/constant/consultant";
@@ -42,8 +39,9 @@ export default function ConsultBooking() {
           <div>
             <ScrollStaggerItem>
               <p className="max-w-xl border-l border-border pl-5 leading-relaxed text-muted-foreground">
-                Bring the business as it stands today. We&rsquo;ll ask questions,
-                sketch what we&rsquo;d do about it, and you leave with a plan
+                Bring your business and digital marketing goals as they stand
+                today. We’ll ask questions, sketch what we’d do to improve your
+                digital presence, and you’ll leave with a clear action plan
                 either way.
               </p>
             </ScrollStaggerItem>

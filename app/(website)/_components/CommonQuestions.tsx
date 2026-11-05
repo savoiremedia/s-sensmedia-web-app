@@ -50,7 +50,7 @@ export default function CommonQuestions() {
                     />
                   </AccordionTrigger>
                 </AccordionHeader>
-                <AccordionContent className="ml-11 max-w-xl pb-6 text-sm leading-relaxed text-muted-foreground transition-opacity duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0 md:text-base">
+                <AccordionContent className="ml-11 max-w-5xl pb-6 text-sm leading-relaxed text-muted-foreground transition-opacity duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0 md:text-base">
                   {answer}
                 </AccordionContent>
               </AccordionItem>

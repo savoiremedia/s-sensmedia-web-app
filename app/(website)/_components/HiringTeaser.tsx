@@ -13,6 +13,7 @@ const DEPARTMENT_CHIP: Record<string, string> = {
   "Digital Marketing": "bg-primary text-primary-foreground",
   Creative: "bg-[#FF8A5C] text-white",
   Technology: "bg-[#132B3F] text-[#FFF4DE]",
+  Sales: "bg-[#FFD84D] text-[#132B3F]",
 };
 
 const CARD_ROTATIONS = ["md:-rotate-2", "md:rotate-1.5", "md:-rotate-1"];

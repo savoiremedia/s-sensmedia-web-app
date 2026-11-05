@@ -11,14 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 import { DoodleLayer, PlusGrid, Sparkle } from "./Doodles";
 
-/**
- * Review section restyled after the visonaria /about treatment measured
- * on the reference site: a cream band, a giant uppercase "trusted by"
- * headline, and a fanned hand of yellow/white review cards that "deal"
- * into place once (staggered spring from an over-rotated position) and
- * then sit still. No carousel - every quote is on the table. The fan
- * itself lives in the shared `components/FanTestimonials.tsx`.
- */
+
 
 const CREAM = { band: "bg-[#FFF4DE]", ink: "text-[#132B3F]" };
 

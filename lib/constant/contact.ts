@@ -31,7 +31,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "Do you work with brands outside Mumbai?",
     answer:
-      "Yes - most of our work runs remotely with clients across India. Calls, shared boards and weekly check-ins keep everyone in the loop, and we're happy to meet in person when it helps.",
+      "Yes – S-Sense Media, a Best Digital Marketing Agency in Mumbai, works remotely with clients across India. Calls, shared boards and weekly check-ins keep everyone in the loop, and we're happy to meet in person whenever they require.",
   },
   {
     question: "What does a typical project cost?",
@@ -46,7 +46,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "What do you actually handle?",
     answer:
-      "Branding and design, social media, performance marketing, SEO, and websites - from strategy to the pixels. If something falls outside what we do well, we'll say so.",
+      "Branding and design, social media, performance marketing, SEO, video editing, and websites - from strategy to the pixels. If something falls outside what we do well, we'll say so.",
   },
   {
     question: "Can I just call instead of filling the form?",

@@ -7,7 +7,6 @@ export type Project = {
   slug: string;
   title: string;
   client: string;
-  /** Live client site. Placeholder host - swap in the real URL. */
   website?: string;
   service: string;
   year: string;

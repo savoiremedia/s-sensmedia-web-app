@@ -12,7 +12,7 @@ import WorkProcess from "./_components/WorkProcess";
 export const metadata: Metadata = {
   title: "Our Story - S-Sense Media",
   description:
-    "How S-Sense Media went from a two-person studio in Mumbai to a full team for branding, marketing and web - and how we'd work with you.",
+    "How S-Sense Media went from a two-person studio in Mumbai to a full team for branding, video editing, marketingh and web - and how we'd work with you.",
 };
 
 export default function OurStory() {

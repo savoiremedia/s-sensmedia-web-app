@@ -31,14 +31,14 @@ export default function AboutHero() {
         <ScrollStaggerItem>
           <h1 className="text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.04] font-semibold tracking-tight">
             <TypingText speed={0.025}>
-              We make brands impossible to ignore.
+              We Help Your Brands Grow Digitally. 
             </TypingText>
           </h1>
         </ScrollStaggerItem>
 
         <ScrollStaggerItem>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            S-Sense Media is a creative and marketing studio in Mumbai. We build
+            S-Sense Media is a creative and marketing agency in Mumbai. We build
             brands, run the campaigns behind them, and design the websites they
             live in - one team for the whole journey.
           </p>

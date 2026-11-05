@@ -1,16 +1,18 @@
 export const BRAND_NAMES: string[] = [
-  "Northwind",
-  "Tangerine",
-  "Orbital",
-  "Meraki",
-  "Cobalt",
-  "Lumen",
-  "Harbor",
-  "Kite",
-  "Aster",
-  "Verve",
-  "Marigold",
-  "Fable",
+  "Tharwani Infrastuctures",
+  "Dermaglo Clinic",
+  "The Mentor Circle",
+  "Panache Skin Clinic",
+  "Metroescape Reality",
+  "The AADI",
+  "Dr Mahua Clinic",
+  "Hammad Enterprise",
+  "Sapna Design Studios",
+  "Kedia Soliatire Homes",
+  "Nirvana Gardens",
+  "Savoire Media",
+  "Brisvora",
+  "Gher Zoom"
 ];
 
 export type Reason = {
@@ -27,7 +29,7 @@ export const WHY_CHOOSE_US: Reason[] = [
   {
     title: "One team, no handoffs",
     description:
-      "Strategy, design, content and performance sit together, so nothing gets diluted passing between agencies.",
+      "Strategy, design, content, editing and performance sit together, so nothing gets diluted passing between agencies.",
   },
   {
     title: "Senior hands on every job",
@@ -78,19 +80,19 @@ export type Testimonial = {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      "They rebuilt our presence from the website out. Six weeks in, enquiries had doubled and - for the first time - we could see exactly which campaign brought them in.",
+      "S-Sense Media has been helpful in improving our online presence. Their team understands business requirements and provides professional SEO, social media marketing and digital advertising services. A good choice for businesses looking for the best digital marketing agency in Ambernath.",
     name: "Rhea Kapoor",
     role: "Marketing Head, Orbital Retail",
   },
   {
     quote:
-      "S-Sense runs our socials like an in-house team - without the hiring. The weekly report is the first one I actually read.",
+      "We had a positive experience working with S-Sense Media. Their team provided excellent support with website development, Google Ads and online marketing strategies. They are a professional digital marketing company in Ambernath with a customer-focused approach.",
     name: "Daniel Fernandes",
     role: "Founder, Kite Coffee",
   },
   {
     quote:
-      "We came for a logo and stayed for the strategy. They think about the business, not just the design.",
+      "S-Sense Media has a creative and professional approach to digital marketing. Their team understands our requirements and provides support with search engine optimization, content strategy and online brand visibility. A good option for businesses looking for SEO services in Ambernath/Badlapur.",
     name: "Ayesha Qureshi",
     role: "Creative Director, Meraki Studios",
   },
@@ -98,7 +100,7 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export const STORY_PARAGRAPHS: string[] = [
   "S-Sense Media began as a two-person studio in Ambernath, taking the small jobs bigger agencies passed on - a logo here, a campaign there. The work travelled faster than the team could grow, and the only way to keep up was to do it properly: strategy first, craft always.",
-  "Today a full team of designers, marketers and developers runs branding, social, performance and web for brands across India. The setup hasn't changed - senior hands on every project, honest reporting, and work we'd happily sign our own name to.",
+  "Today a full team of designers, marketers, video editors and developers runs branding, social, performance and web for brands across India. The setup hasn't changed - senior hands on every project, honest reporting, and work we'd happily sign our own name to.",
 ];
 
 export type StoryStat = {

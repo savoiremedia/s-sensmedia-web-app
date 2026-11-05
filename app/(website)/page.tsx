@@ -17,7 +17,7 @@ import WhyTeamsStay from "./_components/WhyTeamsStay";
 export const metadata: Metadata = {
   title: "S-Sense Media - Branding, marketing and web, one team",
   description:
-    "S-Sense Media is a creative and marketing studio. Branding, campaigns and websites from one team - 120+ projects for brands across India.",
+    "S-Sense Media is a creative and marketing agency. Branding, campaigns and websites from one team - 120+ projects for brands across India.",
 };
 
 export default function Home() {

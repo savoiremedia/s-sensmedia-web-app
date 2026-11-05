@@ -10,20 +10,35 @@ import {
 
 export const CAREERS_EMAIL = "info@s-sensemedia.com";
 
-export type JobType = "Full-time" | "Internship";
+
 
 export type Job = {
   id: string;
   title: string;
   department: string;
   location: string;
-  type: JobType;
+  type: string;
   experience: string;
   description: string;
   responsibilities: string[];
 };
 
 export const OPEN_POSITIONS: Job[] = [
+  {
+    id: "sales-executive",
+    title: "Sales Executive",
+    department: "Sales",
+    location: "Ambernath, Mumbai",
+    type: "Full-time (Immediate joining)",
+    experience: "1 – 3 years",
+    description: "Drive business growth by connecting with potential clients, building strong relationships, and converting leads into successful sales.",
+    responsibilities: [
+      "Identify and engage potential clients through calls, emails, and networking.",
+      "Present company services, understand client requirements, and recommend suitable solutions.",
+      "Follow up on leads, negotiate deals, and achieve monthly sales targets.",
+      "Maintain client relationships and ensure a positive customer experience.",
+    ],
+  },
   {
     id: "social-media-executive",
     title: "Social Media Executive",
@@ -70,35 +85,22 @@ export const OPEN_POSITIONS: Job[] = [
     ],
   },
   {
-    id: "web-developer",
-    title: "Web Developer (Next.js)",
+    id: "full-stack-developer",
+    title: "Full Stack Developer",
     department: "Technology",
     location: "Ambernath, Mumbai",
     type: "Full-time",
     experience: "1 – 3 years",
     description:
-      "Build and maintain fast, accessible marketing websites with Next.js, Tailwind and headless CMS integrations for our clients.",
+      "Build and maintain fast, accessible marketing websites with javascript environment and headless CMS integrations for our clients.",
     responsibilities: [
       "Build marketing sites in Next.js and Tailwind that score well on Core Web Vitals.",
       "Wire up headless CMS content models so the team can publish without a developer.",
       "Handle responsive layout, accessibility, and the small details that make a site feel finished.",
     ],
   },
-  {
-    id: "performance-marketing-intern",
-    title: "Performance Marketing Intern",
-    department: "Digital Marketing",
-    location: "Ambernath, Mumbai",
-    type: "Internship",
-    experience: "Freshers welcome",
-    description:
-      "Learn Meta and Google Ads hands-on: assist with campaign setup, monitoring and reporting under senior mentors. Paid, full-time internship.",
-    responsibilities: [
-      "Set up and monitor Meta and Google campaigns alongside a senior strategist.",
-      "Pull weekly reports on spend, CTR and ROAS, and flag what is drifting.",
-      "Learn the account structure, tracking and creative testing that make paid media work.",
-    ],
-  },
+  
+
 ];
 
 export type Benefit = {

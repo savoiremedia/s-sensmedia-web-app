@@ -1,6 +1,6 @@
 
 export const CONSULTATION_CALENDLY_URL =
-  "https://calendly.com/s-sensemedia/30min";
+  "https://calendly.com/tools-ssense/30min";
 
 export const CONSULTANT_PORTRAIT = {
   src: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=75",
