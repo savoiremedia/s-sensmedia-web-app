@@ -6,7 +6,6 @@ import LeadForm from "@/components/LeadForm";
 
 const STORAGE_KEY = "sensmedia:visit-popup:dismissed";
 
-
 export default function VisitPopup() {
   const [open, setOpen] = useState(false);
 
@@ -47,21 +46,23 @@ export default function VisitPopup() {
         onClick={handleClose}
       />
       <div className="absolute inset-0 z-10 flex items-center justify-center p-6 md:p-12 ">
-        <div className="relative bg-[#FFF4DE] border-2 border-[#132B3F] rounded-2xl p-6 md:p-10 max-w-xl w-auto shadow-2xl text-[#132B3F] ">
-          <button
-            type="button"
-            onClick={handleClose}
-            aria-label="Close popup"
-            className="absolute top-4 cursor-pointer right-4 text-[#132B3F]/50 hover:text-[#132B3F] transition-colors"
-          >
-            <X aria-hidden="true" className="size-5" />
-            <span className="sr-only">Close</span>
-          </button>
-          <h3 className="text-xl font-black tracking-tight ">
-            Let&rsquo;s start your project
-          </h3>
+        <div className="relative   bg-[#FFF4DE] border-2 border-[#132B3F] rounded-2xl p-6 md:p-10 max-w-xl w-auto shadow-2xl text-[#132B3F] ">
+          <div className="max-h-[500px] overflow-y-scroll">
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close popup"
+              className="absolute top-4 cursor-pointer right-4 text-[#132B3F]/50 hover:text-[#132B3F] transition-colors"
+            >
+              <X aria-hidden="true" className="size-5" />
+              <span className="sr-only">Close</span>
+            </button>
+            <h3 className="text-xl font-black tracking-tight ">
+              Let&rsquo;s start your project
+            </h3>
 
-          <LeadForm source="visit-popup" />
+            <LeadForm source="visit-popup" />
+          </div>
         </div>
       </div>
     </div>
