@@ -19,7 +19,6 @@ import NextCaseStudy from "../_components/NextCaseStudy";
 
 type Params = Promise<{ slug: string }>;
 
-/** One template renders every project in PROJECTS. */
 export async function generateStaticParams() {
   return getProjects().map(({ slug }) => ({ slug }));
 }
@@ -87,6 +86,7 @@ async function CaseStudyContent({ params }: { params: Params }) {
         client={project.client}
         year={project.year}
         images={bentoImages(project)}
+        hoverScroll={project.service === "social-media-marketing"}
       />
 
       <CaseStudyStats stats={project.stats} />

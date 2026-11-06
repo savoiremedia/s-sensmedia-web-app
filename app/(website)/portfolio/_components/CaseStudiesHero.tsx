@@ -1,6 +1,3 @@
-import Reveal from "@/components/Reveal";
-import ScrollShape from "@/components/ScrollShape";
-import { cn } from "@/lib/utils";
 import {
   DoodleLayer,
   Halftone,
@@ -9,6 +6,9 @@ import {
   Sparkle,
   Squiggle,
 } from "@/app/(website)/_components/Doodles";
+import Reveal from "@/components/Reveal";
+import ScrollShape from "@/components/ScrollShape";
+import { cn } from "@/lib/utils";
 
 function CircleTextBadge({
   id,
@@ -65,11 +65,7 @@ function CircleTextBadge({
   );
 }
 
-export default function CaseStudiesHero({
-  total = 14,
-}: {
-  total?: number;
-}) {
+export default function CaseStudiesHero({ total = 14 }: { total?: number }) {
   return (
     <header className="relative overflow-hidden rounded-3xl bg-[#132B3F] px-6 py-14 shadow-2xl md:px-10 md:py-20">
       <div
@@ -132,21 +128,18 @@ export default function CaseStudiesHero({
           <div className="mt-6 grid gap-8 md:grid-cols-[1.25fr_1fr] md:items-end md:gap-12">
             <h1 className="text-[clamp(2.4rem,5.5vw,4.5rem)] leading-[1.04] font-black tracking-tight text-[#FFF4DE]">
               What we changed, and what moved.
-
-
             </h1>
 
             <p className="max-w-xl leading-relaxed text-[#FFF4DE]/75">
-              The written record — what the client walked in with, what we tore down
-              and rebuilt, and the verified numbers that followed. Fourteen deep dives
-              across search, social, brand and engineering.
+              Looking for a digital marketing company near me in Ambernath,
+              Mumbai? This is the written record — what each client walked in
+              with, what we tore down and rebuilt, and the verified numbers that
+              followed. {total} deep dives across search, social, brand and
+              engineering.
             </p>
           </div>
 
-          <Squiggle
-            aria-hidden="true"
-            className="mt-6 w-44 text-[#FFD84D]"
-          />
+          <Squiggle aria-hidden="true" className="mt-6 w-44 text-[#FFD84D]" />
         </div>
       </Reveal>
 

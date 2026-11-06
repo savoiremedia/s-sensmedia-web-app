@@ -6,9 +6,17 @@ import CaseStudiesHero from "./_components/CaseStudiesHero";
 import WorkCaseStudiesList from "./_components/WorkCaseStudiesList";
 
 export const metadata: Metadata = {
-  title: "Case Studies - S-Sense Media",
+  title:
+    "Digital Marketing Company Near Me | Portfolio & Case Studies — S-Sense Media, Ambernath",
   description:
-    "The written record - challenge, approach and verified results for 14 projects across search, social, creative and engineering builds.",
+    "Looking for a digital marketing company near me in Ambernath, Mumbai? S-Sense Media is the best company in Ambernath — explore verified case studies across search, social, brand and web development.",
+  keywords: [
+    "digital marketing company near me",
+    "digital marketing company in Ambernath",
+    "best digital marketing company near me",
+    "best company in Ambernath",
+    "digital marketing agency Ambernath",
+  ],
 };
 
 export default function CaseStudies() {
@@ -18,7 +26,6 @@ export default function CaseStudies() {
     <div className="pb-14 md:px-10 md:pb-20">
       <CaseStudiesHero total={projects.length} />
 
-    
       <section aria-label="Case Study Archive Deck">
         <Reveal delay={0.08}>
           <WorkCaseStudiesList projects={projects} />
@@ -27,7 +34,7 @@ export default function CaseStudies() {
 
       <CtaBand
         heading="Have a project that needs numbers like these?"
-        description="Every case study above started with a brief, an audit, or a frank conversation about what wasn't scaling. Let's see what we can move together."
+        description="Every case study above started with a brief, an audit, or a frank conversation about what wasn't scaling. If you're searching for a digital marketing company near me, let's see what we can move together — the first conversation is free."
         primary={{ label: "Start your project", href: "/contact-us" }}
         secondary={{ label: "Explore services", href: "/services" }}
       />

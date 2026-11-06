@@ -8,16 +8,12 @@ export type Project = {
   title: string;
   client: string;
   website?: string;
-  /**
-   * When true, "Visit website" points at our portfolio hub
-   * (portfolio.s-sensemedia.com/our-portfolio) instead of the client site.
-   */
+
   websiteViaHub?: boolean;
   service: string;
   year: string;
   excerpt: string;
   cover: { src: string; alt: string };
-  /** Optional extra bento images (1–4 total incl. cover, max 4). */
   gallery?: { src: string; alt: string }[];
   stats: { value: string; label: string }[];
   body: CaseStudyBlock[];
@@ -92,7 +88,6 @@ export const PORTFOLIO_SERVICES: PortfolioService[] = [
   },
 ];
 
-/** Normalise a project's bento images to an array of 1-4. */
 export function bentoImages(project: Project) {
   const all = [project.cover, ...(project.gallery ?? [])];
   const list = all.slice(0, 4);
@@ -109,7 +104,6 @@ export const PROJECTS: Project[] = [
     slug: "sapana-design-website",
     title: "Sapana Design Studio — a portfolio that sells the craft",
     client: "Sapana Design Studio",
-    // Display-only reference; "Visit website" points at our portfolio hub.
     website: "https://www.sapnasdesignstudio.com/",
     websiteViaHub: true,
     service: "designing-development",
@@ -153,6 +147,57 @@ export const PROJECTS: Project[] = [
       {
         type: "paragraph",
         text: "Portfolio views tripled and the enquiry rate climbed by roughly two-thirds. The site now sells the craft the way the studio sells it in person — by showing, not telling.",
+      },
+    ],
+  },
+  {
+    slug: "drmahua-clinic",
+    title:
+      "Dr. Mahua's Aesthetic Clinic — a Delhi clinic where science meets artistry",
+    client: "Dr. Mahua's Aesthetic Clinic",
+    website: "https://www.drmahuaclinic.com/",
+    websiteViaHub: true,
+    service: "designing-development",
+    year: "2026",
+    excerpt:
+      "A Malviya Nagar aesthetic clinic needed a site that sells trust before the first consultation: 16+ years of credentials, 15+ treatment lines, and a book-an-appointment flow that turns browsers into patients.",
+    cover: {
+      src: "/assets/Portfolio/drmahuaclinic-1.png",
+      alt: "Dr. Mahua's Aesthetic Clinic homepage hero",
+    },
+    gallery: [
+      {
+        src: "/assets/Portfolio/drmahuaclinic-2.png",
+        alt: "Dr. Mahua's Aesthetic Clinic about section",
+      },
+      {
+        src: "/assets/Portfolio/drmahuaclinic-3.png",
+        alt: "Dr. Mahua's Aesthetic Clinic services",
+      },
+    ],
+    stats: [
+      { value: "16+", label: "years clinical experience" },
+      { value: "15+", label: "treatment lines" },
+    ],
+    body: [
+      { type: "heading", text: "The challenge" },
+      {
+        type: "paragraph",
+        text: "Aesthetic patients choose on credentials first: who is the doctor, what is she trained in, and how safe will I be? Dr. Mahua Chatterjee (MBBS, PGDCC, PGDHA, MSc Non-Surgical Facial Aesthetics, UK; ex-National Head – VLCC Aesthetic & Laser) needed a site that answered all of it before anyone picked up the phone.",
+      },
+      { type: "heading", text: "What we did" },
+      {
+        type: "list",
+        items: [
+          "Built the hero around 'Look as Young as You Feel — Science Meets Art in Aesthetics' with a Book Appointment on Call CTA (+91 98702 06715)",
+          "Structured the full treatment menu: skin & hair care, brightening & pigmentation, meso, resurfacers, clarity lasers, anti-wrinkle, radio frequency, skin boosters, dermal fillers, thread lift, vampire face lift, PRP, meso hair and laser hair reduction",
+          "Front-loaded the proof: 16+ years, UK MSc, ex-VLCC national head, speaker at national & international conferences, trusted by celebrities and corporates",
+        ],
+      },
+      { type: "heading", text: "What changed" },
+      {
+        type: "paragraph",
+        text: "The clinic now sells its own credibility on the homepage — 'Where science meets artistry in every touch' — with a Malviya Nagar, New Delhi address, two contact emails and a single call-to-book path for every treatment.",
       },
     ],
   },
@@ -685,7 +730,6 @@ export const PROJECTS: Project[] = [
   //     },
   //   ],
   // },
- 
 
   // {
   //   slug: "saffron-and-sage-video",

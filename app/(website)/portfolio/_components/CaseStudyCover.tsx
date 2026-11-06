@@ -10,8 +10,9 @@ type CaseStudyCoverProps = {
   alt: string;
   client: string;
   year: string;
-  /** Extra case-study images — when present, all images render as a bento layout. */
   images?: { src: string; alt: string }[];
+ 
+  hoverScroll?: boolean;
 };
 
 export default function CaseStudyCover({
@@ -20,6 +21,7 @@ export default function CaseStudyCover({
   client,
   year,
   images,
+  hoverScroll = false,
 }: CaseStudyCoverProps) {
   const all = images && images.length > 0 ? images : [{ src, alt }];
   const isTwo = all.length === 2;
@@ -42,7 +44,7 @@ export default function CaseStudyCover({
               <div
                 key={`${img.src}-${i}`}
                 className={cn(
-                  "relative overflow-hidden rounded-xl",
+                  "group/scroll relative overflow-hidden rounded-xl",
                   isTwo
                     ? i === 0
                       ? "aspect-16/9 sm:aspect-video md:aspect-[21/9]"
@@ -50,17 +52,32 @@ export default function CaseStudyCover({
                     : "min-h-[180px] sm:min-h-[220px]",
                 )}
               >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  priority={i === 0}
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="object-cover"
-                />
+                {hoverScroll ? (
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    width={1200}
+                    height={1800}
+                    priority={i === 0}
+                    sizes="(min-width: 1024px) 80vw, 100vw"
+                    className="absolute inset-x-0 top-0 h-[180%] w-full object-cover object-top transition-transform duration-[4000ms] ease-in-out group-hover/scroll:-translate-y-[44.44%] group-focus-within/scroll:-translate-y-[44.44%] motion-reduce:transition-none motion-reduce:group-hover/scroll:translate-y-0"
+                  />
+                ) : (
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    priority={i === 0}
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    className="object-cover object-top"
+                  />
+                )}
                 <div
                   aria-hidden="true"
-                  className="hero-dots hero-dots--light absolute inset-0 opacity-20"
+                  className={cn(
+                    "hero-dots hero-dots--light absolute inset-0 opacity-20",
+                    hoverScroll && "pointer-events-none",
+                  )}
                 />
               </div>
             ))}
