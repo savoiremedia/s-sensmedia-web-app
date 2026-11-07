@@ -37,6 +37,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <link rel="preload" href="/logo.avif" as="image" />
+      <head>
+        {/* Console added */}
+        <meta
+          name="google-site-verification"
+          content="RngeeI9_Irz747PWmYeVwYREiDBRjvzqXwTILCG6nM8"
+        />
+      </head>
       <body
         suppressHydrationWarning
         className="min-h-full 2xl:max-w-[1800px] mx-auto flex flex-col"
