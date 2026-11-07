@@ -47,7 +47,7 @@ export default function VisitPopup() {
       />
       <div className="absolute inset-0 z-10 flex items-center justify-center p-6 md:p-12 ">
         <div className="relative   bg-[#FFF4DE] border-2 border-[#132B3F] rounded-2xl p-6 md:p-10 max-w-xl w-auto shadow-2xl text-[#132B3F] ">
-          <div className="max-h-[500px] overflow-y-scroll">
+          <div className="max-h-[500px] overflow-y-scroll px-2">
             <button
               type="button"
               onClick={handleClose}
