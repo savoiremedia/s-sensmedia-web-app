@@ -75,6 +75,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  // Console added
   verification: {
     google: "RngeeI9_Irz747PWmYeVwYREiDBRjvzqXwTILCG6nM8",
   },
@@ -119,8 +120,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 `,
           }}
         />
-        {/* Console added */}
+        {/* Clarity added */}
+        <script
+          type="text/javascript"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: GTM bootstrap is a static trusted string with no user input.
+          dangerouslySetInnerHTML={{
+            __html: `
+        (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "z9wz3mln1w");
+          `,
+          }}
+        ></script>
       </head>
+
       <body
         suppressHydrationWarning
         className="min-h-full 2xl:max-w-[1800px] mx-auto flex flex-col"
