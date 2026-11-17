@@ -62,14 +62,14 @@ export default function ContactFaq() {
               >
                 Answers inside
               </p>
-              <p className="mt-6 max-w-[38ch] leading-relaxed text-muted-foreground">
+              <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">
                 Can&rsquo;t find yours here -{" "}
-                <Link
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="rounded-sm text-foreground underline underline-offset-4 transition-colors hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                <span
+                 
+                  className="rounded-sm  underline underline-offset-4 transition-colors text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
                 >
                   mail us
-                </Link>{" "}
+                </span>{" "}
                 and we&rsquo;ll answer directly.
               </p>
             </ScrollStaggerItem>

@@ -181,12 +181,12 @@ export default function LeadForm({ source }: { source: LeadSource }) {
         </p>
         <p className="mt-4 text-xs text-[#132B3F]/50">
           In a hurry? Email us directly at{" "}
-          <Link
-            href={`mailto:${CONTACT_EMAIL}`}
+          <span
+           
             className="underline underline-offset-4 hover:text-[#132B3F]"
           >
             {CONTACT_EMAIL}
-          </Link>
+          </span>
           .
         </p>
         <Button

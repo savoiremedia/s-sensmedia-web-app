@@ -34,12 +34,12 @@ export default function ContactForm() {
 
         <p className="mt-6 text-xs text-[#132B3F]/50">
           In a hurry? Email us directly at{" "}
-          <Link
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="underline underline-offset-4 hover:text-[#132B3F]"
+          <span
+          
+            className="underline underline-offset-4 text-[#132B3F]"
           >
             {CONTACT_EMAIL}
-          </Link>
+          </span>
           .
         </p>
       </div>

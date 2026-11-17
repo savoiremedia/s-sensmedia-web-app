@@ -107,9 +107,9 @@ export default function ContactSection() {
       label: "Email",
       icon: Mail,
       children: (
-        <Link href={`mailto:${CONTACT_EMAIL}`} className={linkClassName}>
+        <span  className={linkClassName}>
           {CONTACT_EMAIL}
-        </Link>
+        </span>
       ),
     },
     {

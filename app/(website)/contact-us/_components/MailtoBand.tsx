@@ -48,8 +48,8 @@ export default function MailtoBand() {
           <p className="text-center  font-bold tracking-[0.22em] text-[#132B3F]/60 uppercase">
             Faster than a form
           </p>
-          <Link
-            href={`mailto:${CONTACT_EMAIL}`}
+          <span
+          
             className="mt-6 block text-center text-[clamp(1.9rem,6.5vw,5.75rem)] leading-tight font-black tracking-tight break-words text-[#132B3F] transition-colors hover:text-[#FF8A5C] focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none"
           >
             <span className="relative mt-3 flex justify-center" aria-hidden="true">
@@ -59,7 +59,7 @@ export default function MailtoBand() {
             <span className="relative mt-4 flex justify-center" aria-hidden="true">
               <Squiggle className="w-36 text-[#FF8A5C] md:w-56" />
             </span>
-          </Link>
+          </span>
         </ScrollStaggerItem>
 
         <ScrollStaggerItem className="mt-8 flex justify-center">

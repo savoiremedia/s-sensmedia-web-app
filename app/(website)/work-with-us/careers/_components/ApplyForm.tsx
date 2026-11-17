@@ -165,12 +165,12 @@ export default function ApplyForm({
               </p>
               <p className="mt-4 text-xs text-[#132B3F]/50">
                 In a hurry? Email your resume directly to{" "}
-                <Link
-                  href={`mailto:${CAREERS_EMAIL}`}
-                  className="rounded-sm underline underline-offset-4 hover:text-[#132B3F]"
+                <span
+                 
+                  className="rounded-sm underline underline-offset-4 text-[#132B3F]"
                 >
                   {CAREERS_EMAIL}
-                </Link>
+                </span>
                 .
               </p>
               <button
@@ -244,12 +244,12 @@ export default function ApplyForm({
 
           <p className="mt-5 text-xs leading-relaxed text-[#132B3F]/55">
             Prefer email? Send everything to{" "}
-            <Link
-              href={`mailto:${CAREERS_EMAIL}`}
-              className="rounded-sm underline underline-offset-4 transition-colors hover:text-[#132B3F]"
+            <span
+              
+              className="rounded-sm underline underline-offset-4 transition-colors text-[#132B3F]"
             >
               {CAREERS_EMAIL}
-            </Link>
+            </span>
             .
           </p>
         </Reveal>

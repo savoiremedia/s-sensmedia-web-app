@@ -114,7 +114,7 @@ export const SOCIALS = [
   },
   {
     name: "Mail",
-    href: "mailto:info@s-sensemedia.com",
+    href: "#",
     icon: BiLogoGmail,
   },
   {
