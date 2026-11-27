@@ -1,13 +1,10 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-} from "framer-motion";
-import { cn } from "@/lib/utils";
+import { motion, useReducedMotion } from "framer-motion";
 import ParallaxImage from "@/components/ParallaxImage";
-import WorksheetHead from "./WorksheetHead";
 import { WHY_CHOOSE } from "@/lib/constant/search-engine-marketing";
+import { cn } from "@/lib/utils";
+import WorksheetHead from "./WorksheetHead";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -20,7 +17,6 @@ export default function WhyChoose() {
       aria-label="Why choose S-Sense Media"
     >
       <WorksheetHead
-      
         title="How we work, and what you can expect once a campaign is live"
         tone="cream"
       />
@@ -74,7 +70,6 @@ export default function WhyChoose() {
                   : "md:col-start-8 md:pl-4",
               )}
             >
-             
               <h3 className="mt-3 max-w-[28ch] text-[clamp(1.5rem,2.2vw,4rem)] leading-tight font-black tracking-tight text-[#132B3F]">
                 {title}
               </h3>

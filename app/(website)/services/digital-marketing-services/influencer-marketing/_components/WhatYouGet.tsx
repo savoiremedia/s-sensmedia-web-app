@@ -55,7 +55,6 @@ export default function WhatYouGet() {
       <ScrollStagger className="relative">
         <ScrollStaggerItem y={20}>
           <div className="flex flex-wrap items-center gap-3">
-           
             <span className="text-sm font-semibold text-muted-foreground md:text-[#FFF4DE]/60">
               campaign-report · v4
             </span>
@@ -146,7 +145,8 @@ export default function WhatYouGet() {
                     "rounded-full bg-[#132B3F] text-[#FFF4DE] hover:bg-[#FF8A5C] hover:text-white",
                   )}
                 >
-                  Get your report <SwooshArrow className="size-4 -rotate-45 text-[#FFF4DE] transition-colors group-hover:text-white" />
+                  Get your report{" "}
+                  <SwooshArrow className="size-4 -rotate-45 text-[#FFF4DE] transition-colors group-hover:text-white" />
                 </Link>
               </div>
             </div>

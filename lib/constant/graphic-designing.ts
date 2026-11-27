@@ -1,4 +1,3 @@
-
 export const FORMATS: string[] = [
   "Logos",
   "Brochures",

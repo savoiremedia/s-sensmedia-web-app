@@ -7,7 +7,6 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { DoodleLayer, Sparkle } from "../../_components/Doodles";
 
-
 export default function StoryCta() {
   return (
     <section
@@ -76,14 +75,20 @@ export default function StoryCta() {
         <Reveal y={24} className="absolute top-24 left-[8%] hidden lg:block">
           <span
             className={
-              "inline-block rotate-6 rounded-2xl bg-[#FFD84D] px-5 py-2 text-sm font-black tracking-widest text-[#132B3F] uppercase shadow-lg transition-transform duration-300 ease-out motion-safe:hover:rotate-0"}
+              "inline-block rotate-6 rounded-2xl bg-[#FFD84D] px-5 py-2 text-sm font-black tracking-widest text-[#132B3F] uppercase shadow-lg transition-transform duration-300 ease-out motion-safe:hover:rotate-0"
+            }
           >
             30-min call
           </span>
         </Reveal>
-        <Reveal y={24} className="absolute right-[6%] bottom-20 hidden lg:block">
+        <Reveal
+          y={24}
+          className="absolute right-[6%] bottom-20 hidden lg:block"
+        >
           <span
-            className={"inline-block -rotate-6 rounded-2xl bg-[#FF8A5C] px-5 py-2 text-sm font-black tracking-widest text-white uppercase shadow-lg transition-transform duration-300 ease-out motion-safe:hover:rotate-0"}
+            className={
+              "inline-block -rotate-6 rounded-2xl bg-[#FF8A5C] px-5 py-2 text-sm font-black tracking-widest text-white uppercase shadow-lg transition-transform duration-300 ease-out motion-safe:hover:rotate-0"
+            }
           >
             No pitch deck
           </span>

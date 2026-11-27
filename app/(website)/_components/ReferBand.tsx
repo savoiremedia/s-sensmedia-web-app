@@ -5,8 +5,8 @@ import RollingText from "@/components/RollingText";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { COMMISSION_LABEL, REFERRAL_STEPS } from "@/lib/constant/refer";
-import { DoodleLayer, Halftone, Sparkle } from "./Doodles";
 import CountUp from "./CountUp";
+import { DoodleLayer, Halftone, Sparkle } from "./Doodles";
 
 export default function ReferBand() {
   return (

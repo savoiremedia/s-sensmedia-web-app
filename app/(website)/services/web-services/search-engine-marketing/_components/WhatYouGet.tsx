@@ -6,8 +6,8 @@ import {
   PlusGrid,
   Squiggle,
 } from "@/app/(website)/_components/Doodles";
-import WorksheetHead from "./WorksheetHead";
 import { SEM_DELIVERABLES } from "@/lib/constant/search-engine-marketing";
+import WorksheetHead from "./WorksheetHead";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -25,7 +25,9 @@ export default function WhatYouGet() {
 
       <WorksheetHead tone="paper" title="" />
       <h2
-        className={"max-w-xl text-[clamp(2.1rem,4.6vw,3.6rem)] font-black leading-[1.02] tracking-tight text-balance text-[#0E2231]" }
+        className={
+          "max-w-xl text-[clamp(2.1rem,4.6vw,3.6rem)] font-black leading-[1.02] tracking-tight text-balance text-[#0E2231]"
+        }
       >
         What you get with S-Sense Media
       </h2>
@@ -39,7 +41,6 @@ export default function WhatYouGet() {
             transition={{ duration: 0.7, ease: EASE }}
           >
             <div className="border-t-2 border-[#132B3F] pt-5">
-             
               <p className="mt-4 max-w-[34ch] text-[1.0625rem] leading-relaxed text-muted-foreground">
                 Five things, done properly, instead of twelve done once. Nothing
                 here is a one-off - each one is revisited every week the
@@ -50,7 +51,7 @@ export default function WhatYouGet() {
                 className="mt-7 w-32 text-[#FF8A5C]"
               />
               <p className="mt-7 font-mono uppercase text-[0.7rem] font-semibold text-[#132B3F]/65 ">
-               renewed weekly
+                renewed weekly
               </p>
             </div>
           </motion.div>
@@ -75,7 +76,7 @@ export default function WhatYouGet() {
                   aria-hidden="true"
                   className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[#FF8A5C] transition-transform duration-500 ease-out motion-safe:group-hover:scale-x-100 motion-reduce:transition-none"
                 />
-              
+
                 <div>
                   <h3 className="max-w-lg text-[clamp(1.25rem,1.9vw,1.6rem)] leading-tight font-bold tracking-tight text-[#132B3F]">
                     {title}

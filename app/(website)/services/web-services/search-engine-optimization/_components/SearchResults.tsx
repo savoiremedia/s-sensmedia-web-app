@@ -1,22 +1,16 @@
 "use client";
 
-import Image from "next/image";
-import {
-  motion,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Search } from "lucide-react";
-import {
-  DoodleLayer,
-  Halftone,
-} from "@/app/(website)/_components/Doodles";
-import LedgerHead from "./LedgerHead";
+import Image from "next/image";
+import { DoodleLayer, Halftone } from "@/app/(website)/_components/Doodles";
 import {
   SEO_QUERY,
   SEO_RESULT_IMAGE,
   SERP_ROWS,
 } from "@/lib/constant/search-engine-optimization";
 import { cn } from "@/lib/utils";
+import LedgerHead from "./LedgerHead";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -33,7 +27,6 @@ export default function SearchResults() {
       </DoodleLayer>
 
       <LedgerHead
-      
         title="The result nobody has to know is bought"
         support="People scroll past the sponsored slots. They trust the first result that actually answers the question. Earning that position is slower than renting it - and a great deal cheaper over time."
       />
@@ -120,9 +113,7 @@ export default function SearchResults() {
                           {isClient ? (
                             <motion.span
                               aria-hidden="true"
-                              initial={
-                                reduced ? { scaleX: 1 } : { scaleX: 0 }
-                              }
+                              initial={reduced ? { scaleX: 1 } : { scaleX: 0 }}
                               whileInView={{ scaleX: 1 }}
                               viewport={{ once: true }}
                               transition={

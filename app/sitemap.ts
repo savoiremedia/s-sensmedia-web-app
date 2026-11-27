@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
-import { getBlogPosts } from "@/lib/constant/blogs";
+import { getPublicBlogData } from "@/lib/blogs/public";
 
 const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.s-sensemedia.com";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     "/",
     "/our-story",
@@ -29,11 +29,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({
-    url: `${baseUrl}${route.replace(/&/g, "&amp;")}`,
+    url: `${baseUrl}${route.replace(/&/g, "&")}`,
   }));
 
-  const blogEntries: MetadataRoute.Sitemap = getBlogPosts().map((post) => ({
-    url: `${baseUrl}/blogs/${post.slug.replace(/&/g, "&amp;")}`,
+  // Published posts come from Postgres, so newly published articles appear in
+  // the sitemap without a redeploy.
+  const { posts } = await getPublicBlogData();
+  const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${baseUrl}/blogs/${post.slug.replace(/&/g, "&")}`,
     lastModified: post.date,
   }));
 

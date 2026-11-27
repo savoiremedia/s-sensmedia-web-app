@@ -2,11 +2,11 @@
 
 import { useLenis } from "lenis/react";
 import { useState } from "react";
+import { Sparkle, Squiggle } from "@/app/(website)/_components/Doodles";
 import Reveal from "@/components/Reveal";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { type Job, OPEN_POSITIONS } from "@/lib/constant/careers";
-import { Squiggle, Sparkle } from "@/app/(website)/_components/Doodles";
 import ApplyForm from "./ApplyForm";
 import JobRow from "./JobRow";
 
@@ -76,17 +76,18 @@ export default function OpenPositions() {
                   Pick a line, we&rsquo;ll take it from there.
                 </span>
               </h2>
-              <Squiggle aria-hidden="true" className="mt-6 w-36 text-[#FF8A5C]" />
+              <Squiggle
+                aria-hidden="true"
+                className="mt-6 w-36 text-[#FF8A5C]"
+              />
             </Reveal>
 
             <Reveal delay={0.12} className="lg:col-span-5 lg:pt-3">
               <p className="max-w-sm leading-relaxed text-[#132B3F]/75">
                 {OPEN_POSITIONS.length} roles, one studio. Every seat owns real
-                client work from week one &mdash; with a senior next to you while
-                you find your feet.
+                client work from week one &mdash; with a senior next to you
+                while you find your feet.
               </p>
-
-            
             </Reveal>
           </div>
         </div>
@@ -94,8 +95,8 @@ export default function OpenPositions() {
         <div className="relative mx-auto mt-14 max-w-7xl">
           {OPEN_POSITIONS.length === 0 ? (
             <p className="border-y border-[#132B3F]/15 py-10 text-[#132B3F]/70">
-              No open roles right now &mdash; but you can still introduce yourself
-              below.
+              No open roles right now &mdash; but you can still introduce
+              yourself below.
             </p>
           ) : (
             <ScrollStagger gap={0.06}>
@@ -123,7 +124,10 @@ export default function OpenPositions() {
         </div>
       </section>
 
-      <ApplyForm selectedJob={selectedJob} onClear={() => setSelectedJob(null)} />
+      <ApplyForm
+        selectedJob={selectedJob}
+        onClear={() => setSelectedJob(null)}
+      />
     </>
   );
 }

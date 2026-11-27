@@ -1,11 +1,9 @@
-import Reveal from "@/components/Reveal";
 import FanTestimonials from "@/components/FanTestimonials";
+import Reveal from "@/components/Reveal";
 import ScrollShape from "@/components/ScrollShape";
 import { STORY_STATS, TESTIMONIALS } from "@/lib/constant/story";
 import { cn } from "@/lib/utils";
 import { DoodleLayer, PlusGrid, Sparkle } from "../../_components/Doodles";
-
-
 
 const INK = "text-[#132B3F]";
 
@@ -39,7 +37,6 @@ export default function Testimonials() {
 
         <Reveal y={20}>
           <div className="relative max-w-3xl">
-          
             <h2
               className={cn(
                 "mt-2 text-[clamp(2.5rem,7vw,5.25rem)] leading-[0.95] font-black tracking-tight uppercase",

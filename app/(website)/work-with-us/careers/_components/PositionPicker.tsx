@@ -1,7 +1,7 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import { OPEN_POSITIONS } from "@/lib/constant/careers";
+import { cn } from "@/lib/utils";
 
 export const OTHER_OPTION = "__other__";
 

@@ -11,7 +11,7 @@ type CaseStudyCoverProps = {
   client: string;
   year: string;
   images?: { src: string; alt: string }[];
- 
+
   hoverScroll?: boolean;
 };
 

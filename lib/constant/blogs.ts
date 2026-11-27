@@ -6,10 +6,10 @@ export type BlogBlock =
 export type BlogPost = {
   slug: string;
   title: string;
-  excerpt: string;
+  description: string;
   category: string;
   tags: string[];
-  
+
   date: string;
   readTime: string;
   cover: { src: string; alt: string };
@@ -20,7 +20,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "what-a-click-actually-costs",
     title: "What a click actually costs you",
-    excerpt:
+    description:
       "Cost per click is the number everyone quotes, and almost never the one that decides anything. Here's the maths we run before raising a bid.",
     category: "Search marketing",
     tags: ["google ads", "budget"],
@@ -60,7 +60,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "a-one-weekend-seo-audit",
     title: "A one-weekend SEO audit",
-    excerpt:
+    description:
       "You don't need a consultant to find the twenty things holding a site back. This is the checklist we run before we quote anyone.",
     category: "SEO",
     tags: ["seo", "audit", "content"],
@@ -98,7 +98,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "reels-that-sell",
     title: "Reels that sell without looking like an ad",
-    excerpt:
+    description:
       "The hook decides everything, and most brands spend it on their logo. What we've learned running short video for local businesses.",
     category: "Social media",
     tags: ["instagram", "reels", "content"],
@@ -136,7 +136,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "write-the-landing-page-first",
     title: "Write the landing page before the ad",
-    excerpt:
+    description:
       "Ads get easier the moment the page already exists. The order you work in matters more than most teams admit.",
     category: "Search marketing",
     tags: ["cro", "copy"],
@@ -168,7 +168,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "reporting-that-people-read",
     title: "Reporting that people actually read",
-    excerpt:
+    description:
       "Most monthly reports get one skim, then get closed forever. We restructured ours around three questions - here they are.",
     category: "Analytics",
     tags: ["reporting"],
@@ -204,7 +204,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "cut-channels-before-adding-more",
     title: "Why we usually cut channels before we add more",
-    excerpt:
+    description:
       "Growth rarely arrives with another platform. It usually arrives by moving budget out of the one that quietly isn't working.",
     category: "Analytics",
     tags: ["strategy", "budget"],
@@ -241,7 +241,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "alt-text-for-people-first",
     title: "Alt text is for people first, crawlers second",
-    excerpt:
+    description:
       "Good alt text describes the image for someone who can't see it. The search benefit is a side effect of doing that properly.",
     category: "SEO",
     tags: ["seo", "accessibility", "content"],
@@ -277,7 +277,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "consistent-brand-look-small-budget",
     title: "A consistent brand look on a small budget",
-    excerpt:
+    description:
       "You don't need a rebrand to look like one company. You need three decisions, and the discipline to keep making them.",
     category: "Creative & design",
     tags: ["branding", "design"],
@@ -313,7 +313,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "first-thousand-rupees-of-ad-spend",
     title: "Your first ₹1,000 of ad spend should buy learning",
-    excerpt:
+    description:
       "Early spend isn't meant to make money. It's meant to tell you which message, audience and offer survive contact with real people.",
     category: "Search marketing",
     tags: ["google ads", "budget", "strategy"],
@@ -349,7 +349,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "posting-daily-isnt-a-strategy",
     title: "Posting daily isn't a strategy",
-    excerpt:
+    description:
       "Consistency helps, but a calendar is not a plan. What we look at instead when a feed isn't producing anything.",
     category: "Social media",
     tags: ["instagram", "content"],

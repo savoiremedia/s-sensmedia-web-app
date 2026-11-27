@@ -1,10 +1,10 @@
 "use client";
 
 import { CheckCircle2 } from "lucide-react";
-import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import { Squiggle } from "@/app/(website)/_components/Doodles";
-import { cn } from "@/lib/utils";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import type { CaseStudyBlock } from "@/lib/constant/portfolio";
+import { cn } from "@/lib/utils";
 
 type CaseStudyBodyProps = {
   body: CaseStudyBlock[];

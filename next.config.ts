@@ -3,7 +3,6 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   images: {
-    // Stock photography used across the marketing pages.
     remotePatterns: [
       {
         protocol: "https",
@@ -15,6 +14,11 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
     agentFeedback: true,
+    serverActions: {
+      // Cover uploads are sent through Server Actions (multipart-ish body with
+      // the File) and are capped at 1 MB, so allow headroom well above that.
+      bodySizeLimit: 5 * 1024 * 1024,
+    },
   },
   cacheComponents: true,
   partialPrefetching: true,

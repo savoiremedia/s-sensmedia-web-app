@@ -1,15 +1,15 @@
 import { Phone } from "lucide-react";
 import Link from "next/link";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
-import { cn } from "@/lib/utils";
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_TEL } from "@/lib/constant/contact";
 import { SOCIALS } from "@/lib/constant";
-import { Squiggle, Sparkle } from "../../_components/Doodles";
-
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_TEL,
+} from "@/lib/constant/contact";
+import { cn } from "@/lib/utils";
+import { Sparkle, Squiggle } from "../../_components/Doodles";
 
 const SOCIAL_CARDS = [
   { card: "bg-primary", ink: "text-primary-foreground border-[#FFF4DE]/70" },
@@ -48,15 +48,18 @@ export default function MailtoBand() {
           <p className="text-center  font-bold tracking-[0.22em] text-[#132B3F]/60 uppercase">
             Faster than a form
           </p>
-          <span
-          
-            className="mt-6 block text-center text-[clamp(1.9rem,6.5vw,5.75rem)] leading-tight font-black tracking-tight break-words text-[#132B3F] transition-colors hover:text-[#FF8A5C] focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none"
-          >
-            <span className="relative mt-3 flex justify-center" aria-hidden="true">
+          <span className="mt-6 block text-center text-[clamp(1.9rem,6.5vw,5.75rem)] leading-tight font-black tracking-tight break-words text-[#132B3F] transition-colors hover:text-[#FF8A5C] focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none">
+            <span
+              className="relative mt-3 flex justify-center"
+              aria-hidden="true"
+            >
               <Squiggle className="w-52 text-[#FF8A5C] md:w-80" />
             </span>
             <span className="block">{CONTACT_EMAIL}</span>
-            <span className="relative mt-4 flex justify-center" aria-hidden="true">
+            <span
+              className="relative mt-4 flex justify-center"
+              aria-hidden="true"
+            >
               <Squiggle className="w-36 text-[#FF8A5C] md:w-56" />
             </span>
           </span>
@@ -69,7 +72,7 @@ export default function MailtoBand() {
           >
             <Phone aria-hidden="true" className="size-4" />
 
-            <span className="bg-primary w-full h-full rounded-full absolute left-0 -bottom-12 group-hover:bottom-0 -z-10 transition-all duration-300"/>
+            <span className="bg-primary w-full h-full rounded-full absolute left-0 -bottom-12 group-hover:bottom-0 -z-10 transition-all duration-300" />
             {CONTACT_PHONE}
           </Link>
         </ScrollStaggerItem>

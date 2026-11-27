@@ -1,12 +1,12 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Squiggle } from "@/app/(website)/_components/Doodles";
+import {
+  AUCTION_CELLS,
+  SEM_QUERY,
+} from "@/lib/constant/search-engine-marketing";
 import WorksheetHead from "./WorksheetHead";
-import { AUCTION_CELLS, SEM_QUERY } from "@/lib/constant/search-engine-marketing";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -18,11 +18,7 @@ export default function AuctionFormula() {
       className="relative overflow-hidden border-t bg-[#132B3F] px-1 py-20 md:px-10 md:py-24"
       aria-label="The auction formula"
     >
-      <WorksheetHead
-       
-        title="Every click is priced by a formula"
-        tone="navy"
-      />
+      <WorksheetHead title="Every click is priced by a formula" tone="navy" />
 
       <div className="relative mt-16 grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
         <div className="lg:col-span-5">
@@ -30,16 +26,15 @@ export default function AuctionFormula() {
             initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-            transition={reduced ? { duration: 0 } : { duration: 0.7, ease: EASE }}
+            transition={
+              reduced ? { duration: 0 } : { duration: 0.7, ease: EASE }
+            }
             className="max-w-[24ch] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-snug font-bold text-[#FFF4DE]"
           >
             You don&rsquo;t win the top slot by paying the most. You win it by
             paying enough, for an ad that&rsquo;s relevant enough.
           </motion.p>
-          <Squiggle
-            aria-hidden="true"
-            className="mt-6 w-36 text-[#FFD84D]"
-          />
+          <Squiggle aria-hidden="true" className="mt-6 w-36 text-[#FFD84D]" />
           <p className="mt-8 max-w-md leading-relaxed text-[#FFF4DE]/70">
             That&rsquo;s the half we write.
           </p>

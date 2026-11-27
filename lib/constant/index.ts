@@ -89,7 +89,8 @@ export const NAVBAR_MENU: NavbarItem[] = [
     ],
   },
   {
-    name: "Portfolio", link: "/portfolio"
+    name: "Portfolio",
+    link: "/portfolio",
   },
   { name: "Blogs", link: "/blogs" },
   { name: "Contact Us", link: "/contact-us" },

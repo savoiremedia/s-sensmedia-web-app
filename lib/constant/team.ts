@@ -37,9 +37,21 @@ export const FEATURED_LEADER: FeaturedLeader = {
     "Obsessed with work that is both beautiful and measurable",
   ],
   socials: [
-    { name: "LinkedIn", href: "https://www.linkedin.com/in/prathampandey142", icon: FiLinkedin },
-    { name: "Mail", href: "mailto:pratham@savoiremedia.com", icon: BiLogoGmail },
-    { name: "Instagram", href: "https://www.instagram.com/pandeypratham142", icon: FiInstagram },
+    {
+      name: "LinkedIn",
+      href: "https://www.linkedin.com/in/prathampandey142",
+      icon: FiLinkedin,
+    },
+    {
+      name: "Mail",
+      href: "mailto:pratham@savoiremedia.com",
+      icon: BiLogoGmail,
+    },
+    {
+      name: "Instagram",
+      href: "https://www.instagram.com/pandeypratham142",
+      icon: FiInstagram,
+    },
     { name: "Phone", href: "tel:+919588667449", icon: IoCall },
   ],
   initials: "PP",
@@ -47,19 +59,11 @@ export const FEATURED_LEADER: FeaturedLeader = {
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    name: "Mayuri Chadhury",
+    name: "Mayuri Chaudhury",
     role: "Digital Head",
     email: "mayuri@savoiremedia.com",
     initials: "MC",
     photo: "/assets/mayuri-chaudhary.png",
-    
-  },
-  {
-    name: "Gaurav Upadhyay",
-    role: "Full Stack Developer & Team Lead",
-    email: "gaurav@savoiremedia.com",
-    initials: "GU",
-    photo: "/assets/gaurav-upadhyay.png",
   },
   {
     name: "Sagar Shah",
@@ -69,7 +73,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     photo: "/assets/sagar-shah.png",
   },
   {
-    name: "Manshi Yadav",
+    name: "Mansi Yadav",
     role: "Performance Marketing",
     email: "manshi@savoiremedia.com",
     initials: "MY",
@@ -82,5 +86,11 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: "BK",
     photo: "/assets/bhargavkalan.png",
   },
-
+  {
+    name: "Tiya Tiwari",
+    role: "SEO Executive",
+    email: "tiya@savoiremedia.com",
+    initials: "TT",
+    photo: "/assets/tiyatiwari.png",
+  },
 ];

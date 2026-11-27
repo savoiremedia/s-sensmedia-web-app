@@ -79,7 +79,6 @@ export default function BuildSpec() {
       <ScrollReveal className="relative">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-          
             <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance text-[#132B3F]">
               What &ldquo;built properly&rdquo; actually means
             </h2>

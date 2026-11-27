@@ -50,7 +50,7 @@ export default function SelectedWork() {
         className="mt-14"
         eyebrow={lead.client}
         title={lead.title}
-        description={lead.excerpt}
+        description={lead.description}
         href={`/portfolio/${lead.slug}`}
         watermark="WORK"
         image={{ src: lead.cover.src, alt: lead.cover.alt }}
@@ -86,7 +86,7 @@ export default function SelectedWork() {
                 </Link>
               </h3>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                {project.excerpt}
+                {project.description}
               </p>
               <dl className="mt-4 flex gap-10 border-t border-border pt-4">
                 {project.stats.map((stat, index) => (

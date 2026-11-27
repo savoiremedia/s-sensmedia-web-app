@@ -106,11 +106,7 @@ export default function ContactSection() {
     {
       label: "Email",
       icon: Mail,
-      children: (
-        <span  className={linkClassName}>
-          {CONTACT_EMAIL}
-        </span>
-      ),
+      children: <span className={linkClassName}>{CONTACT_EMAIL}</span>,
     },
     {
       label: "Office Hours",
@@ -152,8 +148,6 @@ export default function ContactSection() {
         duration={20}
         reverse
       />
-
-
 
       <DoodleLayer>
         <PlusGrid className="absolute bottom-10 right-[8%] hidden size-14 text-[#132B3F]/10 lg:block" />

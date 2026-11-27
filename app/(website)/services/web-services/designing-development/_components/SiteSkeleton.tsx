@@ -7,7 +7,7 @@ import {
   useTransform,
   type Variants,
 } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import { type ReactNode, useRef } from "react";
 import {
   DoodleLayer,
   PlusGrid,
@@ -102,7 +102,10 @@ function Block({
         <span className="font-mono text-[9px] font-extrabold tracking-[0.16em] text-foreground/55 uppercase">
           {label}
         </span>
-        <span aria-hidden="true" className="hidden h-2.5 w-px bg-border sm:block" />
+        <span
+          aria-hidden="true"
+          className="hidden h-2.5 w-px bg-border sm:block"
+        />
         <span>{note}</span>
       </span>
       {children}
@@ -175,18 +178,14 @@ export default function SiteSkeleton() {
       <ScrollReveal className="relative">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-          
             <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
               Structure first. Everything else follows.
             </h2>
-            <Squiggle
-              aria-hidden="true"
-              className="mt-4 w-40 text-[#FF8A5C]"
-            />
+            <Squiggle aria-hidden="true" className="mt-4 w-40 text-[#FF8A5C]" />
           </div>
           <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
-            Before a single colour is chosen we settle what every page has to do -
-            for the visitor, and for the business behind the site.
+            Before a single colour is chosen we settle what every page has to do
+            - for the visitor, and for the business behind the site.
           </p>
         </div>
       </ScrollReveal>

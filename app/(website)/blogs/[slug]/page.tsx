@@ -1,19 +1,23 @@
+import DOMPurify from "isomorphic-dompurify";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import { cn } from "@/lib/utils";
+import { connection } from "next/server";
 import Reveal from "@/components/Reveal";
 import ScrollShape from "@/components/ScrollShape";
 import {
+  getPublicBlogData,
+  getPublicBlogPost,
+  getRelatedPublicPosts,
+} from "@/lib/blogs/public";
+import {
   formatBlogDate,
   getBlogPost,
-  getBlogPosts,
   getRelatedPosts,
   slugify,
 } from "@/lib/constant/blogs";
+import { cn } from "@/lib/utils";
 import {
   DoodleLayer,
   Halftone,
@@ -25,44 +29,16 @@ import { INK_STYLES } from "../_components/inks";
 
 type Params = Promise<{ slug: string }>;
 
+/**
+ * The slug lookup has to happen before the response starts, otherwise
+ * notFound() runs after the shell is sent and the page answers 200 instead of
+ * 404. That makes this segment a blocking route, which `instant = false`
+ * allows.
+ */
+export const instant = false;
+
 const headerBandClassName =
   "relative hero-dots overflow-hidden rounded-2xl bg-[#FFF4DE] px-6 pt-10 pb-40 md:px-10 md:pt-14";
-
-
-function BlogPostFallback() {
-  return (
-    <div
-      aria-hidden="true"
-      className="animate-pulse motion-reduce:animate-none"
-    >
-      <div className={headerBandClassName}>
-        <div className="mx-auto max-w-3xl">
-          <div className="h-9 w-40 rounded-full bg-[#132B3F]/10" />
-          <div className="mt-6 h-4 w-56 rounded-full bg-[#132B3F]/10" />
-          <div className="mt-4 h-12 w-3/4 rounded-full bg-[#132B3F]/10" />
-          <div className="mt-5 h-3 w-32 rounded-full bg-[#132B3F]/10" />
-          <div className="mt-4 space-y-3">
-            <div className="h-4 w-full max-w-[52ch] rounded-full bg-[#132B3F]/10" />
-            <div className="h-4 w-full max-w-[44ch] rounded-full bg-[#132B3F]/10" />
-          </div>
-        </div>
-      </div>
-      <div className="relative z-10 mx-auto -mt-24 aspect-video max-w-5xl rounded-[2rem] bg-muted" />
-      <div className="mx-auto mt-12 max-w-[65ch] space-y-4">
-        {[0, 1, 2, 3].map((row) => (
-          <div
-            key={row}
-            className="h-4 w-full rounded-full bg-muted"
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export async function generateStaticParams() {
-  return getBlogPosts().map(({ slug }) => ({ slug }));
-}
 
 export async function generateMetadata({
   params,
@@ -70,38 +46,141 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPost(slug);
+  await connection();
+
+  const post = await getPublicBlogPost(slug);
   if (!post) {
-    return { title: "Article not found - S-Sense Media" };
+    // Legacy constants still cover any post that has not been migrated yet.
+    const fallback = getBlogPost(slug);
+    if (!fallback) {
+      return { title: "Article not found - S-Sense Media" };
+    }
+    return {
+      title: `${fallback.title} - S-Sense Media`,
+      description: fallback.description,
+      openGraph: {
+        title: fallback.title,
+        description: fallback.description,
+        type: "article",
+        publishedTime: fallback.date,
+        images: [{ url: fallback.cover.src, alt: fallback.cover.alt }],
+      },
+    };
   }
+
   return {
     title: `${post.title} - S-Sense Media`,
-    description: post.excerpt,
+    description: post.description,
     openGraph: {
       title: post.title,
-      description: post.excerpt,
+      description: post.description,
       type: "article",
       publishedTime: post.date,
-      images: [{ url: post.cover.src, alt: post.cover.alt }],
+      images: post.cover.src
+        ? [{ url: post.cover.src, alt: post.cover.alt }]
+        : undefined,
     },
   };
 }
 
-export default function BlogPost({ params }: { params: Params }) {
-  return (
-    <Suspense fallback={<BlogPostFallback />}>
-      <ArticleContent params={params} />
-    </Suspense>
-  );
+export default async function BlogPost({ params }: { params: Params }) {
+  const { slug } = await params;
+  await connection();
+
+  // Resolve the post before rendering so a missing slug returns a real 404
+  // (throwing inside a streamed Suspense boundary would keep the 200 status).
+  const published = await getPublicBlogPost(slug);
+  const legacy = published ? undefined : getBlogPost(slug);
+  if (!published && !legacy) notFound();
+
+  if (published) {
+    const { posts } = await getPublicBlogData();
+    const related = getRelatedPublicPosts(published, posts, 3).map((item) => ({
+      ...item,
+      tags: item.tags.map((name, index) => ({
+        name,
+        slug: item.tagSlugs[index] ?? slugify(name),
+      })),
+    }));
+    const post: RenderPost = {
+      ...published,
+      tags: published.tags.map((name, index) => ({
+        name,
+        slug: published.tagSlugs[index] ?? slugify(name),
+      })),
+    };
+    return <Article post={post} related={related} />;
+  }
+
+  const fallback = legacy as NonNullable<typeof legacy>;
+  const related = getRelatedPosts(fallback, 3).map(legacyToRenderPost);
+  return <Article post={legacyToRenderPost(fallback)} related={related} />;
 }
 
-async function ArticleContent({ params }: { params: Params }) {
-  const { slug } = await params;
-  const post = getBlogPost(slug);
-  if (!post) notFound();
+/** Normalised shape so DB posts and legacy constant posts render identically. */
+type RenderPost = {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  readTime: string;
+  category: string;
+  categorySlug: string;
+  tags: { name: string; slug: string }[];
+  cover: { src: string; alt: string };
+  bodyHtml: string;
+};
 
-  const related = getRelatedPosts(post, 3);
+function legacyBodyToHtml(
+  body: {
+    type: string;
+    text?: string;
+    items?: string[];
+  }[],
+): string {
+  return body
+    .map((block) => {
+      if (block.type === "heading") return `<h2>${block.text ?? ""}</h2>`;
+      if (block.type === "list") {
+        return `<ul>${(block.items ?? []).map((item) => `<li>${item}</li>`).join("")}</ul>`;
+      }
+      return `<p>${block.text ?? ""}</p>`;
+    })
+    .join("\n");
+}
 
+function legacyToRenderPost(post: {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  tags: string[];
+  date: string;
+  readTime: string;
+  cover: { src: string; alt: string };
+  body: { type: string; text?: string; items?: string[] }[];
+}): RenderPost {
+  return {
+    slug: post.slug,
+    title: post.title,
+    description: post.description,
+    date: post.date,
+    readTime: post.readTime,
+    category: post.category,
+    categorySlug: slugify(post.category),
+    tags: post.tags.map((name) => ({ name, slug: slugify(name) })),
+    cover: post.cover,
+    bodyHtml: legacyBodyToHtml(post.body),
+  };
+}
+
+function Article({
+  post,
+  related,
+}: {
+  post: RenderPost;
+  related: RenderPost[];
+}) {
   return (
     <article className="pb-14 md:px-10 md:pb-20">
       <header className={headerBandClassName}>
@@ -143,7 +222,7 @@ async function ArticleContent({ params }: { params: Params }) {
               className="hidden h-1 w-1 rounded-full bg-[#132B3F]/30 sm:block"
             />
             <Link
-              href={`/blogs?category=${slugify(post.category)}`}
+              href={`/blogs?category=${post.categorySlug}`}
               className="inline-flex items-center rounded-full bg-primary px-3 py-1 text-[0.65rem] font-extrabold tracking-[0.14em] text-primary-foreground uppercase shadow-sm transition-colors hover:bg-[#FF8A5C]"
             >
               {post.category}
@@ -157,12 +236,9 @@ async function ArticleContent({ params }: { params: Params }) {
             <h1 className="mt-4 text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.06] font-black tracking-tight text-balance text-[#132B3F]">
               {post.title}
             </h1>
-            <Squiggle
-              aria-hidden="true"
-              className="mt-5 w-32 text-[#FF8A5C]"
-            />
+            <Squiggle aria-hidden="true" className="mt-5 w-32 text-[#FF8A5C]" />
             <p className="mt-4 max-w-[58ch] leading-relaxed text-[#132B3F]/75">
-              {post.excerpt}
+              {post.description}
             </p>
           </Reveal>
         </div>
@@ -178,54 +254,37 @@ async function ArticleContent({ params }: { params: Params }) {
               From the field
             </span>
             <div className="relative aspect-video overflow-hidden rounded-[1.6rem] bg-muted">
-              <Image
-                src={post.cover.src}
-                alt={post.cover.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 80vw, 100vw"
-                className="object-cover"
-              />
+              {post.cover.src ? (
+                /* biome-ignore lint/performance/noImgElement: covers can live on any host, so next/image's allow-list would reject them */
+                <img
+                  src={post.cover.src}
+                  alt={post.cover.alt}
+                  className="absolute inset-0 size-full object-cover"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 grid place-items-center text-5xl font-black text-[#132B3F]/25"
+                >
+                  {post.title.charAt(0).toUpperCase()}
+                </span>
+              )}
             </div>
           </div>
         </div>
       </Reveal>
 
       <div className="mx-auto mt-12 max-w-[65ch]">
-        {post.body.map((block) => {
-          const key =
-            block.type === "list" ? block.items.join(" ") : block.text;
-          if (block.type === "heading") {
-            return (
-              <h2
-                key={key}
-                className="mt-10 border-l-4 border-[#FF8A5C] pl-4 text-[clamp(1.25rem,2vw,1.55rem)] leading-tight font-bold tracking-tight text-[#132B3F] first:mt-0"
-              >
-                {block.text}
-              </h2>
-            );
-          }
-          if (block.type === "list") {
-            return (
-              <ul
-                key={key}
-                className="mt-5 list-disc space-y-2 pl-5 leading-relaxed text-foreground/80 marker:text-[#FF8A5C]"
-              >
-                {block.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            );
-          }
-          return (
-            <p
-              key={key}
-              className="mt-5 leading-relaxed text-foreground/80 first:mt-0"
-            >
-              {block.text}
-            </p>
-          );
-        })}
+        {/* Sanitised again on render — the body is editor-authored HTML. */}
+        <div
+          className="blog-body"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitised just above with DOMPurify
+          dangerouslySetInnerHTML={{
+            __html: DOMPurify.sanitize(post.bodyHtml, {
+              USE_PROFILES: { html: true },
+            }),
+          }}
+        />
 
         <div className="mt-12 border-t-2 border-dashed border-[#132B3F]/15 pt-8">
           <p className="text-[0.65rem] font-extrabold tracking-[0.2em] text-[#132B3F]/60 uppercase">
@@ -234,8 +293,8 @@ async function ArticleContent({ params }: { params: Params }) {
           <div className="mt-4 flex flex-wrap gap-2">
             {post.tags.map((tag, index) => (
               <Link
-                key={tag}
-                href={`/blogs?tag=${slugify(tag)}`}
+                key={tag.slug}
+                href={`/blogs?tag=${tag.slug}`}
                 className={cn(
                   "inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-bold shadow-md transition-transform hover:-translate-y-0.5",
                   INK_STYLES[index % INK_STYLES.length],
@@ -244,7 +303,7 @@ async function ArticleContent({ params }: { params: Params }) {
                     : "motion-safe:rotate-1",
                 )}
               >
-                {tag}
+                {tag.name}
               </Link>
             ))}
           </div>
@@ -259,10 +318,7 @@ async function ArticleContent({ params }: { params: Params }) {
         <div className="relative">
           <Reveal y={20}>
             <h2 className="flex items-center gap-3 text-[clamp(1.3rem,2.5vw,1.75rem)] leading-tight font-black tracking-tight text-[#132B3F]">
-              <Sparkle
-                aria-hidden="true"
-                className="size-5 text-[#FF8A5C]"
-              />
+              <Sparkle aria-hidden="true" className="size-5 text-[#FF8A5C]" />
               Keep reading
             </h2>
             <Squiggle aria-hidden="true" className="mt-3 w-28 text-[#FF8A5C]" />

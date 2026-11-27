@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import Reveal from "@/components/Reveal";
-import ScrollShape from "@/components/ScrollShape";
+import Link from "next/link";
 import {
   DoodleLayer,
   Halftone,
@@ -10,12 +8,14 @@ import {
   Sparkle,
   Squiggle,
 } from "@/app/(website)/_components/Doodles";
+import Reveal from "@/components/Reveal";
+import ScrollShape from "@/components/ScrollShape";
 import CaseStudySeal from "./CaseStudySeal";
 
 type CaseStudyHeroProps = {
   client: string;
   title: string;
-  excerpt: string;
+  description: string;
   year: string;
   serviceName?: string;
   serviceHref: string;
@@ -25,7 +25,7 @@ type CaseStudyHeroProps = {
 export default function CaseStudyHero({
   client,
   title,
-  excerpt,
+  description,
   year,
   serviceName,
   serviceHref,
@@ -101,7 +101,9 @@ export default function CaseStudyHero({
       <Reveal delay={0.1}>
         <div className="relative mt-8 grid gap-8 md:grid-cols-[1.35fr_1fr] md:items-end md:gap-12">
           <h1 className="text-[clamp(2.1rem,5vw,4rem)] leading-[1.04] font-black tracking-tight text-[#FFF4DE] text-balance">
-            <span aria-hidden="true">{title.split(" ").slice(0, -1).join(" ")} </span>
+            <span aria-hidden="true">
+              {title.split(" ").slice(0, -1).join(" ")}{" "}
+            </span>
             <span aria-hidden="true" className="inline-block">
               {title.split(" ").slice(-1)[0]}
               <Sparkle
@@ -111,7 +113,7 @@ export default function CaseStudyHero({
             </span>
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-[#FFF4DE]/75">
-            {excerpt}
+            {description}
           </p>
         </div>
       </Reveal>

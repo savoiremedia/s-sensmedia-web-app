@@ -1,4 +1,3 @@
-
 export const PARTNER_IMAGE = {
   src: "https://images.unsplash.com/photo-1609921141835-710b7fa6e438?auto=format&fit=crop&w=1200&q=75",
   alt: "A hand holding a phone showing earnings and performance charts",

@@ -12,7 +12,7 @@ export const BRAND_NAMES: string[] = [
   "Nirvana Gardens",
   "Savoire Media",
   "Brisvora",
-  "Gher Zoom"
+  "Gher Zoom",
 ];
 
 export type Reason = {

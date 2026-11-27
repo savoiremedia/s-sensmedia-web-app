@@ -1,11 +1,11 @@
+import ParallaxImage from "@/components/ParallaxImage";
 import Reveal from "@/components/Reveal";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
-import ParallaxImage from "@/components/ParallaxImage";
+import TypingText from "@/components/TypingText";
 import { FOUNDER_STORY } from "@/lib/constant/story";
 import { STORY_MEDIA } from "@/lib/media";
 import { DoodleLayer, Sparkle } from "../../_components/Doodles";
-import TypingText from "@/components/TypingText";
 
 export default function CeoStory() {
   const { initial, name, role, paragraphs } = FOUNDER_STORY;
@@ -60,11 +60,7 @@ export default function CeoStory() {
               From the founder
             </p>
             <blockquote className="mt-4 flex items-start gap-3 text-[clamp(1.3rem,2.6vw,1.6rem)] leading-tight font-black tracking-tight text-[#FF8A5C] uppercase">
-               
-              <TypingText  delay={0.012}>
-                {opening}
-              </TypingText>
-               
+              <TypingText delay={0.012}>{opening}</TypingText>
             </blockquote>
           </ScrollStaggerItem>
 

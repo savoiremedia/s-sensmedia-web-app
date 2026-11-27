@@ -1,21 +1,18 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   DoodleLayer,
   Halftone,
   PlusGrid,
   SketchArrow,
 } from "@/app/(website)/_components/Doodles";
-import WorksheetHead from "./WorksheetHead";
 import {
   NEGATIVE_KEYWORDS,
   TARGET_CONTROLS,
 } from "@/lib/constant/search-engine-marketing";
 import { cn } from "@/lib/utils";
+import WorksheetHead from "./WorksheetHead";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -37,13 +34,14 @@ export default function TargetingControls() {
         support="Spend follows intent, not volume. Most of the savings we find come from the searches we turn off, not the ones we add."
       />
 
-
       <div className="relative mt-14 grid gap-10 md:mt-16 lg:grid-cols-12 lg:items-start lg:gap-12">
         <motion.div
           initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-          transition={reduced ? { duration: 0 } : { duration: 0.75, ease: EASE }}
+          transition={
+            reduced ? { duration: 0 } : { duration: 0.75, ease: EASE }
+          }
           className="lg:col-span-8 lg:col-start-5"
         >
           <div className="relative rounded-xl border-2 border-[#132B3F]/15 bg-white shadow-[0_40px_90px_-55px_rgba(19,43,63,0.5)]">
@@ -78,7 +76,9 @@ export default function TargetingControls() {
               {TARGET_CONTROLS.map(({ label, options, active }, index) => (
                 <motion.div
                   key={label}
-                  initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  initial={
+                    reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+                  }
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                   transition={
@@ -147,7 +147,9 @@ export default function TargetingControls() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "0px 0px -10% 0px" }}
           transition={
-            reduced ? { duration: 0 } : { duration: 0.7, delay: 0.25, ease: EASE }
+            reduced
+              ? { duration: 0 }
+              : { duration: 0.7, delay: 0.25, ease: EASE }
           }
           className="relative lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:pr-2"
         >
@@ -158,7 +160,6 @@ export default function TargetingControls() {
 
           <div className="relative overflow-hidden rounded-xl bg-[#132B3F] p-6 shadow-[0_40px_80px_-45px_rgba(19,43,63,0.65)] md:p-7">
             <p className="flex uppercase items-center gap-2.5 font-mono text-[0.65rem] font-semibold  text-[#FFF4DE]/70 ">
-              
               the stop list &mdash; never billed
             </p>
             <p className="mt-3 text-[1.05rem] leading-relaxed text-[#FFF4DE]/70">

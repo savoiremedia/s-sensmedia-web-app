@@ -102,7 +102,7 @@ export default function CaseCard({
               </h3>
 
               <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[#132B3F]/70 lg:text-base">
-                {project.excerpt}
+                {project.description}
               </p>
 
               {challengeText && (

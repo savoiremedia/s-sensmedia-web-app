@@ -3,8 +3,8 @@
 import { Check, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { Sparkle, Squiggle } from "@/app/(website)/_components/Doodles";
 import { Button } from "@/components/ui/button";
-import { Squiggle, Sparkle } from "@/app/(website)/_components/Doodles";
 import {
   COMMISSION_LABEL,
   COMMISSION_RATE,

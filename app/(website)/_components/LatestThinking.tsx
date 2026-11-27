@@ -1,10 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import RollingText from "@/components/RollingText";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { formatBlogDate, getLatestPosts } from "@/lib/constant/blogs";
 import { DoodleLayer, Orbit, Sparkle } from "./Doodles";

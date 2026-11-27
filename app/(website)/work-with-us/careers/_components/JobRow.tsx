@@ -1,8 +1,8 @@
 "use client";
 
-import { useId } from "react";
 import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
-import { type Job } from "@/lib/constant/careers";
+import { useId } from "react";
+import type { Job } from "@/lib/constant/careers";
 import { cn } from "@/lib/utils";
 
 const DEPARTMENT_CHIP: Record<string, string> = {
@@ -73,7 +73,8 @@ export default function JobRow({
               <span
                 className={cn(
                   "inline-flex rounded-full px-3 py-1 text-[0.6rem] font-bold tracking-[0.14em] uppercase",
-                  DEPARTMENT_CHIP[job.department] ?? "bg-[#132B3F] text-[#FFF4DE]",
+                  DEPARTMENT_CHIP[job.department] ??
+                    "bg-[#132B3F] text-[#FFF4DE]",
                 )}
               >
                 {job.department}
@@ -150,7 +151,10 @@ export default function JobRow({
 
             <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
               {job.responsibilities.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#132B3F]/75">
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-[#132B3F]/75"
+                >
                   <Check
                     aria-hidden="true"
                     className="mt-0.5 size-4 shrink-0 text-[#FF8A5C]"

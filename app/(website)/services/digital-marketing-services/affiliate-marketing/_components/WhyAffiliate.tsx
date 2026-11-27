@@ -57,7 +57,9 @@ export default function WhyAffiliate() {
               key={title}
               y={24}
               className={
-                index % 2 === 0 ? "border-b border-border md:border-r md:border-border" : "border-b border-border"
+                index % 2 === 0
+                  ? "border-b border-border md:border-r md:border-border"
+                  : "border-b border-border"
               }
             >
               <article

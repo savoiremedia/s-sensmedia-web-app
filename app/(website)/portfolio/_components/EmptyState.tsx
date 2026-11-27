@@ -10,7 +10,9 @@ export default function EmptyState({ onReset }: EmptyStateProps) {
   return (
     <div className="rounded-3xl border border-dashed border-border bg-muted/20 p-12 text-center">
       <FolderOpen className="mx-auto size-12 text-muted-foreground/60" />
-      <p className="mt-4 text-lg font-bold">No case studies found in this category.</p>
+      <p className="mt-4 text-lg font-bold">
+        No case studies found in this category.
+      </p>
       <p className="mt-1 text-sm text-muted-foreground">
         Try selecting a different filter above to explore our work archive.
       </p>

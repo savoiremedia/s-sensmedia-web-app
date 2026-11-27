@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import CtaBand from "@/components/CtaBand";
 import CrossedRibbons from "@/components/CrossedRibbons";
-import CareersHero from "./_components/CareersHero";
+import CtaBand from "@/components/CtaBand";
 import Benefits from "./_components/Benefits";
+import CareersHero from "./_components/CareersHero";
 import MeetTeam from "./_components/MeetTeam";
 import OpenPositions from "./_components/OpenPositions";
 
@@ -37,7 +37,10 @@ export default function Careers() {
         heading="Know someone who’d be perfect?"
         description="Referrals are the best hires we make. Send a brand or a friend our way and earn 15% of their first project."
         primary={{ label: "Refer & earn", href: "/work-with-us/refer-&-earn" }}
-        secondary={{ label: "Meet the team", href: "/work-with-us/meet-the-team" }}
+        secondary={{
+          label: "Meet the team",
+          href: "/work-with-us/meet-the-team",
+        }}
       />
     </>
   );

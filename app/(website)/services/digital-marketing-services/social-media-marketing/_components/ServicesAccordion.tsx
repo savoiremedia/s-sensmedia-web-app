@@ -24,7 +24,6 @@ export default function ServicesAccordion() {
       <ScrollStagger className="relative">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-x-14">
           <ScrollStaggerItem y={20} className="lg:col-span-5">
-          
             <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
               Our additional services
             </h2>

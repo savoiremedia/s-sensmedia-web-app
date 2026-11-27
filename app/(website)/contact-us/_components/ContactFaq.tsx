@@ -1,8 +1,6 @@
+import { Plus } from "lucide-react";
 import Link from "next/link";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import {
   Accordion,
   AccordionContent,
@@ -13,8 +11,6 @@ import {
 import { CONTACT_EMAIL, FAQS } from "@/lib/constant/contact";
 import { cn } from "@/lib/utils";
 import { DoodleLayer, Sparkle } from "../../_components/Doodles";
-import { Plus } from "lucide-react";
-
 
 const PLUS_CHIP_STYLES = [
   "bg-primary text-primary-foreground",
@@ -64,10 +60,7 @@ export default function ContactFaq() {
               </p>
               <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">
                 Can&rsquo;t find yours here -{" "}
-                <span
-                 
-                  className="rounded-sm  underline underline-offset-4 transition-colors text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
-                >
+                <span className="rounded-sm  underline underline-offset-4 transition-colors text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
                   mail us
                 </span>{" "}
                 and we&rsquo;ll answer directly.
@@ -92,7 +85,7 @@ export default function ContactFaq() {
                           PLUS_CHIP_STYLES[index % PLUS_CHIP_STYLES.length],
                         )}
                       >
-                      <Plus size={20}/>
+                        <Plus size={20} />
                       </span>
                     </AccordionTrigger>
                   </AccordionHeader>

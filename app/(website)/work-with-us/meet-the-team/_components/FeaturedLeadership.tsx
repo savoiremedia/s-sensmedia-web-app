@@ -1,11 +1,15 @@
-"use client"
-import { CheckCheck } from "lucide-react";
-import Link from "next/link";
-import Image from "next/image";
+"use client";
 import { motion } from "framer-motion";
+import { CheckCheck } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  DoodleLayer,
+  Halftone,
+  Sparkle,
+} from "@/app/(website)/_components/Doodles";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
-import { DoodleLayer, Halftone, Sparkle } from "@/app/(website)/_components/Doodles";
 import { FEATURED_LEADER } from "@/lib/constant/team";
 
 export default function FeaturedLeadership() {

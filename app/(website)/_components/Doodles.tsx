@@ -3,7 +3,6 @@ import type { ReactNode, SVGProps } from "react";
 type DoodleProps = SVGProps<SVGSVGElement>;
 
 export function Sparkle({ className, ...props }: DoodleProps) {
-  
   const petals = [0, 72, 144, 216, 288];
 
   return (
@@ -113,7 +112,17 @@ export function Halftone({ className, ...props }: DoodleProps) {
 /** Shopping-cart doodle - two wheels + basket - for ecommerce pages */
 export function Cart({ className, ...props }: DoodleProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className} {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
       <circle cx="5.5" cy="17.5" r="2.5" />
       <circle cx="17.5" cy="17.5" r="2.5" />
       <path d="M3 6l2 2 2-2 2 4" />
@@ -125,10 +134,28 @@ export function Cart({ className, ...props }: DoodleProps) {
 /** Price-tag doodle - rotated tag shape for stickers */
 export function PriceTag({ className, ...props }: DoodleProps) {
   return (
-    <svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true" className={className} {...props}>
-      <rect x="3" y="5" width="18" height="18" rx="4" transform="rotate(-8 12 14)" />
+    <svg
+      viewBox="0 0 28 28"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <rect
+        x="3"
+        y="5"
+        width="18"
+        height="18"
+        rx="4"
+        transform="rotate(-8 12 14)"
+      />
       <circle cx="12" cy="14" r="2.5" fill="white" />
-      <path d="M20 6l4-4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      <path
+        d="M20 6l4-4"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -136,7 +163,16 @@ export function PriceTag({ className, ...props }: DoodleProps) {
 /** Funnel / triangle funnel shape for conversion journey visuals */
 export function Funnel({ className, ...props }: DoodleProps) {
   return (
-    <svg viewBox="0 0 80 60" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true" className={className} {...props}>
+    <svg
+      viewBox="0 0 80 60"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
       <path d="M8 4l32 16 32-16" />
       <path d="M18 24l22 12 22-12" strokeWidth="2" opacity="0.7" />
       <path d="M28 36l12 8 12-8" strokeWidth="2" opacity="0.4" />
@@ -145,12 +181,16 @@ export function Funnel({ className, ...props }: DoodleProps) {
   );
 }
 
-
-
 /** Star doodle — for influencer / creator sparkle */
 export function Star({ className, ...props }: DoodleProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className} {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
       <polygon points="12,2 15,9 22,9 16,13 18,20 12,16 6,20 8,13 2,9 9,9" />
     </svg>
   );
@@ -159,7 +199,13 @@ export function Star({ className, ...props }: DoodleProps) {
 /** Heart doodle — for engagement / audience */
 export function Heart({ className, ...props }: DoodleProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className} {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
       <path d="M12 21s-6-4.5-9.5-8.5C-1 8.5 4 4.5 8 7c2 1 3 2.5 4 3.5 1-1 2-2.5 4-3.5 4-2.5 9 1.5 5.5 5.5C18 16.5 12 21 12 21z" />
     </svg>
   );
@@ -168,7 +214,17 @@ export function Heart({ className, ...props }: DoodleProps) {
 /** Camera doodle — content creation visual */
 export function Camera({ className, ...props }: DoodleProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className} {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
       <rect x="4" y="6" width="16" height="12" rx="2" />
       <circle cx="12" cy="12" r="3" />
       <circle cx="17" cy="9" r="1" fill="currentColor" stroke="none" />
@@ -227,7 +283,15 @@ export function PlusGrid({ className, ...props }: DoodleProps) {
 /** Target / bullseye doodle — for ads / targeting */
 export function Target({ className, ...props }: DoodleProps) {
   return (
-    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className={className} {...props}>
+    <svg
+      viewBox="0 0 40 40"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
       <circle cx="20" cy="20" r="14" />
       <circle cx="20" cy="20" r="9" />
       <circle cx="20" cy="20" r="4" fill="currentColor" stroke="none" />
@@ -238,7 +302,17 @@ export function Target({ className, ...props }: DoodleProps) {
 /** Megaphone doodle — for advertising / campaigns */
 export function Megaphone({ className, ...props }: DoodleProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className} {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
       <path d="M9 6l-3 3 6 6-6 6 3 3 6-6 6 6 3-3-6-6 6-6-3-3-6 6z" />
       <path d="M3 11h6" strokeWidth="1.5" />
     </svg>

@@ -1,4 +1,3 @@
-
 export const CONSULTATION_CALENDLY_URL =
   "https://calendly.com/tools-ssense/30min";
 

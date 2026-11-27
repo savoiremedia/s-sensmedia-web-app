@@ -1,14 +1,9 @@
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { MISSION, VISION } from "@/lib/constant/story";
 import { STORY_MEDIA } from "@/lib/media";
 import { cn } from "@/lib/utils";
 import { Sparkle } from "../../_components/Doodles";
-
-
 
 const CARD_STYLES = [
   {
@@ -77,10 +72,7 @@ export default function MissionVision() {
           backgroundSize: "22rem auto",
         }}
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-foreground/60"
-      />
+      <div aria-hidden="true" className="absolute inset-0 bg-foreground/60" />
 
       <ScrollShape
         rotate={44}

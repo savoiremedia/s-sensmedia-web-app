@@ -33,15 +33,12 @@ function buildTicker() {
   ).join("  ·  ");
 }
 
-
 export default function ChannelTable() {
   const reduced = useReducedMotion();
   const ticker = buildTicker();
 
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-[#132B3F]">
-    
-
       <DoodleLayer>
         <Target
           aria-hidden="true"

@@ -1,4 +1,4 @@
-import type {  ServiceCount } from "@/lib/constant/portfolio";
+import type { ServiceCount } from "@/lib/constant/portfolio";
 
 export const STACK_BASE_REM = 7;
 export const STACK_STEP_REM = 0.25;
@@ -125,15 +125,19 @@ export interface SectionWithDepth {
 
 export function buildSections(
   projects: import("@/lib/constant/portfolio").Project[],
-  activeCategory: string
+  activeCategory: string,
 ): SectionWithDepth[] {
   const { getServicesWithCounts } = require("@/lib/constant/portfolio");
 
   if (activeCategory === "all") {
-    const servicesWithCounts = getServicesWithCounts().filter((s: ServiceCount) => s.count > 0);
+    const servicesWithCounts = getServicesWithCounts().filter(
+      (s: ServiceCount) => s.count > 0,
+    );
     let cardsBefore = 0;
     return servicesWithCounts.map((service: ServiceCount) => {
-      const serviceProjects = projects.filter((p) => p.service === service.slug);
+      const serviceProjects = projects.filter(
+        (p) => p.service === service.slug,
+      );
       const start = cardsBefore;
       cardsBefore += serviceProjects.length;
       return {
@@ -145,12 +149,14 @@ export function buildSections(
       };
     });
   } else {
-    return [{
-      id: activeCategory,
-      label: getCategoryLabel(activeCategory),
-      projects,
-      startIndex: 0,
-      count: projects.length,
-    }];
+    return [
+      {
+        id: activeCategory,
+        label: getCategoryLabel(activeCategory),
+        projects,
+        startIndex: 0,
+        count: projects.length,
+      },
+    ];
   }
 }

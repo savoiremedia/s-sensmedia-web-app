@@ -39,11 +39,7 @@ export default function BuildTimeline() {
     target: listRef,
     offset: ["start 85%", "end 65%"],
   });
-  const fill = useTransform(
-    scrollYProgress,
-    [0, 1],
-    reduced ? [1, 1] : [0, 1],
-  );
+  const fill = useTransform(scrollYProgress, [0, 1], reduced ? [1, 1] : [0, 1]);
 
   return (
     <section
@@ -65,14 +61,10 @@ export default function BuildTimeline() {
       <ScrollReveal className="relative">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-
             <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
               How a build runs
             </h2>
-            <Squiggle
-              aria-hidden="true"
-              className="mt-4 w-40 text-[#FF8A5C]"
-            />
+            <Squiggle aria-hidden="true" className="mt-4 w-40 text-[#FF8A5C]" />
           </div>
           <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
             From the first concept through to maintenance, you always know which

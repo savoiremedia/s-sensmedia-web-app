@@ -8,10 +8,10 @@ import {
   Sparkle,
   Squiggle,
 } from "@/app/(website)/_components/Doodles";
-import ScrollShape from "@/components/ScrollShape";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
-import { REFERRAL_LINK } from "@/lib/constant/affiliate-marketing";
+import ScrollShape from "@/components/ScrollShape";
 import { buttonVariants } from "@/components/ui/button";
+import { REFERRAL_LINK } from "@/lib/constant/affiliate-marketing";
 
 export default function ReferralPanel() {
   return (

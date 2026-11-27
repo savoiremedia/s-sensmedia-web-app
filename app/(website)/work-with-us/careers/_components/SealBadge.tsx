@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
 import { Sparkle } from "@/app/(website)/_components/Doodles";
-
+import { cn } from "@/lib/utils";
 
 export default function SealBadge({
   id,

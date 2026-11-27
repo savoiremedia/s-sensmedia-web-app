@@ -1,9 +1,6 @@
 import { Send } from "lucide-react";
 import Link from "next/link";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { buttonVariants } from "@/components/ui/button";
 import { WHY_CHOOSE_US } from "@/lib/constant/story";
@@ -50,7 +47,6 @@ export default function WhyChooseUs() {
 
       <ScrollStagger className="relative px-6 md:px-10">
         <ScrollStaggerItem>
-        
           <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight text-[#132B3F]">
             Why teams choose us
           </h2>
@@ -70,7 +66,6 @@ export default function WhyChooseUs() {
                   CHIP_STYLES[index % CHIP_STYLES.length],
                 )}
               >
-              
                 <h3 className="mt-4 text-xl font-semibold tracking-tight ">
                   {title}
                 </h3>
@@ -87,8 +82,7 @@ export default function WhyChooseUs() {
             <Link
               href="/contact-us"
               className={
-                buttonVariants({  size: "lg" }) +
-                "flex items-center gap-3"
+                buttonVariants({ size: "lg" }) + "flex items-center gap-3"
               }
             >
               Send us a message <Send />

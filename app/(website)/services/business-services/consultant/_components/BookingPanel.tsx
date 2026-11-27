@@ -33,7 +33,6 @@ export default function BookingPanel() {
     offset: ["start end", "end start"],
   });
 
-  
   const slip = useTransform(
     scrollYProgress,
     [0, 1],

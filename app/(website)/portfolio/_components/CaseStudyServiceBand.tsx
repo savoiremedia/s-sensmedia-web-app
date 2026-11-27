@@ -1,13 +1,13 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import Reveal from "@/components/Reveal";
-import RollingText from "@/components/RollingText";
-import ScrollShape from "@/components/ScrollShape";
+import Link from "next/link";
 import {
   DoodleLayer,
   Halftone,
   Sparkle,
 } from "@/app/(website)/_components/Doodles";
+import Reveal from "@/components/Reveal";
+import RollingText from "@/components/RollingText";
+import ScrollShape from "@/components/ScrollShape";
 
 type CaseStudyServiceBandProps = {
   serviceName?: string;

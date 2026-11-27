@@ -61,10 +61,7 @@ export default function BlogsHeader({
               still useful. No trend roundups.
             </p>
           </div>
-          <Squiggle
-            aria-hidden="true"
-            className="mt-6 w-40 text-[#FFD84D]"
-          />
+          <Squiggle aria-hidden="true" className="mt-6 w-40 text-[#FFD84D]" />
         </div>
       </Reveal>
 

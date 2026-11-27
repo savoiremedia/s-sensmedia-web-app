@@ -1,9 +1,9 @@
 import { ArrowUpRight, Send } from "lucide-react";
 import Link from "next/link";
 import HeroBackdrop from "@/components/HeroBackdrop";
-import TypingText from "@/components/TypingText";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
+import TypingText from "@/components/TypingText";
 import { buttonVariants } from "@/components/ui/button";
 import { DoodleLayer, Sparkle } from "../../_components/Doodles";
 
@@ -31,7 +31,7 @@ export default function AboutHero() {
         <ScrollStaggerItem>
           <h1 className="text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.04] font-semibold tracking-tight">
             <TypingText speed={0.025}>
-              We Help Your Brands Grow Digitally. 
+              We Help Your Brands Grow Digitally.
             </TypingText>
           </h1>
         </ScrollStaggerItem>

@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
 import { FileText, Paperclip, Upload, X } from "lucide-react";
+import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export const RESUME_ACCEPT =
@@ -87,7 +87,9 @@ export default function ResumeDrop({ file, error, onSelect }: ResumeDropProps) {
               aria-hidden="true"
               className={cn(
                 "size-5 transition-transform duration-300",
-                dragging ? "-translate-y-0.5 text-[#FF8A5C]" : "text-[#132B3F]/40",
+                dragging
+                  ? "-translate-y-0.5 text-[#FF8A5C]"
+                  : "text-[#132B3F]/40",
               )}
             />
             <button
@@ -107,7 +109,10 @@ export default function ResumeDrop({ file, error, onSelect }: ResumeDropProps) {
 
       <p
         aria-live="polite"
-        className={cn("mt-1.5 text-xs", error ? "text-[#FF8A5C]" : "text-[#132B3F]/45")}
+        className={cn(
+          "mt-1.5 text-xs",
+          error ? "text-[#FF8A5C]" : "text-[#132B3F]/45",
+        )}
       >
         {error ?? "PDF, DOC or DOCX — max 5 MB."}
       </p>

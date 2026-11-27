@@ -1,11 +1,11 @@
-
 export const STORE_IMAGE = {
   src: "https://images.unsplash.com/photo-1627719172038-611c725920bc?auto=format&fit=crop&w=1600&q=75",
   alt: "A laptop showing an e-commerce order and revenue dashboard",
 };
 
 export const REVEAL_IMAGE = {
-  src: "https://images.unsplash.com/photo-1617802690658-1173a812650d?auto=format&fit=crop&w=1200&q=75",  alt: "A mixed reality headset showing e-commerce product selection",
+  src: "https://images.unsplash.com/photo-1617802690658-1173a812650d?auto=format&fit=crop&w=1200&q=75",
+  alt: "A mixed reality headset showing e-commerce product selection",
 };
 
 export type FunnelStage = {
@@ -46,7 +46,6 @@ export type Reason = {
   description: string;
 };
 
-
 export const WHY_SELECT: Reason[] = [
   {
     title: "Data-driven strategies",
@@ -69,7 +68,6 @@ export const WHY_SELECT: Reason[] = [
       "Campaign effectiveness monitored and assessed, with clear reporting and practical advice.",
   },
 ];
-
 
 export const ROI_FEATURE = {
   title: "ROI is our main priority",

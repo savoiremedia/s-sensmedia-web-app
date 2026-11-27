@@ -1,8 +1,5 @@
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
-import ScrollShape from "@/components/ScrollShape";
-import { CAREER_STATS, OPEN_POSITIONS } from "@/lib/constant/careers";
 import CountUp from "@/app/(website)/_components/CountUp";
 import {
   DoodleLayer,
@@ -12,6 +9,9 @@ import {
   Sparkle,
   Squiggle,
 } from "@/app/(website)/_components/Doodles";
+import Reveal from "@/components/Reveal";
+import ScrollShape from "@/components/ScrollShape";
+import { CAREER_STATS, OPEN_POSITIONS } from "@/lib/constant/careers";
 import SealBadge from "./SealBadge";
 
 const primaryButton =
@@ -90,7 +90,10 @@ export default function CareersHero() {
                 View open positions
                 <ArrowDown aria-hidden="true" className="size-4" />
               </Link>
-              <Link href="/work-with-us/meet-the-team" className={secondaryButton}>
+              <Link
+                href="/work-with-us/meet-the-team"
+                className={secondaryButton}
+              >
                 Meet the team
                 <ArrowUpRight aria-hidden="true" className="size-4" />
               </Link>
@@ -124,10 +127,16 @@ export default function CareersHero() {
               <dd
                 className={[
                   "text-4xl leading-none font-black tracking-tight tabular-nums md:text-5xl",
-                  index === 1 || index === 3 ? "text-[#FF8A5C]" : "text-[#FFF4DE]",
+                  index === 1 || index === 3
+                    ? "text-[#FF8A5C]"
+                    : "text-[#FFF4DE]",
                 ].join(" ")}
               >
-                <CountUp value={stat.value} delay={index * 0.1} duration={1.8} />
+                <CountUp
+                  value={stat.value}
+                  delay={index * 0.1}
+                  duration={1.8}
+                />
               </dd>
               <dt className="text-[0.65rem] font-bold tracking-[0.16em] text-[#FFF4DE]/55 uppercase">
                 {stat.label}

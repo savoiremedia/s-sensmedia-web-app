@@ -3,6 +3,7 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Sparkle, Squiggle } from "@/app/(website)/_components/Doodles";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,7 +11,6 @@ import {
   type Job,
   OPEN_POSITIONS,
 } from "@/lib/constant/careers";
-import { Sparkle, Squiggle } from "@/app/(website)/_components/Doodles";
 import PositionPicker, { OTHER_OPTION } from "./PositionPicker";
 import ResumeDrop from "./ResumeDrop";
 import SealBadge from "./SealBadge";
@@ -165,10 +165,7 @@ export default function ApplyForm({
               </p>
               <p className="mt-4 text-xs text-[#132B3F]/50">
                 In a hurry? Email your resume directly to{" "}
-                <span
-                 
-                  className="rounded-sm underline underline-offset-4 text-[#132B3F]"
-                >
+                <span className="rounded-sm underline underline-offset-4 text-[#132B3F]">
                   {CAREERS_EMAIL}
                 </span>
                 .
@@ -214,8 +211,8 @@ export default function ApplyForm({
           <Squiggle aria-hidden="true" className="mt-5 w-28 text-[#FF8A5C]" />
 
           <p className="mt-5 leading-relaxed text-[#132B3F]/75">
-            Don&rsquo;t see your role? Pick &ldquo;Something else&rdquo; and tell
-            us what you&rsquo;re looking for.
+            Don&rsquo;t see your role? Pick &ldquo;Something else&rdquo; and
+            tell us what you&rsquo;re looking for.
           </p>
 
           <ol className="mt-9 border-t border-[#132B3F]/15">
@@ -244,10 +241,7 @@ export default function ApplyForm({
 
           <p className="mt-5 text-xs leading-relaxed text-[#132B3F]/55">
             Prefer email? Send everything to{" "}
-            <span
-              
-              className="rounded-sm underline underline-offset-4 transition-colors text-[#132B3F]"
-            >
+            <span className="rounded-sm underline underline-offset-4 transition-colors text-[#132B3F]">
               {CAREERS_EMAIL}
             </span>
             .
@@ -285,7 +279,6 @@ export default function ApplyForm({
             <form onSubmit={handleSubmit} className="relative grid gap-8">
               <div role="group" aria-labelledby="apply-about-label">
                 <p id="apply-about-label" className={legendClassName}>
-                
                   About you
                   <span
                     aria-hidden="true"
@@ -363,7 +356,6 @@ export default function ApplyForm({
                 className="border-t border-dashed border-[#132B3F]/15 pt-6"
               >
                 <p id="apply-position-label" className={legendClassName}>
-                 
                   The role
                   <span className={asteriskClassName}>*</span>
                   <span
@@ -380,7 +372,10 @@ export default function ApplyForm({
 
                 {position === OTHER_OPTION && (
                   <div className="mt-4">
-                    <label htmlFor="apply-other-role" className={labelClassName}>
+                    <label
+                      htmlFor="apply-other-role"
+                      className={labelClassName}
+                    >
                       What role are you looking for?{" "}
                       <span className={asteriskClassName}>*</span>
                     </label>
@@ -403,7 +398,6 @@ export default function ApplyForm({
                 className="border-t border-dashed border-[#132B3F]/15 pt-6"
               >
                 <p id="apply-story-label" className={legendClassName}>
-
                   Your story
                   <span
                     aria-hidden="true"

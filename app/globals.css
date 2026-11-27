@@ -172,6 +172,94 @@
   --dot-color: color-mix(in oklab, var(--background) 45%, transparent);
 }
 
+/* Editor-authored article body (sanitised HTML from BlockNote). */
+.blog-body > * + * {
+  margin-top: 1.25rem;
+}
+
+.blog-body p {
+  line-height: 1.75;
+  color: color-mix(in oklab, var(--foreground) 80%, transparent);
+}
+
+.blog-body h2 {
+  margin-top: 2.5rem;
+  border-left: 4px solid #ff8a5c;
+  padding-left: 1rem;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #132b3f;
+}
+
+.blog-body h3 {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #132b3f;
+}
+
+.blog-body ul,
+.blog-body ol {
+  padding-left: 1.25rem;
+  list-style: disc;
+  line-height: 1.75;
+  color: color-mix(in oklab, var(--foreground) 80%, transparent);
+}
+
+.blog-body ol {
+  list-style: decimal;
+}
+
+.blog-body li + li {
+  margin-top: 0.5rem;
+}
+
+.blog-body li::marker {
+  color: #ff8a5c;
+}
+
+.blog-body a {
+  color: #132b3f;
+  text-decoration: underline;
+  text-decoration-color: #ff8a5c;
+  text-underline-offset: 4px;
+}
+
+.blog-body blockquote {
+  border-left: 4px solid #ffd84d;
+  padding-left: 1rem;
+  font-style: italic;
+  color: color-mix(in oklab, var(--foreground) 70%, transparent);
+}
+
+.blog-body img {
+  width: 100%;
+  border-radius: 1.25rem;
+}
+
+.blog-body pre {
+  overflow-x: auto;
+  border-radius: 1rem;
+  background: #132b3f;
+  padding: 1rem 1.25rem;
+  color: #fff4de;
+  font-size: 0.85rem;
+}
+
+.blog-body code {
+  font-family: var(--font-geist-mono), monospace;
+}
+
+.blog-body :not(pre) > code {
+  border-radius: 0.375rem;
+  background: color-mix(in oklab, #132b3f 8%, transparent);
+  padding: 0.15rem 0.35rem;
+  font-size: 0.85em;
+}
+
 .blog-fold {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -196,7 +284,7 @@
 }
 
 /* Hover fold panel contents stagger in one after another:
-   meta → title → excerpt → CTA */
+   meta → title → description → CTA */
 .blog-fold > div {
   opacity: 0;
   transform: translateY(14px);

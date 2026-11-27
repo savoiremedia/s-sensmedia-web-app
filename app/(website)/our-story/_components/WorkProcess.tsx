@@ -1,13 +1,10 @@
 import Link from "next/link";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { buttonVariants } from "@/components/ui/button";
 import { PROCESS_STEPS } from "@/lib/constant/story";
 import { cn } from "@/lib/utils";
-import { DoodleLayer, Sparkle, SketchArrow } from "../../_components/Doodles";
+import { DoodleLayer, SketchArrow, Sparkle } from "../../_components/Doodles";
 
 /**
  * "How we work", restyled to the sticker-card composition: the four
@@ -54,7 +51,6 @@ export default function WorkProcess() {
 
       <ScrollStagger className="relative px-6 md:px-10 lg:mx-auto lg:max-w-7xl">
         <ScrollStaggerItem>
-        
           <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
             How we work
           </h2>

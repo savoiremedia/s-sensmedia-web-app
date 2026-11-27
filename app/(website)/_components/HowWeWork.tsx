@@ -2,10 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import RollingText from "@/components/RollingText";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { PROCESS_STEPS } from "@/lib/constant/story";
 import { DoodleLayer, Orbit, Sparkle } from "./Doodles";

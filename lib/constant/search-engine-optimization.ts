@@ -222,6 +222,7 @@ export const BEYOND_BASES: Extra[] = [
   },
   {
     title: "Content strategy",
-    detail: "A plan for what to write, when, and how to get the most out of it - so you don't waste time on content that doesn't help.",
-  }
+    detail:
+      "A plan for what to write, when, and how to get the most out of it - so you don't waste time on content that doesn't help.",
+  },
 ];

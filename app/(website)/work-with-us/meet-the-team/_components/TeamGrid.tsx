@@ -13,8 +13,8 @@ const BLOB_SHAPES = [
 
 const BLOB_COLORS = [
   "bg-[#FF8A5C]/80",
-  "bg-[#FFD84D]/85",
   "bg-[#132B3F]/80",
+  "bg-[#FFD84D]/85",
   "bg-[#132B3F]/60",
 ];
 
@@ -33,11 +33,7 @@ export default function TeamGrid() {
 
         <div className="mt-12 grid sm:grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-3 ">
           {TEAM_MEMBERS.map((member, index) => (
-            <ScrollStaggerItem
-              key={member.name}
-              className="text-center"
-              y={40}
-            >
+            <ScrollStaggerItem key={member.name} className="text-center" y={40}>
               <div className="relative mx-auto aspect-square w-full max-w-52 ">
                 <div
                   className={cn(

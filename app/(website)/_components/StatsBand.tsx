@@ -53,8 +53,6 @@ export default function StatsBand() {
       </DoodleLayer>
 
       <ScrollStagger className="relative z-10">
-     
-
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
           {STORY_STATS.map((stat, index) => {
             const skin = SKINS[index % SKINS.length];

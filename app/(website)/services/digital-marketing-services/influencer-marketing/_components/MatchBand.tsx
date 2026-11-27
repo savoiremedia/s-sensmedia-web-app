@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   Camera,
   DoodleLayer,
@@ -8,7 +9,6 @@ import {
 } from "@/app/(website)/_components/Doodles";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import { CREATOR_IMAGE, MATCH } from "@/lib/constant/influencer-marketing";
-import Image from "next/image";
 
 export default function MatchBand() {
   return (

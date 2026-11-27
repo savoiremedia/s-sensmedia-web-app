@@ -15,10 +15,7 @@ import {
   Sparkle,
   Squiggle,
 } from "@/app/(website)/_components/Doodles";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { WEB_DELIVERABLES } from "@/lib/constant/designing-development";
 import { cn } from "@/lib/utils";
@@ -69,7 +66,6 @@ export default function WhatYouGet() {
         <ScrollStaggerItem y={20}>
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-             
               <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
                 What you get from S-Sense Media
               </h2>
@@ -125,7 +121,8 @@ export default function WhatYouGet() {
                     aria-hidden="true"
                     className="h-px w-8 transition-all duration-500 group-hover:w-14 motion-reduce:transition-none"
                     style={{
-                      backgroundColor: PILLAR_ACCENTS[index % PILLAR_ACCENTS.length],
+                      backgroundColor:
+                        PILLAR_ACCENTS[index % PILLAR_ACCENTS.length],
                     }}
                   />
                 </div>

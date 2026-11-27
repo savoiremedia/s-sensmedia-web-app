@@ -1,10 +1,10 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import RollingText from "@/components/RollingText";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import type { Project } from "@/lib/constant/portfolio";
 
 type NextCaseStudyProps = {
@@ -49,7 +49,10 @@ export default function NextCaseStudy({ project }: NextCaseStudyProps) {
                     <span className="text-[0.65rem] font-extrabold tracking-[0.18em] text-[#FF8A5C] uppercase">
                       {project.client}
                     </span>
-                    <span aria-hidden="true" className="h-3 w-px bg-[#132B3F]/15" />
+                    <span
+                      aria-hidden="true"
+                      className="h-3 w-px bg-[#132B3F]/15"
+                    />
                     <span className="text-[0.65rem] font-bold tracking-[0.18em] text-[#132B3F]/55 uppercase tabular-nums">
                       {project.year}
                     </span>
@@ -60,7 +63,7 @@ export default function NextCaseStudy({ project }: NextCaseStudyProps) {
                   </h3>
 
                   <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#132B3F]/70">
-                    {project.excerpt}
+                    {project.description}
                   </p>
                 </div>
 

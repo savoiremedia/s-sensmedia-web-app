@@ -1,7 +1,7 @@
 "use client";
 
-import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import CountUp from "@/app/(website)/_components/CountUp";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import { cn } from "@/lib/utils";
 
 const STAT_CARDS = [
@@ -21,10 +21,7 @@ export default function CaseStudyStats({ stats }: CaseStudyStatsProps) {
   if (stats.length === 0) return null;
 
   return (
-    <section
-      aria-label="Results"
-      className="relative mt-12 md:mt-16"
-    >
+    <section aria-label="Results" className="relative mt-12 md:mt-16">
       <ScrollStagger className="grid max-w-3xl gap-5 sm:grid-cols-2">
         {stats.map((stat, index) => (
           <ScrollStaggerItem key={stat.label}>
@@ -36,7 +33,11 @@ export default function CaseStudyStats({ stats }: CaseStudyStatsProps) {
               )}
             >
               <span className="text-4xl leading-none font-black tracking-tight md:text-5xl">
-                <CountUp value={stat.value} delay={index * 0.1} duration={1.8} />
+                <CountUp
+                  value={stat.value}
+                  delay={index * 0.1}
+                  duration={1.8}
+                />
               </span>
               <span className="text-xs font-bold tracking-[0.16em] uppercase opacity-80">
                 {stat.label}

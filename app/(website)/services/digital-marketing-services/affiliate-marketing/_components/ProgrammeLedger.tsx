@@ -71,7 +71,6 @@ export default function ProgrammeLedger() {
                   >
                     {label}
                   </span>
-                 
                 </div>
               </ScrollStaggerItem>
 

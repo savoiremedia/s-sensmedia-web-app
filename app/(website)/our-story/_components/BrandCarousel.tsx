@@ -1,5 +1,5 @@
-import { BRAND_NAMES } from "@/lib/constant/story";
 import Reveal from "@/components/Reveal";
+import { BRAND_NAMES } from "@/lib/constant/story";
 import { Sparkle } from "../../_components/Doodles";
 
 /**
@@ -14,10 +14,7 @@ export default function BrandCarousel() {
       className="flex items-center gap-8 text-xl font-black tracking-tight whitespace-nowrap uppercase md:gap-10 md:text-3xl"
     >
       {name}
-      <Sparkle
-        aria-hidden="true"
-        className="size-4 opacity-70 md:size-5"
-      />
+      <Sparkle aria-hidden="true" className="size-4 opacity-70 md:size-5" />
     </li>
   ));
 

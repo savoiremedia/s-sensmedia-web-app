@@ -1,17 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import {
-  ScrollStagger,
-  ScrollStaggerItem,
-} from "@/components/ScrollReveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { buttonVariants } from "@/components/ui/button";
 import { STORY_PARAGRAPHS, STORY_STATS } from "@/lib/constant/story";
 import { cn } from "@/lib/utils";
-import { DoodleLayer, PlusGrid, Sparkle } from "../../_components/Doodles";
 import CountUp from "../../_components/CountUp";
-
-
+import { DoodleLayer, PlusGrid, Sparkle } from "../../_components/Doodles";
 
 const STAT_CARDS = [
   { card: "bg-primary", ink: "text-primary-foreground", rotate: "-rotate-2" },
@@ -41,7 +36,6 @@ export default function ExperienceStory() {
       <div className="relative grid items-start gap-12 px-6 md:px-10 lg:mx-auto lg:max-w-7xl lg:grid-cols-2 lg:gap-16">
         <ScrollStagger>
           <ScrollStaggerItem>
-         
             <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight text-[#132B3F]">
               How we got here
             </h2>
@@ -64,7 +58,7 @@ export default function ExperienceStory() {
             <div className="mt-8">
               <Link
                 href="/work-with-us/meet-the-team"
-                className={buttonVariants({  size: "lg" })}
+                className={buttonVariants({ size: "lg" })}
               >
                 Meet the team <ArrowUpRight />
               </Link>
@@ -88,7 +82,11 @@ export default function ExperienceStory() {
                     )}
                   >
                     <span className="text-5xl leading-none font-black tracking-tight md:text-6xl">
-                      <CountUp value={value} delay={index * 0.1} duration={1.8} />
+                      <CountUp
+                        value={value}
+                        delay={index * 0.1}
+                        duration={1.8}
+                      />
                     </span>
                     <span className="text-xs font-bold tracking-[0.16em] uppercase opacity-80">
                       {label}

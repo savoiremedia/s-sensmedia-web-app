@@ -1,9 +1,9 @@
 "use client";
 
 import { Filter } from "lucide-react";
-import { cn } from "@/lib/utils";
-import type { Project } from "@/lib/constant/portfolio";
 import { CATEGORIES } from "@/lib/constant/case-study";
+import type { Project } from "@/lib/constant/portfolio";
+import { cn } from "@/lib/utils";
 
 interface FilterTabsProps {
   projects: Project[];
@@ -28,7 +28,8 @@ export default function FilterTabs({
           const count =
             cat.id === "all"
               ? projects.length
-              : projects.filter((p) => cat.services?.includes(p.service)).length;
+              : projects.filter((p) => cat.services?.includes(p.service))
+                  .length;
 
           const isSelected = activeCategory === cat.id;
 

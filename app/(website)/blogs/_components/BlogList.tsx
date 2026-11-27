@@ -1,23 +1,14 @@
 import { ArrowUpRight, X } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import RollingText from "@/components/RollingText";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
-import {
-  type BlogPost,
-  filterBlogPosts,
-  firstSearchParam,
-  formatBlogDate,
-  getBlogCategories,
-  getBlogTags,
-  slugify,
-} from "@/lib/constant/blogs";
+import TypingText from "@/components/TypingText";
+import type { PublicBlogPost, PublicTaxonomy } from "@/lib/blogs/public";
+import { firstSearchParam, formatBlogDate } from "@/lib/constant/blogs";
 import { cn } from "@/lib/utils";
 import { Sparkle } from "../../_components/Doodles";
+import BlogFilterSelect from "./BlogFilterSelect";
 import { INK_STYLES } from "./inks";
-import TypingText from "@/components/TypingText";
-
-type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
 type ActiveFilter = {
   kind: string;
@@ -29,22 +20,29 @@ type ActiveFilter = {
 const STACK_BASE_REM = 7;
 const STACK_STEP_REM = 0.25;
 
-export default async function BlogList({
-  searchParams,
+export default function BlogList({
+  posts,
+  categories,
+  tags,
+  query,
 }: {
-  searchParams: SearchParams;
+  posts: PublicBlogPost[];
+  categories: PublicTaxonomy[];
+  tags: PublicTaxonomy[];
+  query: { [key: string]: string | string[] | undefined };
 }) {
-  const query = await searchParams;
   const category = firstSearchParam(query.category);
   const tag = firstSearchParam(query.tag);
-  const posts = filterBlogPosts({ category, tag });
+  const filtered = posts.filter((post) => {
+    if (category && post.categorySlug !== category) return false;
+    if (tag && !post.tagSlugs.includes(tag)) return false;
+    return true;
+  });
 
   const activeCategory = category
-    ? getBlogCategories().find((item) => item.slug === category)
+    ? categories.find((item) => item.slug === category)
     : undefined;
-  const activeTag = tag
-    ? getBlogTags().find((item) => item.slug === tag)
-    : undefined;
+  const activeTag = tag ? tags.find((item) => item.slug === tag) : undefined;
 
   const filters: ActiveFilter[] = [];
   if (category) {
@@ -66,9 +64,15 @@ export default async function BlogList({
     });
   }
 
-  if (posts.length === 0) {
+  if (filtered.length === 0) {
     return (
       <div>
+        <BlogFilterSelect
+          categories={categories}
+          tags={tags}
+          activeCategory={activeCategory?.slug}
+          activeTag={activeTag?.slug}
+        />
         <FilterBar filters={filters} count={0} />
         <div className="relative overflow-hidden rounded-[2rem] bg-[#132B3F] px-6 py-14 text-center">
           <div
@@ -102,11 +106,11 @@ export default async function BlogList({
     );
   }
 
-  const sections = getBlogCategories()
+  const sections = categories
     .map((item, sectionIndex) => ({
       category: item,
       sectionIndex,
-      posts: posts.filter((post) => slugify(post.category) === item.slug),
+      posts: filtered.filter((post) => post.categorySlug === item.slug),
     }))
     .filter((section) => section.posts.length > 0);
 
@@ -119,7 +123,13 @@ export default async function BlogList({
 
   return (
     <div>
-      <FilterBar filters={filters} count={posts.length} />
+      <BlogFilterSelect
+        categories={categories}
+        tags={tags}
+        activeCategory={activeCategory?.slug}
+        activeTag={activeTag?.slug}
+      />
+      <FilterBar filters={filters} count={filtered.length} />
       {sectionsWithDepth.map((section) => (
         <CategorySection
           key={section.category.slug}
@@ -173,7 +183,7 @@ function CategorySection({
   startIndex,
 }: {
   category: string;
-  posts: BlogPost[];
+  posts: PublicBlogPost[];
   sectionIndex: number;
   startIndex: number;
 }) {
@@ -183,7 +193,7 @@ function CategorySection({
     <ScrollStagger className="mt-20 first:mt-0 lg:mt-28">
       <ScrollStaggerItem className="flex flex-wrap items-center gap-4 lg:gap-6">
         <h2 className="text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[0.95] font-black tracking-tight text-[#132B3F]">
-          <TypingText speed={0.090}>{category}</TypingText>
+          <TypingText speed={0.09}>{category}</TypingText>
         </h2>
         <span
           className={cn(
@@ -233,7 +243,7 @@ function BlogCard({
   index,
   wide = false,
 }: {
-  post: BlogPost;
+  post: PublicBlogPost;
   index: number;
   wide?: boolean;
 }) {
@@ -286,13 +296,22 @@ function BlogCard({
               : "aspect-4/3 md:aspect-16/10 min-h-[420px] md:min-h-[340px]",
           )}
         >
-          <Image
-            src={post.cover.src}
-            alt={post.cover.alt}
-            fill
-            sizes={wide ? "100vw" : "(min-width: 1024px) 50vw, 100vw"}
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none"
-          />
+          {post.cover.src ? (
+            /* biome-ignore lint/performance/noImgElement: covers can live on any host, so next/image's allow-list would reject them */
+            <img
+              src={post.cover.src}
+              alt={post.cover.alt}
+              className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none"
+              loading="lazy"
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 grid place-items-center bg-[#132B3F]/10 text-4xl font-black text-[#132B3F]/30"
+            >
+              {post.title.charAt(0).toUpperCase()}
+            </span>
+          )}
           <span
             className={cn(
               "blog-fold pointer-events-none absolute inset-x-0 bottom-0 flex flex-col bg-[#132B3F] px-5 pt-5 pb-6",
@@ -326,7 +345,7 @@ function BlogCard({
                 transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
               }}
             >
-              {post.excerpt}
+              {post.description}
             </span>
             <span
               className="mt-3 inline-flex items-center gap-1.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-[#FFD84D] uppercase"

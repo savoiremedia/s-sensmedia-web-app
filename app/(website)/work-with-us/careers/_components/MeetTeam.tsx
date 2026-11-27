@@ -1,18 +1,23 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { MapPin, Quote } from "lucide-react";
-import Reveal from "@/components/Reveal";
-import ScrollShape from "@/components/ScrollShape";
-import { CAREER_STATS } from "@/lib/constant/careers";
-import { TEAM_MEMBERS } from "@/lib/constant/team";
+import { useRef } from "react";
 import {
   DoodleLayer,
   PlusGrid,
   Sparkle,
   Squiggle,
 } from "@/app/(website)/_components/Doodles";
+import Reveal from "@/components/Reveal";
+import ScrollShape from "@/components/ScrollShape";
+import { CAREER_STATS } from "@/lib/constant/careers";
+import { TEAM_MEMBERS } from "@/lib/constant/team";
 import SealBadge from "./SealBadge";
 
 const teamCount = CAREER_STATS[0]?.value ?? "25+";
@@ -114,13 +119,15 @@ export default function MeetTeam() {
         </div>
       </div>
 
-    
       <div
         ref={wallRef}
         className="relative mx-auto mt-14 max-w-7xl lg:mt-16 lg:h-[120vh]"
       >
         <div className="lg:sticky lg:top-[16vh]">
-          <motion.div style={{ opacity: fade }} className="grid gap-5 md:grid-cols-3 md:gap-6">
+          <motion.div
+            style={{ opacity: fade }}
+            className="grid gap-5 md:grid-cols-3 md:gap-6"
+          >
             <motion.article
               style={{ x: leftX, rotate: leftRotate }}
               className="relative rounded-[1.75rem] border border-[#132B3F]/10 bg-[#FFF4DE] p-6 shadow-lg shadow-[#132B3F]/5 sm:p-7"
@@ -129,10 +136,7 @@ export default function MeetTeam() {
                 aria-hidden="true"
                 className="absolute -top-2.5 left-8 h-5 w-16 -rotate-6 bg-[#132B3F]/10"
               />
-              <Quote
-                aria-hidden="true"
-                className="size-7 text-[#FF8A5C]"
-              />
+              <Quote aria-hidden="true" className="size-7 text-[#FF8A5C]" />
               <p className="mt-4 text-xl leading-[1.25] font-black tracking-tight text-[#132B3F] text-balance sm:text-2xl">
                 Ideas travel fast here. So does honest feedback.
               </p>

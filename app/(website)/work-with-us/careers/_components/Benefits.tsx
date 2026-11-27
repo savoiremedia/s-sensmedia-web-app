@@ -1,13 +1,13 @@
-import Reveal from "@/components/Reveal";
-import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
-import { CAREER_BENEFITS } from "@/lib/constant/careers";
-import { cn } from "@/lib/utils";
 import {
   DoodleLayer,
   Orbit,
   Sparkle,
 } from "@/app/(website)/_components/Doodles";
+import Reveal from "@/components/Reveal";
+import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
+import { CAREER_BENEFITS } from "@/lib/constant/careers";
+import { cn } from "@/lib/utils";
 
 const TILE_STYLES = [
   "bg-[#132B3F] text-[#FFF4DE]",
@@ -60,36 +60,38 @@ export default function Benefits() {
 
         <ScrollStagger className="border-t border-[#132B3F]/20">
           <ol className="border-t border-[#132B3F]/20">
-            {CAREER_BENEFITS.map(({ icon: Icon, title, description }, index) => (
-              <ScrollStaggerItem key={title} y={28}>
-                <li className="group flex items-start gap-4 border-b border-[#132B3F]/15 px-3 py-6 transition-colors duration-300 ease-out hover:bg-white/70 md:gap-5">
-                  <span
-                    aria-hidden="true"
-                    className="mt-1 w-7 shrink-0 text-xl leading-none font-black tabular-nums tracking-tight text-[#132B3F]/25 transition-colors duration-300 ease-out group-hover:text-[#FF8A5C]"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+            {CAREER_BENEFITS.map(
+              ({ icon: Icon, title, description }, index) => (
+                <ScrollStaggerItem key={title} y={28}>
+                  <li className="group flex items-start gap-4 border-b border-[#132B3F]/15 px-3 py-6 transition-colors duration-300 ease-out hover:bg-white/70 md:gap-5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 w-7 shrink-0 text-xl leading-none font-black tabular-nums tracking-tight text-[#132B3F]/25 transition-colors duration-300 ease-out group-hover:text-[#FF8A5C]"
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
 
-                  <span
-                    className={cn(
-                      "flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 ease-out group-hover:-rotate-6 motion-reduce:transition-none",
-                      TILE_STYLES[index % TILE_STYLES.length],
-                    )}
-                  >
-                    <Icon aria-hidden="true" className="size-5" />
-                  </span>
+                    <span
+                      className={cn(
+                        "flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 ease-out group-hover:-rotate-6 motion-reduce:transition-none",
+                        TILE_STYLES[index % TILE_STYLES.length],
+                      )}
+                    >
+                      <Icon aria-hidden="true" className="size-5" />
+                    </span>
 
-                  <div className="min-w-0">
-                    <p className="text-base font-black tracking-tight text-[#132B3F]">
-                      {title}
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed text-[#132B3F]/70">
-                      {description}
-                    </p>
-                  </div>
-                </li>
-              </ScrollStaggerItem>
-            ))}
+                    <div className="min-w-0">
+                      <p className="text-base font-black tracking-tight text-[#132B3F]">
+                        {title}
+                      </p>
+                      <p className="mt-1 text-sm leading-relaxed text-[#132B3F]/70">
+                        {description}
+                      </p>
+                    </div>
+                  </li>
+                </ScrollStaggerItem>
+              ),
+            )}
           </ol>
         </ScrollStagger>
       </div>

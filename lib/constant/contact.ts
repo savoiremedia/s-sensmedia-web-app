@@ -1,15 +1,12 @@
-
-
 export const CONTACT_EMAIL = "info@s-sensemedia.com";
 export const CONTACT_PHONE = "+91 844666 1417";
 export const CONTACT_TEL = "tel:+918446661417";
 export const RESPONSE_TIME = "within hours";
 export const OFFICE_HOURS = "Monday – Friday, 09:00 AM – 06:00 PM";
 
-
-export const STUDIO_ADDRESS = "1st floor, Empire Industrial Centrum. A-4 Rashtrakuta Office no 100A, near lotus lake, Ambernath, Maharashtra 421503";
-export const STUDIO_MAPS_HREF =
-  "https://maps.app.goo.gl/MbwYKB6ZTo7wzqSb9";
+export const STUDIO_ADDRESS =
+  "1st floor, Empire Industrial Centrum. A-4 Rashtrakuta Office no 100A, near lotus lake, Ambernath, Maharashtra 421503";
+export const STUDIO_MAPS_HREF = "https://maps.app.goo.gl/MbwYKB6ZTo7wzqSb9";
 
 export const SUBJECT_OPTIONS = [
   "A new project",

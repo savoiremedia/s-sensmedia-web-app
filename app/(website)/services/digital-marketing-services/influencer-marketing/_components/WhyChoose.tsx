@@ -38,7 +38,6 @@ export default function WhyChoose() {
       <ScrollStagger className="relative">
         <ScrollStaggerItem y={20}>
           <div className="flex flex-wrap items-center gap-3">
-           
             <span className="text-sm font-semibold text-muted-foreground">
               @ssensemedia
             </span>

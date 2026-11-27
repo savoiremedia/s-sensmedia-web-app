@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import CtaBand from "@/components/CtaBand";
 import FeaturedLeadership from "./_components/FeaturedLeadership";
 import TeamGrid from "./_components/TeamGrid";
 import TeamHero from "./_components/TeamHero";
-import CtaBand from "@/components/CtaBand";
 
 export const metadata: Metadata = {
   title: "Meet the Team - S-Sense Media",

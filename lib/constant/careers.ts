@@ -10,8 +10,6 @@ import {
 
 export const CAREERS_EMAIL = "info@s-sensemedia.com";
 
-
-
 export type Job = {
   id: string;
   title: string;
@@ -31,7 +29,8 @@ export const OPEN_POSITIONS: Job[] = [
     location: "Ambernath, Mumbai",
     type: "Full-time (Immediate joining)",
     experience: "1 – 3 years",
-    description: "Drive business growth by connecting with potential clients, building strong relationships, and converting leads into successful sales.",
+    description:
+      "Drive business growth by connecting with potential clients, building strong relationships, and converting leads into successful sales.",
     responsibilities: [
       "Identify and engage potential clients through calls, emails, and networking.",
       "Present company services, understand client requirements, and recommend suitable solutions.",
@@ -99,8 +98,6 @@ export const OPEN_POSITIONS: Job[] = [
       "Handle responsive layout, accessibility, and the small details that make a site feel finished.",
     ],
   },
-  
-
 ];
 
 export type Benefit = {

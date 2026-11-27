@@ -1,8 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import HeroBackdrop from "@/components/HeroBackdrop";
-import Reveal from "@/components/Reveal";
-import ScrollShape from "@/components/ScrollShape";
 import {
   DoodleLayer,
   Halftone,
@@ -12,6 +9,9 @@ import {
   Squiggle,
 } from "@/app/(website)/_components/Doodles";
 import SealBadge from "@/app/(website)/work-with-us/careers/_components/SealBadge";
+import HeroBackdrop from "@/components/HeroBackdrop";
+import Reveal from "@/components/Reveal";
+import ScrollShape from "@/components/ScrollShape";
 
 const primaryButton =
   "inline-flex items-center gap-2 rounded-full bg-[#FF8A5C] px-6 py-3.5 text-xs font-extrabold tracking-[0.16em] text-white uppercase shadow-lg transition-colors duration-300 hover:bg-[#FFF4DE] hover:text-[#132B3F] focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none";

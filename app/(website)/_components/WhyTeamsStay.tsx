@@ -12,12 +12,7 @@ const CARD_STYLES = [
   { card: "bg-[#FFF0D1]", ink: "text-[#132B3F]", chip: "bg-[#132B3F]/10" },
 ];
 
-const CARD_ROTATIONS = [
-  "rotate-2",
-  "-rotate-2",
-  "rotate-2",
-  "-rotate-2",
-];
+const CARD_ROTATIONS = ["rotate-2", "-rotate-2", "rotate-2", "-rotate-2"];
 
 export default function WhyTeamsStay() {
   return (
@@ -78,7 +73,6 @@ export default function WhyTeamsStay() {
                       CARD_ROTATIONS[index % CARD_ROTATIONS.length],
                     )}
                   >
-                   
                     <h3 className="mt-4 text-xl leading-snug font-semibold tracking-tight md:text-2xl">
                       {reason.title}
                     </h3>

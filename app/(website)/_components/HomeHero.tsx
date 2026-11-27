@@ -1,14 +1,19 @@
 "use client";
 
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState, type ReactNode } from "react";
-import RollingText from "@/components/RollingText";
-import ScrollShape from "@/components/ScrollShape";
-import { SCROLL_EASE } from "@/components/ScrollReveal";
+import { type ReactNode, useRef, useState } from "react";
 import HeroBackdrop from "@/components/HeroBackdrop";
+import RollingText from "@/components/RollingText";
+import { SCROLL_EASE } from "@/components/ScrollReveal";
+import ScrollShape from "@/components/ScrollShape";
 import { buttonVariants } from "@/components/ui/button";
 import { getProject } from "@/lib/constant/portfolio";
 import { cn } from "@/lib/utils";
@@ -29,7 +34,7 @@ export default function HomeHero() {
   const [headlineActive, setHeadlineActive] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
- 
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
@@ -55,7 +60,10 @@ export default function HomeHero() {
 
       <motion.div
         className="relative mx-auto flex max-w-6xl flex-col items-center text-center"
-        style={{ y: reduced ? 0 : contentY, opacity: reduced ? 1 : contentOpacity }}
+        style={{
+          y: reduced ? 0 : contentY,
+          opacity: reduced ? 1 : contentOpacity,
+        }}
       >
         <motion.p
           variants={HERO_LINE}
@@ -67,19 +75,42 @@ export default function HomeHero() {
         </motion.p>
 
         <DoodleLayer className="z-10">
-          <ScrollShape rotate={-48} drift={0.16} className="absolute top-[2%] left-[6%] size-5 text-primary/70 md:size-7">
+          <ScrollShape
+            rotate={-48}
+            drift={0.16}
+            className="absolute top-[2%] left-[6%] size-5 text-primary/70 md:size-7"
+          >
             <Sparkle className="hero-sticker size-full" />
           </ScrollShape>
-          <ScrollShape rotate={36} drift={-0.1} className="absolute top-[10%] right-[9%] size-3 text-foreground/40 md:size-5">
-            <Sparkle className="hero-sticker size-full" style={{ animationDelay: "1.2s" }} />
+          <ScrollShape
+            rotate={36}
+            drift={-0.1}
+            className="absolute top-[10%] right-[9%] size-3 text-foreground/40 md:size-5"
+          >
+            <Sparkle
+              className="hero-sticker size-full"
+              style={{ animationDelay: "1.2s" }}
+            />
           </ScrollShape>
-          <ScrollShape rotate={-64} drift={0.12} className="absolute top-[-6%] left-[-7%] size-32 text-primary/30 md:size-44">
+          <ScrollShape
+            rotate={-64}
+            drift={0.12}
+            className="absolute top-[-6%] left-[-7%] size-32 text-primary/30 md:size-44"
+          >
             <Orbit className="size-full" />
           </ScrollShape>
-          <ScrollShape rotate={44} drift={-0.14} className="absolute right-[3%] bottom-[10%] size-14 text-foreground/20 md:size-20">
+          <ScrollShape
+            rotate={44}
+            drift={-0.14}
+            className="absolute right-[3%] bottom-[10%] size-14 text-foreground/20 md:size-20"
+          >
             <PlusGrid className="size-full" />
           </ScrollShape>
-          <ScrollShape rotate={30} drift={0.1} className="absolute bottom-[2%] left-[4%] size-14 text-primary/20 md:size-20">
+          <ScrollShape
+            rotate={30}
+            drift={0.1}
+            className="absolute bottom-[2%] left-[4%] size-14 text-primary/20 md:size-20"
+          >
             <Halftone className="size-full" />
           </ScrollShape>
         </DoodleLayer>
@@ -90,7 +121,12 @@ export default function HomeHero() {
           onMouseLeave={() => setHeadlineActive(false)}
           initial="hidden"
           animate="show"
-          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.25 } } }}
+          variants={{
+            hidden: {},
+            show: {
+              transition: { staggerChildren: 0.12, delayChildren: 0.25 },
+            },
+          }}
         >
           <Sticker
             nearClass="top-[14%] left-[10%] -rotate-20"
@@ -182,9 +218,9 @@ export default function HomeHero() {
           transition={{ ...HERO_LINE.show.transition, delay: 0.55 }}
           className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
         >
-          S-Sense Media is a 360° digital marketing solution in Ambernath. We build
-          the brand, run the campaigns behind it, and design the website it
-          lives in - one team for the whole journey.
+          S-Sense Media is a 360° digital marketing solution in Ambernath. We
+          build the brand, run the campaigns behind it, and design the website
+          it lives in - one team for the whole journey.
         </motion.p>
 
         <motion.div

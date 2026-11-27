@@ -35,10 +35,10 @@ export async function generateMetadata({
   }
   return {
     title: `${project.client}: ${project.title} - S-Sense Media`,
-    description: project.excerpt,
+    description: project.description,
     openGraph: {
       title: project.title,
-      description: project.excerpt,
+      description: project.description,
       type: "article",
       images: [{ url: project.cover.src, alt: project.cover.alt }],
     },
@@ -73,7 +73,7 @@ async function CaseStudyContent({ params }: { params: Params }) {
       <CaseStudyHero
         client={project.client}
         title={project.title}
-        excerpt={project.excerpt}
+        description={project.description}
         year={project.year}
         serviceName={service?.name}
         serviceHref={serviceHref}

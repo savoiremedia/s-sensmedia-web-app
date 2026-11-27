@@ -1,14 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { DoodleLayer, Sparkle } from "@/app/(website)/_components/Doodles";
 import { ScrollStagger } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
-import { DoodleLayer, Sparkle } from "@/app/(website)/_components/Doodles";
-import FilterTabs from "./FilterTabs";
-import CategorySection from "./CategorySection";
-import EmptyState from "./EmptyState";
 import { buildSections, CATEGORIES } from "@/lib/constant/case-study";
 import type { Project } from "@/lib/constant/portfolio";
+import CategorySection from "./CategorySection";
+import EmptyState from "./EmptyState";
+import FilterTabs from "./FilterTabs";
 
 export default function WorkCaseStudiesList({
   projects,

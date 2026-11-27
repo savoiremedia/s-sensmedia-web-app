@@ -1,17 +1,11 @@
 "use client";
 
-import Reveal from "@/components/Reveal";
 import FanTestimonials from "@/components/FanTestimonials";
+import Reveal from "@/components/Reveal";
 import ScrollShape from "@/components/ScrollShape";
-import {
-  BRAND_NAMES,
-  STORY_STATS,
-  TESTIMONIALS,
-} from "@/lib/constant/story";
+import { BRAND_NAMES, STORY_STATS, TESTIMONIALS } from "@/lib/constant/story";
 import { cn } from "@/lib/utils";
 import { DoodleLayer, PlusGrid, Sparkle } from "./Doodles";
-
-
 
 const CREAM = { band: "bg-[#FFF4DE]", ink: "text-[#132B3F]" };
 
@@ -20,10 +14,7 @@ export default function ClientVoice() {
     STORY_STATS.find((stat) => /project/i.test(stat.label))?.value ?? "120+";
 
   const names = BRAND_NAMES.map((name) => (
-    <li
-      key={name}
-      className="font-medium tracking-tight text-[#132B3F]/50"
-    >
+    <li key={name} className="font-medium tracking-tight text-[#132B3F]/50">
       {name}
     </li>
   ));
@@ -59,7 +50,6 @@ export default function ClientVoice() {
 
         <Reveal y={20}>
           <div className="relative max-w-3xl">
-          
             <h2
               className={cn(
                 "mt-2 text-[clamp(2.5rem,7vw,5.25rem)] leading-[0.95] font-black tracking-tight uppercase",
@@ -67,9 +57,7 @@ export default function ClientVoice() {
               )}
             >
               <span className="block">Trusted by</span>
-              <span className="block">
-                {projectStat} brands
-              </span>
+              <span className="block">{projectStat} brands</span>
             </h2>
           </div>
         </Reveal>

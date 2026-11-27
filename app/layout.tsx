@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import InitialLoadingScreen from "@/components/InitialLoadingScreen";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -83,6 +84,12 @@ export const metadata: Metadata = {
     icon: "/logo.avif",
     apple: "/logo.avif",
   },
+  authors: [
+    {
+      name: "Sagar Shah",
+      url: "https://shah-sagar.vercel.app",
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -106,34 +113,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <link rel="preload" href="/logo.avif" as="image" />
       <head>
         {/* Analytics */}
-        <script
-          async
+        <Script
           src="https://www.googletagmanager.com/gtm.js?id=GTM-NHT954MQ"
-        ></script>
-        <script
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: GTM bootstrap is a static trusted string with no user input.
-          dangerouslySetInnerHTML={{
-            __html: `
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-`,
-          }}
+          strategy="afterInteractive"
         />
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
         {/* Clarity added */}
-        <script
-          type="text/javascript"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: GTM bootstrap is a static trusted string with no user input.
-          dangerouslySetInnerHTML={{
-            __html: `
-        (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "z9wz3mln1w");
-          `,
-          }}
-        ></script>
+        <Script id="clarity-init" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "z9wz3mln1w");`}
+        </Script>
       </head>
 
       <body
@@ -144,7 +140,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             loading screen hydrates; on later visits it tags the document so
             the server-rendered loader never paints, and leaves scroll alone.
             InitialLoadingScreen restores the values saved on these attributes. */}
-        <script id="pre-hydration-scroll-lock">
+        <Script id="pre-hydration-scroll-lock" strategy="beforeInteractive">
           {`(function(){
   var h = document.documentElement;
   var b = document.body;
@@ -161,7 +157,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   b.setAttribute("data-prev-overflow", b.style.overflow || "");
   b.style.overflow = "hidden";
 })()`}
-        </script>
+        </Script>
         <SmoothScroll>
           <InitialLoadingScreen>{children}</InitialLoadingScreen>
         </SmoothScroll>

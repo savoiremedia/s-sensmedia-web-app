@@ -83,7 +83,9 @@ export default function WhyChooseMatrix() {
                 href="/contact-us"
                 className="group flex h-full flex-col justify-between text-primary-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                <span className="font-semibold tracking-tight">Start a project</span>
+                <span className="font-semibold tracking-tight">
+                  Start a project
+                </span>
                 <span className="mt-2 text-sm text-primary-foreground/80">
                   Tell us what you&rsquo;re building - we&rsquo;ll reply with a
                   plan.

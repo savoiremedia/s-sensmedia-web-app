@@ -4,7 +4,7 @@ import {
   Sparkle,
   Squiggle,
 } from "@/app/(website)/_components/Doodles";
-import {  ScrollStaggerItem } from "@/components/ScrollReveal";
+import { ScrollStaggerItem } from "@/components/ScrollReveal";
 import { BEYOND_BASES } from "@/lib/constant/search-engine-optimization";
 import { cn } from "@/lib/utils";
 import LedgerHead from "./LedgerHead";
@@ -49,57 +49,52 @@ export default function BeyondBasics() {
       className="relative border-t py-16 md:px-10 md:py-20"
       aria-label="Beyond the basics"
     >
-
-        <LedgerHead
-          title="Beyond the basics"
-          support=" Three specialised services, for when the fundamentals are already
+      <LedgerHead
+        title="Beyond the basics"
+        support=" Three specialised services, for when the fundamentals are already
             handled and you want the edge."
-        />
+      />
 
-        <div className="mt-10 grid gap-px overflow-hidden rounded-4xl border border-border bg-border md:grid-cols-2">
-          {BEYOND_BASES.map(({ title, detail }, index) => {
-            const tile = TILES[index % TILES.length];
-            const { Icon, className: doodleClass } =
-              TILE_DOODLES[index % TILE_DOODLES.length];
+      <div className="mt-10 grid gap-px overflow-hidden rounded-4xl border border-border bg-border md:grid-cols-2">
+        {BEYOND_BASES.map(({ title, detail }, index) => {
+          const tile = TILES[index % TILES.length];
+          const { Icon, className: doodleClass } =
+            TILE_DOODLES[index % TILE_DOODLES.length];
 
-            return (
-              <ScrollStaggerItem key={title} y={20} className={tile.bg}>
-                <div
+          return (
+            <ScrollStaggerItem key={title} y={20} className={tile.bg}>
+              <div
+                className={cn(
+                  "relative h-full overflow-hidden rounded-3xl px-6 py-8 transition-all duration-300 ease-out",
+                  "hover:-translate-y-1.5 hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+                )}
+              >
+                <Icon
+                  aria-hidden="true"
+                  className={cn("absolute top-5 right-5 size-7", doodleClass)}
+                />
+                <span
+                  aria-hidden="true"
                   className={cn(
-                    "relative h-full overflow-hidden rounded-3xl px-6 py-8 transition-all duration-300 ease-out",
-                    "hover:-translate-y-1.5 hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+                    "block text-[4rem] font-black leading-none tabular-nums",
+                    tile.num,
                   )}
                 >
-                  <Icon
-                    aria-hidden="true"
-                    className={cn("absolute top-5 right-5 size-7", doodleClass)}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "block text-[4rem] font-black leading-none tabular-nums",
-                      tile.num,
-                    )}
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3
-                    className={cn(
-                      "mt-3 font-semibold tracking-tight",
-                      tile.text,
-                    )}
-                  >
-                    {title}
-                  </h3>
-                  <p className={cn("mt-2 text-sm leading-relaxed", tile.soft)}>
-                    {detail}
-                  </p>
-                </div>
-              </ScrollStaggerItem>
-            );
-          })}
-        </div>
-      
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3
+                  className={cn("mt-3 font-semibold tracking-tight", tile.text)}
+                >
+                  {title}
+                </h3>
+                <p className={cn("mt-2 text-sm leading-relaxed", tile.soft)}>
+                  {detail}
+                </p>
+              </div>
+            </ScrollStaggerItem>
+          );
+        })}
+      </div>
     </section>
   );
 }

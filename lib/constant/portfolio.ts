@@ -12,7 +12,7 @@ export type Project = {
   websiteViaHub?: boolean;
   service: string;
   year: string;
-  excerpt: string;
+  description: string;
   cover: { src: string; alt: string };
   gallery?: { src: string; alt: string }[];
   stats: { value: string; label: string }[];
@@ -108,7 +108,7 @@ export const PROJECTS: Project[] = [
     websiteViaHub: true,
     service: "designing-development",
     year: "2026",
-    excerpt:
+    description:
       "A design studio needed a flagship site that treats the portfolio as the product: full-bleed work, clean grids and a contact path that turns browsers into enquiries.",
     cover: {
       src: "/assets/Portfolio/sapana-design-1.png",
@@ -159,7 +159,7 @@ export const PROJECTS: Project[] = [
     websiteViaHub: true,
     service: "designing-development",
     year: "2026",
-    excerpt:
+    description:
       "A Malviya Nagar aesthetic clinic needed a site that sells trust before the first consultation: 16+ years of credentials, 15+ treatment lines, and a book-an-appointment flow that turns browsers into patients.",
     cover: {
       src: "/assets/Portfolio/drmahuaclinic-1.png",
@@ -209,7 +209,7 @@ export const PROJECTS: Project[] = [
     website: "https://www.instagram.com/tmc_abroad/",
     service: "social-media-marketing",
     year: "2026",
-    excerpt:
+    description:
       "A study-abroad consultancy needed an Instagram that mentors, not just markets: guidance posts, new courses, delegate visits and student success spotlights that build trust with students and parents.",
     cover: {
       src: "/assets/Portfolio/thementorscircle-smm-1.png",
@@ -255,7 +255,7 @@ export const PROJECTS: Project[] = [
     website: "https://www.instagram.com/savoire_media/",
     service: "social-media-marketing",
     year: "2026",
-    excerpt:
+    description:
       "Savoire Media helps real estate brands scale with result-driven digital marketing — the Instagram feed carries that same 'leads to loyalty' growth-engine voice to developers and channel partners.",
     cover: {
       src: "/assets/Portfolio/savoiremedia-smm-1.png",
@@ -301,7 +301,7 @@ export const PROJECTS: Project[] = [
     website: "https://www.instagram.com/dermaglo_laserskin_clinic/",
     service: "social-media-marketing",
     year: "2026",
-    excerpt:
+    description:
       "A Bengaluru laser & skin clinic needed an Instagram that educates like a doctor: clinical reels on evidence-based aesthetics and metabolic health, run by Dr. Vinita Sharma.",
     cover: {
       src: "/assets/Portfolio/dermaglo-smm-1.png",
@@ -348,7 +348,7 @@ export const PROJECTS: Project[] = [
     websiteViaHub: true,
     service: "designing-development",
     year: "2026",
-    excerpt:
+    description:
       "A 20-year aesthetic clinic in Chandigarh needed a conversion-first site: online appointments, treatment pages for 8 core services, gallery and testimonials that turn searchers into bookings.",
     cover: {
       src: "/assets/Portfolio/panacheskinclinic-1.png",
@@ -403,7 +403,7 @@ export const PROJECTS: Project[] = [
     websiteViaHub: true,
     service: "designing-development",
     year: "2026",
-    excerpt:
+    description:
       "A premium Bengaluru dermatology clinic needed a site as advanced as its technology: physician-designed treatments, women's/men's/bridal programs, and a one-click consultation flow.",
     cover: {
       src: "/assets/Portfolio/dermaglo-1.png",
@@ -454,7 +454,7 @@ export const PROJECTS: Project[] = [
     websiteViaHub: true,
     service: "designing-development",
     year: "2026",
-    excerpt:
+    description:
       "A new professional association for aesthetic doctors needed a membership hub that builds credibility: education, safety and advocacy campaigns, CME programs and a community archive.",
     cover: {
       src: "/assets/Portfolio/theaadi-1.png",
@@ -504,7 +504,7 @@ export const PROJECTS: Project[] = [
     websiteViaHub: true,
     service: "designing-development",
     year: "2026",
-    excerpt:
+    description:
       "A handcrafted gold-plated jewellery label needed an online store that looks as premium as the product: shop-the-look grids, curated collections and trust signals that turn browsing into orders.",
     cover: {
       src: "/assets/Portfolio/theanayacollections-1.png",
@@ -555,7 +555,7 @@ export const PROJECTS: Project[] = [
     websiteViaHub: true,
     service: "designing-development",
     year: "2026",
-    excerpt:
+    description:
       "An overseas education consultancy needed a site that earns trust before the first call: destination pages, scholarship strategy, visa prep and a free counselling flow, all priced at zero.",
     cover: {
       src: "/assets/Portfolio/thementorcircle-1.png",
@@ -610,7 +610,7 @@ export const PROJECTS: Project[] = [
     websiteViaHub: true,
     service: "designing-development",
     year: "2026",
-    excerpt:
+    description:
       "A 28-year Kalyan developer needed a site that sells Roman-grandeur living: project showcases with specs, inspirational themes, video galleries and enquiry CTAs on every card.",
     cover: {
       src: "/assets/Portfolio/tharwaniinfrastructures-1.png",
@@ -663,7 +663,7 @@ export const PROJECTS: Project[] = [
   //   website: "https://aurelia-jewels.example.com",
   //   service: "search-engine-marketing",
   //   year: "2026",
-  //   excerpt:
+  //   description:
   //     "A jewellery retailer's campaigns were spending on clicks nobody could profit from. We re-derived every bid from margin up.",
   //   cover: {
   //     src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=75",
@@ -702,7 +702,7 @@ export const PROJECTS: Project[] = [
   //   website: "https://verde-skincare.example.com",
   //   service: "e-commerce-marketing",
   //   year: "2025",
-  //   excerpt:
+  //   description:
   //     "Traffic was fine; the checkout wasn't. We fixed the last three screens before touching a single ad.",
   //   cover: {
   //     src: "https://images.unsplash.com/photo-1603145733146-ae562a55031e?auto=format&fit=crop&w=1600&q=75",
@@ -738,7 +738,7 @@ export const PROJECTS: Project[] = [
   //   website: "https://saffron-and-sage.example.com",
   //   service: "graphic-designing-video-editing",
   //   year: "2024",
-  //   excerpt:
+  //   description:
   //     "One restaurant, inconsistent everything. We built a visual kit and a video format the kitchen could keep up with.",
   //   cover: {
   //     src: "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1600&q=75",
@@ -773,7 +773,7 @@ export const PROJECTS: Project[] = [
   //   website: "https://lumen-interiors.example.com",
   //   service: "branding",
   //   year: "2024",
-  //   excerpt:
+  //   description:
   //     "Forty documents, four fonts, and no rules. We wrote the system the studio had been improvising for years.",
   //   cover: {
   //     src: "https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=1600&q=75",
@@ -808,7 +808,7 @@ export const PROJECTS: Project[] = [
   //   website: "https://trailhead-outdoors.example.com",
   //   service: "paid-advertising",
   //   year: "2026",
-  //   excerpt:
+  //   description:
   //     "The account had grown by adding budget every quarter. We grew it by removing what wasn't working.",
   //   cover: {
   //     src: "https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=1600&q=75",
@@ -847,7 +847,7 @@ export const PROJECTS: Project[] = [
   //   website: "https://paws-and-whiskers.example.com",
   //   service: "social-media-optimization",
   //   year: "2025",
-  //   excerpt:
+  //   description:
   //     "A neighbourhood pet store with a posting problem. We gave the account a reason to exist daily.",
   //   cover: {
   //     src: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1600&q=75",
@@ -882,7 +882,7 @@ export const PROJECTS: Project[] = [
   //   website: "https://urban-tadka.example.com",
   //   service: "influencer-marketing",
   //   year: "2025",
-  //   excerpt:
+  //   description:
   //     "No dining room, no walk-ins - so we built launch moments with creators who already had the neighbourhood.",
   //   cover: {
   //     src: "https://images.unsplash.com/photo-1639591311409-d6499c0784bc?auto=format&fit=crop&w=1600&q=75",
@@ -917,7 +917,7 @@ export const PROJECTS: Project[] = [
   //   website: "https://finlock-homes.example.com",
   //   service: "search-engine-optimization",
   //   year: "2024",
-  //   excerpt:
+  //   description:
   //     "Traffic for definitional queries nobody nearby. We rebuilt the site around the searches buyers actually make.",
   //   cover: {
   //     src: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1600&q=75",
@@ -956,7 +956,7 @@ export const PROJECTS: Project[] = [
   //   website: "https://bloom-fitness.example.com",
   //   service: "consultant",
   //   year: "2024",
-  //   excerpt:
+  //   description:
   //     "They didn't need a new strategy deck. They needed someone to say which half of the current one to switch off.",
   //   cover: {
   //     src: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1600&q=75",
@@ -991,7 +991,7 @@ export const PROJECTS: Project[] = [
   //   website: "https://masala-box.example.com",
   //   service: "affiliate-marketing",
   //   year: "2025",
-  //   excerpt:
+  //   description:
   //     "A spice subscription with advocates already talking - we gave them a reason to share with tracking attached.",
   //   cover: {
   //     src: "https://images.unsplash.com/photo-1633307057722-a4740ba0c5d0?auto=format&fit=crop&w=1600&q=75",
@@ -1026,7 +1026,7 @@ export const PROJECTS: Project[] = [
   //   website: "https://vidya-online.example.com",
   //   service: "search-engine-marketing",
   //   year: "2025",
-  //   excerpt:
+  //   description:
   //     "Coaching enquiries spike for six weeks a year. We built the account so the budget arrives with the spike.",
   //   cover: {
   //     src: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1600&q=75",
@@ -1061,7 +1061,7 @@ export const PROJECTS: Project[] = [
   //   website: "https://clearroute-logistics.example.com",
   //   service: "branding",
   //   year: "2026",
-  //   excerpt:
+  //   description:
   //     "Six branches, six versions of the logo. One system later, everything the company sends looks like one company.",
   //   cover: {
   //     src: "https://images.unsplash.com/photo-1610376096719-9819725cfb00?auto=format&fit=crop&w=1600&q=75",
