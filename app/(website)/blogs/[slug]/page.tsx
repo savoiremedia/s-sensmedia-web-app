@@ -10,6 +10,7 @@ import {
   getPublicBlogPost,
   getRelatedPublicPosts,
 } from "@/lib/blogs/public";
+import { sanitizePostHtml } from "@/lib/sanitize";
 import { cn, formatBlogDate, slugify } from "@/lib/utils";
 import {
   DoodleLayer,
@@ -88,6 +89,9 @@ export default async function BlogPost({ params }: { params: Params }) {
   }));
   const post: RenderPost = {
     ...published,
+    // Sanitised again on render — the body is editor-authored HTML and older
+    // rows may predate the write-time sanitiser.
+    bodyHtml: sanitizePostHtml(published.bodyHtml),
     tags: published.tags.map((name, index) => ({
       name,
       slug: published.tagSlugs[index] ?? slugify(name),

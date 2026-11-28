@@ -1,11 +1,10 @@
 "use server";
 
 import { and, eq, ne } from "drizzle-orm";
-import DOMPurify from "isomorphic-dompurify";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { blogs, blogTags, categories, media, tags } from "@/lib/db/schema";
+import { sanitizePostHtml } from "@/lib/sanitize";
 import { createServiceClient } from "@/lib/supabase/admin";
 import { requireUser } from "./auth";
 import { toBlockNoteBlocks } from "./blocks";
@@ -29,6 +28,10 @@ const UUID_RE =
 function revalidateBlog() {
   revalidatePath("/");
   revalidatePath("/blogs");
+  // Every article page — a slug change has to invalidate the old URL *and*
+  // publish the new one.
+  revalidatePath("/blogs/[slug]", "page");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/admin/dashboard");
   revalidatePath("/admin/blog-management");
 }
@@ -36,7 +39,11 @@ function revalidateBlog() {
 export async function savePost(input: SavePostInput): Promise<SaveResult> {
   const user = await requireUser();
   if (!user)
-    return { ok: false, error: "Your session expired. Sign in again." };
+    return {
+      ok: false,
+      error:
+        "Your session expired or could not be verified. Sign in again and retry.",
+    };
 
   const parsed = formSchemaBase.safeParse({
     title: input.title,
@@ -81,9 +88,7 @@ export async function savePost(input: SavePostInput): Promise<SaveResult> {
     return { ok: false, error: "That slug is already used by another post." };
   }
 
-  const bodyHtml = DOMPurify.sanitize(input.bodyHtml, {
-    USE_PROFILES: { html: true },
-  });
+  const bodyHtml = sanitizePostHtml(input.bodyHtml);
 
   // Category: find or create by name.
   let categoryId: string | null = null;
@@ -247,6 +252,13 @@ async function storeImage(
   const ext = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
   const path = `${folder}/${crypto.randomUUID()}.${ext}`;
   const supabase = createServiceClient();
+  if (!supabase) {
+    return {
+      ok: false,
+      error:
+        "Image uploads are not configured on this deployment — add SUPABASE_SERVICE_ROLE_KEY to the Vercel environment variables.",
+    };
+  }
 
   const { error } = await supabase.storage
     .from("blog-media")
@@ -265,30 +277,42 @@ export async function uploadInlineImage(
 ): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
   const user = await requireUser();
   if (!user)
-    return { ok: false, error: "Your session expired. Sign in again." };
+    return {
+      ok: false,
+      error:
+        "Your session expired or could not be verified. Sign in again and retry.",
+    };
   return storeImage(file, "inline");
 }
 
-export async function deletePost(formData: FormData): Promise<void> {
-  console.log("[deletePost] invoked, id=", JSON.stringify(formData.get("id")));
+export type DeleteResult = { ok: true } | { ok: false; error: string };
+
+export async function deletePost(formData: FormData): Promise<DeleteResult> {
   const user = await requireUser();
-  console.log("[deletePost] user=", user?.id ?? "NULL");
-  if (!user) return;
+  // Signed out (or the session could not be verified) — report it instead of
+  // failing with a 500.
+  if (!user) {
+    return {
+      ok: false,
+      error:
+        "Your session expired or could not be verified. Sign in again and retry.",
+    };
+  }
 
   const id = String(formData.get("id") ?? "");
-  if (!UUID_RE.test(id)) return;
+  if (!UUID_RE.test(id)) return { ok: false, error: "Invalid post id." };
 
   const [existing] = await db
     .select({ id: blogs.id })
     .from(blogs)
     .where(eq(blogs.id, id))
     .limit(1);
-  if (!existing) return;
+  if (!existing) return { ok: false, error: "Post not found." };
 
   // blog_tags cascade via FK onDelete. Cover media rows stay (orphans are OK
   // — they don't leak into public reads, only editors see them).
   await db.delete(blogs).where(eq(blogs.id, id));
 
   revalidateBlog();
-  redirect("/admin/blog-management");
+  return { ok: true };
 }

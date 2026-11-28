@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import FormField from "@/components/FormField";
 import { savePost } from "../_lib/actions";
 import {
@@ -102,7 +103,6 @@ export default function PostForm({
   const htmlRef = useRef(initial?.bodyHtml ?? "");
   const [bodyError, setBodyError] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
 
   // Auto-slug from the title until the editor touches the slug field.
   const [slugTouched, setSlugTouched] = useState(editing);
@@ -113,10 +113,12 @@ export default function PostForm({
 
   const onSubmit = handleSubmit(async (values) => {
     setServerError(null);
-    setSaved(false);
 
     if (!htmlHasText(htmlRef.current)) {
       setBodyError("The post body is empty — write something first.");
+      toast.error("The post body is empty", {
+        description: "Write something first, then save the post.",
+      });
       return;
     }
     setBodyError(null);
@@ -136,13 +138,21 @@ export default function PostForm({
 
     if (!result.ok) {
       setServerError(result.error);
+      toast.error("Could not save the post", {
+        description: result.error,
+      });
       return;
     }
 
     if (editing) {
-      setSaved(true);
+      toast.success("Post saved", {
+        description: "The public site revalidates automatically.",
+      });
       router.refresh();
     } else {
+      toast.success("Post created", {
+        description: `Live at /blogs/${result.slug}`,
+      });
       router.push(`/admin/blog-management/${result.id}`);
       router.refresh();
     }
@@ -158,11 +168,6 @@ export default function PostForm({
           className="rounded-xl border border-[#FF8A5C]/40 bg-[#FF8A5C]/10 px-4 py-3 text-sm font-bold text-[#A8431B]"
         >
           {serverError}
-        </p>
-      )}
-      {saved && (
-        <p className="rounded-xl border border-[#132B3F]/15 bg-white px-4 py-3 text-sm font-bold text-[#132B3F]">
-          Saved. The public site revalidates automatically.
         </p>
       )}
 

@@ -15,6 +15,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { toast } from "sonner";
 import { uploadInlineImage } from "../_lib/actions";
 import { toBlockNoteBlocks } from "../_lib/blocks";
 
@@ -87,7 +88,12 @@ function BlockNoteEditor({
     initialContent: initialContent.length > 0 ? initialContent : undefined,
     uploadFile: async (file) => {
       const result = await uploadInlineImage(file);
-      if (!result.ok) throw new Error(result.error);
+      if (!result.ok) {
+        toast.error("Image could not be uploaded", {
+          description: result.error,
+        });
+        throw new Error(result.error);
+      }
       return result.url;
     },
   });

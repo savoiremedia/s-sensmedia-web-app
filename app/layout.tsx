@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import InitialLoadingScreen from "@/components/InitialLoadingScreen";
 import SmoothScroll from "@/components/SmoothScroll";
+import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" });
@@ -161,6 +162,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <SmoothScroll>
           <InitialLoadingScreen>{children}</InitialLoadingScreen>
         </SmoothScroll>
+        <Toaster position="top-center" richColors closeButton />
       </body>
     </html>
   );

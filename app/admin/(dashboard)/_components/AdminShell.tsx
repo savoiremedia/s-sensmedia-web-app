@@ -1,11 +1,10 @@
 import { count } from "drizzle-orm";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { db } from "@/lib/db";
 import { blogs } from "@/lib/db/schema";
-import { createClient } from "@/lib/supabase/server";
+import { getSession } from "@/lib/supabase/session";
 import AdminMobileBar from "../../_components/AdminMobileBar";
 import type { NavCounts } from "../../_components/AdminNav";
 import AdminSidebar from "../../_components/AdminSidebar";
@@ -26,16 +25,10 @@ export default async function AdminShell({
   await connection();
 
   // Defense in depth — proxy.ts already guards /admin/*.
-  const cookieStore = await cookies();
-  const supabase = createClient(cookieStore);
-  let user: { email: string | null } | null = null;
-  if (supabase) {
-    const {
-      data: { user: loggedInUser },
-    } = await supabase.auth.getUser();
-    user = loggedInUser;
-    if (!user) redirect("/admin/login");
-  }
+  // `getSession` never throws: a Supabase hiccup used to turn the whole admin
+  // into a 500 page.
+  const { user, configured, failed } = await getSession();
+  if (configured && (failed || !user)) redirect("/admin/login");
 
   const statusRows = await db
     .select({ status: blogs.status, n: count() })
