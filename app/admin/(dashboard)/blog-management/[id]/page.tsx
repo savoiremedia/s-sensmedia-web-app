@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { db } from "@/lib/db";
 import { blogs, blogTags, categories, media, tags } from "@/lib/db/schema";
 import PostForm, { type InitialPost } from "../_components/PostForm";
@@ -13,9 +14,16 @@ export const metadata: Metadata = {
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/**
+ * Reads the post + taxonomy from DB on every request — can't be part of the
+ * static shell, so this segment blocks on the server.
+ */
+export const instant = false;
+
 type Params = Promise<{ id: string }>;
 
 export default async function EditPostPage({ params }: { params: Params }) {
+  await connection();
   const { id } = await params;
   if (!UUID_RE.test(id)) notFound();
 

@@ -10,6 +10,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/**
+ * Reads category + tag vocabulary from DB on every request — can't be part of
+ * the static shell, so this segment blocks on the server.
+ */
+export const instant = false;
+
 export default async function NewPostPage() {
   // Live category + tag vocabulary — never prerendered.
   await connection();

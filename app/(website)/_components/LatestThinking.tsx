@@ -1,13 +1,19 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import Reveal from "@/components/Reveal";
 import RollingText from "@/components/RollingText";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
-import { formatBlogDate, getLatestPosts } from "@/lib/constant/blogs";
+import { getPublicBlogData } from "@/lib/blogs/public";
+import { formatBlogDate } from "@/lib/utils";
 import { DoodleLayer, Orbit, Sparkle } from "./Doodles";
 
-export default function LatestThinking() {
-  const posts = getLatestPosts(3);
+export default async function LatestThinking() {
+  // Reads live DB data (incl. `new Date()` for scheduled posts) — streams
+  // behind the homepage Suspense boundary instead of blocking prerender.
+  await connection();
+  const { posts } = await getPublicBlogData();
+  const latest = posts.slice(0, 3);
 
   return (
     <section className="relative border-t py-16 md:px-10 md:py-20">
@@ -47,7 +53,7 @@ export default function LatestThinking() {
 
       <ScrollStagger className="mt-10 border-b border-border md:mt-14">
         <ul>
-          {posts.map((post) => (
+          {latest.map((post) => (
             <li key={post.slug} className="border-t border-border">
               <ScrollStaggerItem>
                 <Link

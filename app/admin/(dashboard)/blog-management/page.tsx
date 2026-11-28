@@ -19,6 +19,12 @@ type Status = "all" | StatusValue;
 
 const PAGE_SIZE = 10;
 
+/**
+ * Reads searchParams and DB on every request — can't be part of the static
+ * shell, so this segment blocks on the server.
+ */
+export const instant = false;
+
 const dateFormat = new Intl.DateTimeFormat("en-IN", {
   day: "numeric",
   month: "short",

@@ -1,6 +1,6 @@
 import Reveal from "@/components/Reveal";
 import ScrollShape from "@/components/ScrollShape";
-import { formatBlogDate } from "@/lib/constant/blogs";
+import { formatBlogDate } from "@/lib/utils";
 import {
   DoodleLayer,
   Halftone,

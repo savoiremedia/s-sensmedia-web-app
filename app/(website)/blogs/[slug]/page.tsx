@@ -11,13 +11,7 @@ import {
   getPublicBlogPost,
   getRelatedPublicPosts,
 } from "@/lib/blogs/public";
-import {
-  formatBlogDate,
-  getBlogPost,
-  getRelatedPosts,
-  slugify,
-} from "@/lib/constant/blogs";
-import { cn } from "@/lib/utils";
+import { cn, formatBlogDate, slugify } from "@/lib/utils";
 import {
   DoodleLayer,
   Halftone,
@@ -50,22 +44,7 @@ export async function generateMetadata({
 
   const post = await getPublicBlogPost(slug);
   if (!post) {
-    // Legacy constants still cover any post that has not been migrated yet.
-    const fallback = getBlogPost(slug);
-    if (!fallback) {
-      return { title: "Article not found - S-Sense Media" };
-    }
-    return {
-      title: `${fallback.title} - S-Sense Media`,
-      description: fallback.description,
-      openGraph: {
-        title: fallback.title,
-        description: fallback.description,
-        type: "article",
-        publishedTime: fallback.date,
-        images: [{ url: fallback.cover.src, alt: fallback.cover.alt }],
-      },
-    };
+    return { title: "Article not found - S-Sense Media" };
   }
 
   return {
@@ -90,31 +69,24 @@ export default async function BlogPost({ params }: { params: Params }) {
   // Resolve the post before rendering so a missing slug returns a real 404
   // (throwing inside a streamed Suspense boundary would keep the 200 status).
   const published = await getPublicBlogPost(slug);
-  const legacy = published ? undefined : getBlogPost(slug);
-  if (!published && !legacy) notFound();
+  if (!published) notFound();
 
-  if (published) {
-    const { posts } = await getPublicBlogData();
-    const related = getRelatedPublicPosts(published, posts, 3).map((item) => ({
-      ...item,
-      tags: item.tags.map((name, index) => ({
-        name,
-        slug: item.tagSlugs[index] ?? slugify(name),
-      })),
-    }));
-    const post: RenderPost = {
-      ...published,
-      tags: published.tags.map((name, index) => ({
-        name,
-        slug: published.tagSlugs[index] ?? slugify(name),
-      })),
-    };
-    return <Article post={post} related={related} />;
-  }
-
-  const fallback = legacy as NonNullable<typeof legacy>;
-  const related = getRelatedPosts(fallback, 3).map(legacyToRenderPost);
-  return <Article post={legacyToRenderPost(fallback)} related={related} />;
+  const { posts } = await getPublicBlogData();
+  const related = getRelatedPublicPosts(published, posts, 3).map((item) => ({
+    ...item,
+    tags: item.tags.map((name, index) => ({
+      name,
+      slug: item.tagSlugs[index] ?? slugify(name),
+    })),
+  }));
+  const post: RenderPost = {
+    ...published,
+    tags: published.tags.map((name, index) => ({
+      name,
+      slug: published.tagSlugs[index] ?? slugify(name),
+    })),
+  };
+  return <Article post={post} related={related} />;
 }
 
 /** Normalised shape so DB posts and legacy constant posts render identically. */
@@ -130,49 +102,6 @@ type RenderPost = {
   cover: { src: string; alt: string };
   bodyHtml: string;
 };
-
-function legacyBodyToHtml(
-  body: {
-    type: string;
-    text?: string;
-    items?: string[];
-  }[],
-): string {
-  return body
-    .map((block) => {
-      if (block.type === "heading") return `<h2>${block.text ?? ""}</h2>`;
-      if (block.type === "list") {
-        return `<ul>${(block.items ?? []).map((item) => `<li>${item}</li>`).join("")}</ul>`;
-      }
-      return `<p>${block.text ?? ""}</p>`;
-    })
-    .join("\n");
-}
-
-function legacyToRenderPost(post: {
-  slug: string;
-  title: string;
-  description: string;
-  category: string;
-  tags: string[];
-  date: string;
-  readTime: string;
-  cover: { src: string; alt: string };
-  body: { type: string; text?: string; items?: string[] }[];
-}): RenderPost {
-  return {
-    slug: post.slug,
-    title: post.title,
-    description: post.description,
-    date: post.date,
-    readTime: post.readTime,
-    category: post.category,
-    categorySlug: slugify(post.category),
-    tags: post.tags.map((name) => ({ name, slug: slugify(name) })),
-    cover: post.cover,
-    bodyHtml: legacyBodyToHtml(post.body),
-  };
-}
 
 function Article({
   post,

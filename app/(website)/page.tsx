@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import CrossedRibbons from "@/components/CrossedRibbons";
 import CtaBand from "@/components/CtaBand";
 import ClientVoice from "./_components/ClientVoice";
@@ -38,7 +39,10 @@ export default function Home() {
       <ConsultBooking />
       <ReferBand />
       <HiringTeaser />
-      <LatestThinking />
+      {/* LatestThinking reads the blog DB — stream it so `/` stays static. */}
+      <Suspense fallback={<LatestThinkingSkeleton />}>
+        <LatestThinking />
+      </Suspense>
       <CtaBand
         // decor
         heading="Ready to start something?"
@@ -50,5 +54,27 @@ export default function Home() {
         }}
       />
     </>
+  );
+}
+
+/** Height-matched placeholder while LatestThinking streams in. */
+function LatestThinkingSkeleton() {
+  return (
+    <section
+      className="relative border-t py-16 md:px-10 md:py-20"
+      aria-hidden="true"
+    >
+      <div className="mx-auto max-w-6xl px-4">
+        <div className="h-8 w-56 animate-pulse rounded bg-border" />
+        <ul className="mt-10 space-y-6">
+          {[0, 1, 2].map((i) => (
+            <li key={i} className="border-t border-border pt-4">
+              <div className="h-4 w-32 animate-pulse rounded bg-border" />
+              <div className="mt-3 h-6 w-2/3 animate-pulse rounded bg-border" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

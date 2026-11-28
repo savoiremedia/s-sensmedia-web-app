@@ -28,10 +28,14 @@ export default async function AdminShell({
   // Defense in depth — proxy.ts already guards /admin/*.
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/admin/login");
+  let user: { email: string | null } | null = null;
+  if (supabase) {
+    const {
+      data: { user: loggedInUser },
+    } = await supabase.auth.getUser();
+    user = loggedInUser;
+    if (!user) redirect("/admin/login");
+  }
 
   const statusRows = await db
     .select({ status: blogs.status, n: count() })
@@ -50,7 +54,7 @@ export default async function AdminShell({
     counts[row.status] = row.n;
   }
 
-  const email = user.email ?? "";
+  const email = user?.email ?? "";
 
   return (
     <>

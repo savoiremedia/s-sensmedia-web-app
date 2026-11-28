@@ -24,6 +24,12 @@ type Stat = {
   dot: string;
 };
 
+/**
+ * Live counts — never prerendered. `connection()` runs outside <Suspense>,
+ * so this segment blocks on the server (admin area, blocking is correct).
+ */
+export const instant = false;
+
 export default async function DashboardPage() {
   // Live counts — never prerendered.
   await connection();

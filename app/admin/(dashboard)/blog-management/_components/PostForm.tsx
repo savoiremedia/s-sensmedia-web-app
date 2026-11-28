@@ -296,7 +296,7 @@ export default function PostForm({
         </div>
 
         {/* ── Settings column ─────────────────────────── */}
-        <div className="grid h-fit content-start gap-5 self-start rounded-3xl border border-[#132B3F]/8 bg-white p-5 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
+        <div className="grid h-fit content-start gap-5 self-start rounded-3xl border border-[#132B3F]/8 bg-white p-5 lg:sticky lg:top-6  lg:overflow-y-auto">
           <div className="flex items-center justify-between gap-3">
             <p className="text-[0.65rem] font-bold tracking-[0.18em] text-[#132B3F]/70 uppercase">
               Publish

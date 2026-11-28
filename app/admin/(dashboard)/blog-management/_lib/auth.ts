@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 export async function requireUser() {
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
+  if (!supabase) return null;
   const {
     data: { user },
   } = await supabase.auth.getUser();

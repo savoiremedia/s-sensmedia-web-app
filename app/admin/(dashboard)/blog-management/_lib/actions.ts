@@ -3,6 +3,7 @@
 import { and, eq, ne } from "drizzle-orm";
 import DOMPurify from "isomorphic-dompurify";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { blogs, blogTags, categories, media, tags } from "@/lib/db/schema";
 import { createServiceClient } from "@/lib/supabase/admin";
@@ -287,4 +288,5 @@ export async function deletePost(formData: FormData): Promise<void> {
   await db.delete(blogs).where(eq(blogs.id, id));
 
   revalidateBlog();
+  redirect("/admin/blog-management");
 }
