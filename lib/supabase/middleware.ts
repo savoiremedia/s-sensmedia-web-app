@@ -4,11 +4,14 @@ import { type NextRequest, NextResponse } from "next/server";
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
+/**
+ * Creates a Supabase client for the request. When the Supabase env vars are
+ * missing it degrades gracefully instead of throwing — a missing client must
+ * never take down the whole site. Callers must check `supabase` before use.
+ */
 export const createClient = (request: NextRequest) => {
   if (!supabaseUrl || !supabaseKey) {
-    throw new Error(
-      "Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
-    );
+    return { supabase: null, supabaseResponse: NextResponse.next() };
   }
 
   let supabaseResponse = NextResponse.next({

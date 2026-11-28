@@ -7,7 +7,7 @@ export async function proxy(request: NextRequest) {
   const { supabase, supabaseResponse } = createClient(request);
   const { pathname } = request.nextUrl;
 
-  if (pathname.startsWith("/admin")) {
+  if (supabase && pathname.startsWith("/admin")) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
