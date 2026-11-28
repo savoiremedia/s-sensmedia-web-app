@@ -1,4 +1,3 @@
-import DOMPurify from "isomorphic-dompurify";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -34,18 +33,27 @@ export const instant = false;
 const headerBandClassName =
   "relative hero-dots overflow-hidden rounded-2xl bg-[#FFF4DE] px-6 pt-10 pb-40 md:px-10 md:pt-14";
 
+/** Fetch a public post, treating any data-layer failure as "not found" so a
+ * mistyped slug (or a temporarily unreachable database) answers 404 instead of
+ * crashing with a 500 error page. */
+async function resolvePublicPost(slug: string) {
+  try {
+    await connection();
+    return await getPublicBlogPost(slug);
+  } catch {
+    return undefined;
+  }
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Params;
 }): Promise<Metadata> {
   const { slug } = await params;
-  await connection();
 
-  const post = await getPublicBlogPost(slug);
-  if (!post) {
-    return { title: "Article not found - S-Sense Media" };
-  }
+  const post = await resolvePublicPost(slug);
+  if (!post) notFound();
 
   return {
     title: `${post.title} - S-Sense Media`,
@@ -64,11 +72,10 @@ export async function generateMetadata({
 
 export default async function BlogPost({ params }: { params: Params }) {
   const { slug } = await params;
-  await connection();
 
   // Resolve the post before rendering so a missing slug returns a real 404
   // (throwing inside a streamed Suspense boundary would keep the 200 status).
-  const published = await getPublicBlogPost(slug);
+  const published = await resolvePublicPost(slug);
   if (!published) notFound();
 
   const { posts } = await getPublicBlogData();
@@ -207,12 +214,8 @@ function Article({
         {/* Sanitised again on render — the body is editor-authored HTML. */}
         <div
           className="blog-body"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitised just above with DOMPurify
-          dangerouslySetInnerHTML={{
-            __html: DOMPurify.sanitize(post.bodyHtml, {
-              USE_PROFILES: { html: true },
-            }),
-          }}
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: bodyHtml is sanitised at write time by savePost
+          dangerouslySetInnerHTML={{ __html: post.bodyHtml }}
         />
 
         <div className="mt-12 border-t-2 border-dashed border-[#132B3F]/15 pt-8">

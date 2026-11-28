@@ -270,7 +270,9 @@ export async function uploadInlineImage(
 }
 
 export async function deletePost(formData: FormData): Promise<void> {
+  console.log("[deletePost] invoked, id=", JSON.stringify(formData.get("id")));
   const user = await requireUser();
+  console.log("[deletePost] user=", user?.id ?? "NULL");
   if (!user) return;
 
   const id = String(formData.get("id") ?? "");
