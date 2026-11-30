@@ -29,14 +29,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({
-    url: `${baseUrl}${route.replace(/&/g, "&")}`,
+    url: `${baseUrl}${route.replace(/&/g, "&amp;")}`,
   }));
 
   // Published posts come from Postgres, so newly published articles appear in
   // the sitemap without a redeploy.
   const { posts } = await getPublicBlogData();
   const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${baseUrl}/blogs/${post.slug.replace(/&/g, "&")}`,
+    url: `${baseUrl}/blogs/${post.slug.replace(/&/g, "&amp;")}`,
     lastModified: post.date,
   }));
 
