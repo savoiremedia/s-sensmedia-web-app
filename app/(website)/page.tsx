@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import CrossedRibbons from "@/components/CrossedRibbons";
+import { openGraphPage, twitterPage } from "./_lib/meta";
 import CtaBand from "@/components/CtaBand";
 import ClientVoice from "./_components/ClientVoice";
 import CommonQuestions from "./_components/CommonQuestions";
@@ -22,6 +23,18 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  openGraph: openGraphPage({
+    title: "S-Sense Media - Branding, marketing and web, one team",
+    description:
+      "S-Sense Media is a creative and digital marketing agency. Branding, campaigns and websites from one team - 120+ projects for brands across India.",
+    url: "/",
+    type: "website",
+  }),
+  twitter: twitterPage({
+    title: "S-Sense Media - Branding, marketing and web, one team",
+    description:
+      "S-Sense Media is a creative and digital marketing agency. Branding, campaigns and websites from one team - 120+ projects for brands across India.",
+  }),
 };
 
 export default function Home() {

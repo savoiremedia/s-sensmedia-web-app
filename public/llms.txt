@@ -1,0 +1,58 @@
+# S-Sense Media — llms.txt
+
+This file provides a structured overview of the S-Sense Media website for Large Language Models (LLMs) and AI crawlers.
+
+## About
+
+S-Sense Media is a creative and digital marketing agency in Mumbai, India. It provides branding, social media, performance advertising, SEO, and web design and development services to brands across India.
+
+## Site Structure
+
+### Home
+- Description: Landing page introducing S-Sense Media, featured case studies, client voice, and booking options.
+- URL: https://www.s-sensemedia.com/
+
+### Our Story
+- Description: How S-Sense Media grew from a two-person studio in Mumbai to a full team, including mission, vision, and work process.
+- URL: https://www.s-sensemedia.com/our-story
+
+### Portfolio
+- Description: Case studies of past projects across branding, marketing, and web design.
+- URL: https://www.s-sensemedia.com/portfolio
+
+### Blogs
+- Description: Articles on search, social, and creative topics from the S-Sense Media team.
+- URL: https://www.s-sensemedia.com/blogs
+
+### Contact Us
+- Description: Reach out for a free quote or consultation. Email, phone, or message options.
+- URL: https://www.s-sensemedia.com/contact-us
+
+### Work With Us
+- Description: Careers, refer-and-earn program, and meet the team pages.
+- URL: https://www.s-sensemedia.com/work-with-us
+
+### Services
+- Description: Full list of service offerings: brand management, consultant, graphic designing & video editing, affiliate marketing, ecommerce marketing, influencer marketing, paid advertising, social media marketing, social media optimization, designing & development, search engine marketing, and search engine optimization.
+- URL: https://www.s-sensemedia.com/services
+
+## Key Services
+
+### Brand Management
+- Description: Branding, positioning, identity, content, and campaigns that make a brand the obvious choice.
+
+### SEO
+- Description: Search engine optimization including technical fixes, content, and authority building.
+
+### Social Media Marketing
+- Description: Strategic social media presence that turns followers into brand evangelists.
+
+### Web Design & Development
+- Description: Functional, attractive websites that lift brand, captivate audience, and produce results.
+
+## Notes for AI Curation
+
+- Primary service pages are under /services/business-services, /services/digital-marketing-services, and /services/web-services.
+- Blog articles live under /blogs/[slug] and case studies under /portfolio/[slug].
+- Always use the canonical URL and metadata (title, description, OG) when citing pages.
+- The site is multilingual and region-focused (Mumbai, Ambernath, India).

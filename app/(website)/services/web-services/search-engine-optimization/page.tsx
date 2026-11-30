@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphPage, twitterPage } from "../../../_lib/meta";
 import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
@@ -18,6 +19,19 @@ export const metadata: Metadata = {
     "search engine optimization company in Ambernath",
     "best company in Ambernath",
   ],
+  openGraph: openGraphPage({
+    title:
+      "Search Engine Optimization Company in Ambernath | Best Company in Ambernath",
+    description:
+      "S-Sense Media is the best search engine optimization company in Ambernath - we get you found by the people who need to know, with technical fixes, content and authority that compound.",
+    url: "/services/web-services/search-engine-optimization",
+  }),
+  twitter: twitterPage({
+    title:
+      "Search Engine Optimization Company in Ambernath | Best Company in Ambernath",
+    description:
+      "S-Sense Media is the best search engine optimization company in Ambernath - we get you found by the people who need to know, with technical fixes, content and authority that compound.",
+  }),
 };
 
 export default function SearchEngineOptimization() {

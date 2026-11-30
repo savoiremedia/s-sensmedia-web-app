@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphPage, twitterPage } from "../../../_lib/meta";
 import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
@@ -16,6 +17,17 @@ export const metadata: Metadata = {
     "business consultant in Ambernath",
     "best company in Ambernath",
   ],
+  openGraph: openGraphPage({
+    title: "Business Consultant in Ambernath | Best Company in Ambernath",
+    description:
+      "S-Sense Media is the best business consultant company in Ambernath - data-driven strategy and creative that help you navigate the media landscape. Book a free 30-minute consultation.",
+    url: "/services/business-services/consultant",
+  }),
+  twitter: twitterPage({
+    title: "Business Consultant in Ambernath | Best Company in Ambernath",
+    description:
+      "S-Sense Media is the best business consultant company in Ambernath - data-driven strategy and creative that help you navigate the media landscape. Book a free 30-minute consultation.",
+  }),
 };
 
 export default function Consultant() {

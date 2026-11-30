@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import { getProjects } from "@/lib/constant/portfolio";
+import { openGraphPage, twitterPage } from "../_lib/meta";
 import CaseStudiesHero from "./_components/CaseStudiesHero";
 import WorkCaseStudiesList from "./_components/WorkCaseStudiesList";
 
@@ -17,6 +18,20 @@ export const metadata: Metadata = {
     "best company in Ambernath",
     "digital marketing agency Ambernath",
   ],
+  openGraph: openGraphPage({
+    title:
+      "Digital Marketing Company Near Me | Portfolio & Case Studies — S-Sense Media, Ambernath",
+    description:
+      "Looking for a digital marketing company near me in Ambernath, Mumbai? S-Sense Media is the best company in Ambernath — explore verified case studies across search, social, brand and web development.",
+    url: "/portfolio",
+    type: "website",
+  }),
+  twitter: twitterPage({
+    title:
+      "Digital Marketing Company Near Me | Portfolio & Case Studies — S-Sense Media, Ambernath",
+    description:
+      "Looking for a digital marketing company near me in Ambernath, Mumbai? S-Sense Media is the best company in Ambernath — explore verified case studies across search, social, brand and web development.",
+  }),
 };
 
 export default function CaseStudies() {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CrossedRibbons from "@/components/CrossedRibbons";
+import { openGraphPage, twitterPage } from "../../_lib/meta";
 import CtaBand from "@/components/CtaBand";
 import Benefits from "./_components/Benefits";
 import CareersHero from "./_components/CareersHero";
@@ -10,6 +11,18 @@ export const metadata: Metadata = {
   title: "Careers - S-Sense Media",
   description:
     "Join S-Sense Media - explore open roles in digital marketing, design and development, and apply in minutes.",
+  openGraph: openGraphPage({
+    title: "Careers - S-Sense Media",
+    description:
+      "Join S-Sense Media - explore open roles in digital marketing, design and development, and apply in minutes.",
+    url: "/work-with-us/careers",
+    type: "website",
+  }),
+  twitter: twitterPage({
+    title: "Careers - S-Sense Media",
+    description:
+      "Join S-Sense Media - explore open roles in digital marketing, design and development, and apply in minutes.",
+  }),
 };
 
 export default function Careers() {

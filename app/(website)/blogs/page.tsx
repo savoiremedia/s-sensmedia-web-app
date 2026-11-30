@@ -1,11 +1,24 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import BlogsResults from "./_components/BlogsResults";
+import { openGraphPage, twitterPage } from "../_lib/meta";
 
 export const metadata: Metadata = {
   title: "Blog - S-Sense Media",
   description:
     "Notes on search, social and creative from the S-Sense Media team - what we're learning on live accounts, written while it's still useful.",
+  openGraph: openGraphPage({
+    title: "Blog - S-Sense Media",
+    description:
+      "Notes on search, social and creative from the S-Sense Media team - what we're learning on live accounts, written while it's still useful.",
+    url: "/blogs",
+    type: "website",
+  }),
+  twitter: twitterPage({
+    title: "Blog - S-Sense Media",
+    description:
+      "Notes on search, social and creative from the S-Sense Media team - what we're learning on live accounts, written while it's still useful.",
+  }),
 };
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;

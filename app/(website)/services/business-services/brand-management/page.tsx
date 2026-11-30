@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphPage, twitterPage } from "../../../_lib/meta";
 import BusinessServiceHero from "@/app/(website)/_components/BusinesssServiceHero";
 import CtaBand from "@/components/CtaBand";
 import RelatedServices from "@/components/RelatedServices";
@@ -15,6 +16,17 @@ export const metadata: Metadata = {
     "brand management company in Ambernath",
     "best company in Ambernath",
   ],
+  openGraph: openGraphPage({
+    title: "Brand Management Company in Ambernath | Best Company in Ambernath",
+    description:
+      "S-Sense Media is the best brand management company in Ambernath - positioning, identity, content and campaigns that make you the obvious choice.",
+    url: "/services/business-services/brand-management",
+  }),
+  twitter: twitterPage({
+    title: "Brand Management Company in Ambernath | Best Company in Ambernath",
+    description:
+      "S-Sense Media is the best brand management company in Ambernath - positioning, identity, content and campaigns that make you the obvious choice.",
+  }),
 };
 
 export default function BrandManagement() {
