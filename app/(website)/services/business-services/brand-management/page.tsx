@@ -30,8 +30,72 @@ export const metadata: Metadata = {
 };
 
 export default function BrandManagement() {
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.s-sensemedia.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Brand Management",
+          item: "https://www.s-sensemedia.com/services/business-services/brand-management",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What does brand management include?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Brand management covers the full journey of a brand: positioning, identity, content and the campaigns that carry them. S-Sense Media builds, manages and grows brands end to end.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Where does S-Sense Media start when building a brand?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We start with positioning. In-depth research on market trends and customer behaviour shapes a clear position your competitors cannot copy. Messaging, identity and every campaign then build on it.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can brand management help my business?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "It gives you a consistent look and voice across your website, social media and every customer touchpoint. It also builds brand equity, creates loyal customers who return and recommend you, and keeps you out of the price war with creative positioning. As markets change, the brand stays current without losing what makes it recognisable.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Why choose S-Sense Media for brand management in Ambernath?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We bring sector experience across industries, strategies tailored to your business goals and one plan across online and offline. We use real-time analytics on every brand campaign and keep communication open at every stage. The first conversation is free.",
+          },
+        },
+      ],
+    },
+  ];
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <BusinessServiceHero
         eyeBrow="Brand strategy &amp; identity"
         title="Brand management that makes you the obvious choice"

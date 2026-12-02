@@ -36,6 +36,64 @@ export const metadata: Metadata = {
 };
 
 export default function SocialMediaMarketing() {
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.s-sensemedia.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Social Media Marketing",
+          item: "https://www.s-sensemedia.com/services/digital-marketing-services/social-media-marketing",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "How can a business maintain consistent social media engagement without posting every day?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "A planned content calendar, relevant posts, interactive stories, and regular audience engagement help businesses maintain an active social media presence without daily posting.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can social media marketing help convert followers into actual customers?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes, strategic content, targeted campaigns, clear calls to action, and engaging brand communication can encourage followers to explore services and make enquiries.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How do you identify which type of content works best for a brand on social media?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Content performance is evaluated through reach, saves, shares, comments, clicks, and audience responses to identify what resonates with the target audience.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can S-Sense Media manage social media campaigns across multiple platforms?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes, S-Sense Media supports social media strategy, content creation, scheduling, community management, advertising, and performance reporting across platforms.",
+          },
+        },
+      ],
+    },
+  ];
   return (
     <>
       <BusinessServiceHero

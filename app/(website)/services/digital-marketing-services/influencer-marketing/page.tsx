@@ -35,8 +35,72 @@ export const metadata: Metadata = {
 };
 
 export default function InfluencerMarketing() {
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.s-sensemedia.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Influencer Marketing",
+          item: "https://www.s-sensemedia.com/services/digital-marketing-services/influencer-marketing",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is influencer marketing?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Influencer marketing promotes brands through content creators who have an engaged audience and can influence purchasing decisions.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What influencer marketing services does S-Sense Media provide?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "S-Sense Media helps businesses with influencer identification, campaign planning, creator collaborations, content promotion, and campaign management.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How does influencer marketing benefit businesses?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "It helps increase brand awareness, build audience trust, improve engagement, and reach potential customers.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How does S-Sense Media choose the right influencers for a brand?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "S-Sense Media considers audience relevance, engagement, content quality, and brand compatibility when selecting influencers for campaigns.",
+          },
+        },
+      ],
+    },
+  ];
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <BusinessServiceHero
         eyeBrow="Influencer marketing"
         title="Influencer marketing that reaches the right people."

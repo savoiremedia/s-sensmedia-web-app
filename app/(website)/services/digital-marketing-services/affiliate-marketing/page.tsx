@@ -18,21 +18,87 @@ export const metadata: Metadata = {
     "best company in Ambernath",
   ],
   openGraph: openGraphPage({
-    title: "Affiliate Marketing Company in Ambernath | Best Company in Ambernath",
+    title:
+      "Affiliate Marketing Company in Ambernath | Best Company in Ambernath",
     description:
       "S-Sense Media is the best affiliate marketing company in Ambernath - become an affiliate partner with competitive commissions, real-time tracking and support.",
     url: "/services/digital-marketing-services/affiliate-marketing",
   }),
   twitter: twitterPage({
-    title: "Affiliate Marketing Company in Ambernath | Best Company in Ambernath",
+    title:
+      "Affiliate Marketing Company in Ambernath | Best Company in Ambernath",
     description:
       "S-Sense Media is the best affiliate marketing company in Ambernath - become an affiliate partner with competitive commissions, real-time tracking and support.",
   }),
 };
 
 export default function AffiliateMarketing() {
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.s-sensemedia.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Affiliate Marketing",
+          item: "https://www.s-sensemedia.com/services/digital-marketing-services/affiliate-marketing",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is affiliate marketing and how does it work?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Affiliate marketing is a performance-based marketing strategy where partners earn commissions by promoting products or services through unique referral links.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can I become an affiliate partner with S-Sense Media?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "You can join the S-Sense Media affiliate programme by submitting your interest and connecting with the team to explore partnership opportunities.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How do affiliate partners earn commissions?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Affiliate partners earn commissions on qualified leads or sales generated through their unique referral links, with performance tracked through a dashboard.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What are the benefits of affiliate marketing for businesses?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Affiliate marketing helps businesses expand their reach, attract targeted audiences, increase brand awareness, and generate sales with performance-based costs.",
+          },
+        },
+      ],
+    },
+  ];
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <BusinessServiceHero
         eyeBrow="Affiliate marketing"
         title="Extra earning potential: become an affiliate partner."

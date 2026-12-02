@@ -31,8 +31,72 @@ export const metadata: Metadata = {
 };
 
 export default function Consultant() {
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.s-sensemedia.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Consultant",
+          item: "https://www.s-sensemedia.com/services/business-services/consultant",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What does a business consultant at S-Sense Media do?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We help you cut through the complexity of the fast-moving media landscape and unlock the full potential of your business. We combine data-driven strategy, creative and execution, covering media mix planning, channel allocation and budget split.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What does every consulting engagement include?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Every engagement has three pillars. First, a comprehensive consultation where we understand your business goals, target market and budget, then draw up a plan to hit them. Second, a multi-channel approach covering social media, digital advertising, content marketing and PR. Third, continuous support, with ongoing guidance after the first consultation.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How is S-Sense Media's consulting different from a typical agency report?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We do not hand you a long PDF and disappear. We work as an embedded growth team with a dedicated growth pod, weekly sprints, shared dashboards and a direct channel with senior strategists, so strategy turns into measurable results.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can I talk to a consultant before committing?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. The first 30-minute conversation is free. There is no pitch deck, just questions about where your business is today and what we would do about it. You can book the call online, and no card is needed.",
+          },
+        },
+      ],
+    },
+  ];
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <BusinessServiceHero
         eyeBrow="Business strategy &amp; consulting"
         title="Navigate the evolving media landscape with confidence"

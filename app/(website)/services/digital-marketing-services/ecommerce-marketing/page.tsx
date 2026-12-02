@@ -33,8 +33,72 @@ export const metadata: Metadata = {
 };
 
 export default function EcommerceMarketing() {
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.s-sensemedia.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "E-commerce Marketing",
+          item: "https://www.s-sensemedia.com/services/digital-marketing-services/ecommerce-marketing",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is eCommerce marketing?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "eCommerce marketing involves promoting online stores through SEO, paid advertising, social media, and other digital strategies to increase traffic and sales.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What eCommerce marketing services does S-Sense Media offer?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "S-Sense Media offers eCommerce SEO, social media marketing, Google Ads, product promotion, and conversion-focused marketing strategies.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can eCommerce marketing increase online sales?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "It helps attract potential customers, improve product visibility, drive targeted traffic, and encourage more purchases.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Why choose S-Sense Media for eCommerce marketing services?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "S-Sense Media combines digital marketing strategies to improve online store visibility, reach relevant customers, and support business growth.",
+          },
+        },
+      ],
+    },
+  ];
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <BusinessServiceHero
         eyeBrow="E-commerce marketing"
         title="Unlock the power of e-commerce marketing."

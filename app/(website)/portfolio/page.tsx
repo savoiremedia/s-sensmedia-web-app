@@ -35,10 +35,74 @@ export const metadata: Metadata = {
 };
 
 export default function CaseStudies() {
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.s-sensemedia.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Portfolio",
+          item: "https://www.s-sensemedia.com/portfolio",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What types of projects can I explore in the S-Sense Media portfolio?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "The portfolio showcases creative and digital projects across website development, branding, graphic designing, SEO, and digital marketing.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can I find examples of work completed for businesses in different industries?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes, the portfolio highlights projects across different business categories, demonstrating varied creative approaches and digital solutions.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can I understand whether S-Sense Media's work matches my business requirements?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "You can review relevant project samples, design styles, digital solutions, and industry-specific work to evaluate their suitability for your business goals.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can businesses discuss a project similar to the ones featured in the portfolio?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes, businesses can contact S-Sense Media to discuss their requirements, explore suitable creative solutions, and understand how a similar project could be developed.",
+          },
+        },
+      ],
+    },
+  ];
   const projects = getProjects();
 
   return (
     <div className="pb-14 md:px-10 md:pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <CaseStudiesHero total={projects.length} />
 
       <section aria-label="Case Study Archive Deck">
