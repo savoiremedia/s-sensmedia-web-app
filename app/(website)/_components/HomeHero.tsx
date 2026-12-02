@@ -178,6 +178,7 @@ export default function HomeHero() {
                     alt=""
                     fill
                     sizes="96px"
+                    priority
                     className="object-cover transition-transform duration-500 ease-out group-hover/tile:scale-105 motion-reduce:transition-none"
                   />
                 </Link>

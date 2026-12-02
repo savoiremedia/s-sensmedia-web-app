@@ -140,6 +140,7 @@ export default function SplitScroll({
                 alt={image.alt}
                 fill
                 sizes="(min-width: 768px) 45vw, calc(100vw - 40px)"
+                priority
                 className="object-cover"
               />
             </div>
