@@ -5,6 +5,10 @@ import RollingText from "@/components/RollingText";
 import { Sparkle } from "@/app/(website)/_components/Doodles";
 import { buttonVariants } from "@/components/ui/button";
 
+function isExternalUrl(href: string): boolean {
+  return /^https?:\/\//i.test(href);
+}
+
 type CtaBandAction = {
   label: string;
   href: string;
@@ -69,6 +73,8 @@ export default function CtaBand({
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href={primary.href}
+                target={isExternalUrl(primary.href) ? "_blank" : undefined}
+                rel={isExternalUrl(primary.href) ? "noopener noreferrer" : undefined}
                 className={buttonVariants({ variant: "default", size: "lg" })}
               >
                 <RollingText>{primary.label}</RollingText>
@@ -76,6 +82,8 @@ export default function CtaBand({
               {secondary ? (
                 <Link
                   href={secondary.href}
+                  target={isExternalUrl(secondary.href) ? "_blank" : undefined}
+                  rel={isExternalUrl(secondary.href) ? "noopener noreferrer" : undefined}
                   className={buttonVariants({
                     variant: "outline",
                     size: "lg",

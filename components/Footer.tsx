@@ -144,6 +144,7 @@ export default function Footer({ year }: { year: number }) {
                 key={social.name}
                 href={social.href}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="flex size-10 items-center justify-center rounded-full border border-background/15 text-background/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-background/40 hover:text-background"
               >
                 <span className="sr-only">{social.name}</span>

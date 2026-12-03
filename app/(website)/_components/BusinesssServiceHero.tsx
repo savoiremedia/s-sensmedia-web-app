@@ -12,6 +12,10 @@ import Reveal from "@/components/Reveal";
 import ScrollShape from "@/components/ScrollShape";
 import TypingText from "@/components/TypingText";
 
+function isExternalUrl(href: string): boolean {
+  return /^https?:\/\//i.test(href);
+}
+
 type Content = {
   eyeBrow?: string;
   title: string;
@@ -85,6 +89,8 @@ export default function BusinessServiceHero({
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={primaryLink}
+                target={isExternalUrl(primaryLink) ? "_blank" : undefined}
+                rel={isExternalUrl(primaryLink) ? "noopener noreferrer" : undefined}
                 className={
                   "inline-flex items-center gap-2 rounded-full bg-[#FF8A5C] px-4 py-2 text-xs font-extrabold tracking-[0.16em] text-white uppercase shadow-lg transition-colors duration-300 hover:bg-[#FFF4DE] hover:text-[#132B3F] focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none"
                 }
@@ -95,6 +101,8 @@ export default function BusinessServiceHero({
               {secondaryLink && (
                 <Link
                   href={secondaryLink}
+                  target={isExternalUrl(secondaryLink) ? "_blank" : undefined}
+                  rel={isExternalUrl(secondaryLink) ? "noopener noreferrer" : undefined}
                   className={
                     "inline-flex items-center gap-2 rounded-full border-2 border-dashed border-[#FFF4DE]/40 px-4 py-2 text-xs font-extrabold tracking-[0.16em] text-[#FFF4DE] uppercase transition-colors duration-300 hover:border-[#FFF4DE] hover:bg-[#FFF4DE]/10 focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none"
                   }

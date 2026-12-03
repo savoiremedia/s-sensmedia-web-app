@@ -132,10 +132,11 @@ export default function NotFoundScene() {
         >
           <Image
             src="/logo.avif"
-            alt="S-Sense Media"
+            alt="S-Sense Media logo"
             width={100}
             height={100}
             priority
+            title="S-Sense Media"
             className="h-auto w-20 md:w-24"
           />
         </Link>

@@ -248,7 +248,7 @@ export default function WhyChooseChecklist() {
                         "https://calendly.com/s-sensemedia/30min"
                       }
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex mt-6 w-full border-l-8 border-r-8 hover:border-[#FF8A5C]  justify-center items-center gap-2 rounded-lg bg-[#FF8A5C] px-6 py-3 text-xs font-extrabold tracking-[0.16em] text-white uppercase shadow-lg transition-colors duration-300 hover:bg-[#FFF4DE] hover:text-[#132B3F] focus-visible:ring-[3px] focus-visible:ring-[#FFF4DE]/60 outline-none"
                     >
                       Book a 30-minute consultation

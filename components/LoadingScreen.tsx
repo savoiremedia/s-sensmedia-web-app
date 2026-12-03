@@ -125,10 +125,11 @@ export default function LoadingScreen({
       >
         <Image
           src="/logo.avif"
-          alt=""
+          alt="S-Sense Media logo"
           width={100}
           height={100}
           priority
+          title="S-Sense Media"
           className="h-auto w-24 md:w-28"
         />
 

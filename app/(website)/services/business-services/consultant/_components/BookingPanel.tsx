@@ -84,7 +84,7 @@ export default function BookingPanel() {
                 <a
                   href={CONSULTATION_CALENDLY_URL}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#132B3F] px-6 py-3 text-xs font-extrabold tracking-[0.16em] text-[#FFF4DE] uppercase transition-colors duration-300 hover:bg-[#FF8A5C] focus-visible:ring-[3px] focus-visible:ring-[#132B3F]/50 outline-none active:scale-[0.98]"
                 >
                   Book a 30-minute call

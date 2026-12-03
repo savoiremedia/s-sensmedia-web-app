@@ -20,10 +20,11 @@ export default function AdminSidebar({
       >
         <Image
           src="/logo.avif"
-          alt=""
+          alt="S-Sense Media logo"
           aria-hidden="true"
           width={36}
           height={36}
+          title="S-Sense Media"
           className="h-9 w-9"
         />
         <span className="text-base leading-none font-black tracking-tight text-[#132B3F]">

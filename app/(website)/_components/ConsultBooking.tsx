@@ -51,7 +51,7 @@ export default function ConsultBooking() {
                 <Link
                   href={CONSULTATION_CALENDLY_URL}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className={buttonVariants({ variant: "default", size: "lg" })}
                 >
                   <RollingText className="w-auto">Pick a time</RollingText>

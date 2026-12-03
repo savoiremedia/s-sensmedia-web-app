@@ -37,10 +37,11 @@ export default function AdminMobileBar({
         <Link href="/admin/dashboard" className="flex items-center gap-2">
           <Image
             src="/logo.avif"
-            alt=""
+            alt="S-Sense Media logo"
             aria-hidden="true"
             width={28}
             height={28}
+            title="S-Sense Media"
             className="h-7 w-7"
           />
           <span className="text-sm font-black tracking-tight text-[#132B3F]">
@@ -61,10 +62,11 @@ export default function AdminMobileBar({
             <SheetTitle className="flex items-center gap-2.5 text-left">
               <Image
                 src="/logo.avif"
-                alt=""
+                alt="S-Sense Media logo"
                 aria-hidden="true"
                 width={32}
                 height={32}
+                title="S-Sense Media"
                 className="h-8 w-8"
               />
               <span className="text-base font-black tracking-tight text-[#132B3F]">

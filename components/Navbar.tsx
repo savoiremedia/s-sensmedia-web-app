@@ -41,8 +41,9 @@ export default function Navbar() {
             src="/logo.avif"
             height={100}
             width={100}
-            alt="Logo"
+            alt="S-Sense Media logo"
             priority
+            title="S-Sense Media"
           />
         </Link>
 
@@ -112,7 +113,8 @@ export default function Navbar() {
                       src="/logo.avif"
                       height={70}
                       width={70}
-                      alt="Logo"
+                      alt="S-Sense Media logo"
+                      title="S-Sense Media"
                       priority
                     />
                   </Link>
