@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.s-sensemedia.com";
 const SITE_NAME = "S-Sense Media";
-const OG_IMAGE = "/bg.jpg";
+const OG_IMAGE = "/bg.webp";
 const OG_IMAGE_ALT = "S-Sense Media — creative and digital marketing agency";
 
 /** Build page-specific openGraph that merges with the layout-level defaults

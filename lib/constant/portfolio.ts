@@ -111,16 +111,16 @@ export const PROJECTS: Project[] = [
     description:
       "A design studio needed a flagship site that treats the portfolio as the product: full-bleed work, clean grids and a contact path that turns browsers into enquiries.",
     cover: {
-      src: "/assets/Portfolio/sapana-design-1.png",
+      src: "/assets/Portfolio/sapana-design-1.webp",
       alt: "Sapana Design Studio homepage hero",
     },
     gallery: [
       {
-        src: "/assets/Portfolio/sapana-design-2.png",
+        src: "/assets/Portfolio/sapana-design-2.webp",
         alt: "Sapana Design Studio portfolio grid",
       },
       {
-        src: "/assets/Portfolio/sapna-design-3.png",
+        src: "/assets/Portfolio/sapna-design-3.webp",
         alt: "Sapana Design Studio project detail page",
       },
     ],
@@ -162,16 +162,16 @@ export const PROJECTS: Project[] = [
     description:
       "A Malviya Nagar aesthetic clinic needed a site that sells trust before the first consultation: 16+ years of credentials, 15+ treatment lines, and a book-an-appointment flow that turns browsers into patients.",
     cover: {
-      src: "/assets/Portfolio/drmahuaclinic-1.png",
+      src: "/assets/Portfolio/drmahuaclinic-1.webp",
       alt: "Dr. Mahua's Aesthetic Clinic homepage hero",
     },
     gallery: [
       {
-        src: "/assets/Portfolio/drmahuaclinic-2.png",
+        src: "/assets/Portfolio/drmahuaclinic-2.webp",
         alt: "Dr. Mahua's Aesthetic Clinic about section",
       },
       {
-        src: "/assets/Portfolio/drmahuaclinic-3.png",
+        src: "/assets/Portfolio/drmahuaclinic-3.webp",
         alt: "Dr. Mahua's Aesthetic Clinic services",
       },
     ],
@@ -212,12 +212,12 @@ export const PROJECTS: Project[] = [
     description:
       "A study-abroad consultancy needed an Instagram that mentors, not just markets: guidance posts, new courses, delegate visits and student success spotlights that build trust with students and parents.",
     cover: {
-      src: "/assets/Portfolio/thementorscircle-smm-1.png",
+      src: "/assets/Portfolio/thementorscircle-smm-1.webp",
       alt: "The Mentors Circle Instagram feed",
     },
     gallery: [
       {
-        src: "/assets/Portfolio/thementorscircle-smm-2.png",
+        src: "/assets/Portfolio/thementorscircle-smm-2.webp",
         alt: "The Mentors Circle Instagram highlights",
       },
     ],
@@ -258,12 +258,12 @@ export const PROJECTS: Project[] = [
     description:
       "Savoire Media helps real estate brands scale with result-driven digital marketing — the Instagram feed carries that same 'leads to loyalty' growth-engine voice to developers and channel partners.",
     cover: {
-      src: "/assets/Portfolio/savoiremedia-smm-1.png",
+      src: "/assets/Portfolio/savoiremedia-smm-1.webp",
       alt: "Savoire Media Instagram feed",
     },
     gallery: [
       {
-        src: "/assets/Portfolio/savoiremedia-smm-2.png",
+        src: "/assets/Portfolio/savoiremedia-smm-2.webp",
         alt: "Savoire Media Instagram services",
       },
     ],
@@ -304,12 +304,12 @@ export const PROJECTS: Project[] = [
     description:
       "A Bengaluru laser & skin clinic needed an Instagram that educates like a doctor: clinical reels on evidence-based aesthetics and metabolic health, run by Dr. Vinita Sharma.",
     cover: {
-      src: "/assets/Portfolio/dermaglo-smm-1.png",
+      src: "/assets/Portfolio/dermaglo-smm-1.webp",
       alt: "DermaGLO Instagram feed",
     },
     gallery: [
       {
-        src: "/assets/Portfolio/dermaglo-smm-2.png",
+        src: "/assets/Portfolio/dermaglo-smm-2.webp",
         alt: "DermaGLO Instagram reels",
       },
     ],
@@ -351,20 +351,20 @@ export const PROJECTS: Project[] = [
     description:
       "A 20-year aesthetic clinic in Chandigarh needed a conversion-first site: online appointments, treatment pages for 8 core services, gallery and testimonials that turn searchers into bookings.",
     cover: {
-      src: "/assets/Portfolio/panacheskinclinic-1.png",
+      src: "/assets/Portfolio/panacheskinclinic-1.webp",
       alt: "Panache Skin Clinic homepage hero",
     },
     gallery: [
       {
-        src: "/assets/Portfolio/panacheskinclinic-2.png",
+        src: "/assets/Portfolio/panacheskinclinic-2.webp",
         alt: "Panache Skin Clinic treatments page",
       },
       {
-        src: "/assets/Portfolio/panacheskinclinic-3.png",
+        src: "/assets/Portfolio/panacheskinclinic-3.webp",
         alt: "Panache Skin Clinic gallery",
       },
       {
-        src: "/assets/Portfolio/panacheskinclinic-4.png",
+        src: "/assets/Portfolio/panacheskinclinic-4.webp",
         alt: "Panache Skin Clinic testimonials",
       },
     ],
@@ -406,16 +406,16 @@ export const PROJECTS: Project[] = [
     description:
       "A premium Bengaluru dermatology clinic needed a site as advanced as its technology: physician-designed treatments, women's/men's/bridal programs, and a one-click consultation flow.",
     cover: {
-      src: "/assets/Portfolio/dermaglo-1.png",
+      src: "/assets/Portfolio/dermaglo-1.webp",
       alt: "DermaGLO homepage hero",
     },
     gallery: [
       {
-        src: "/assets/Portfolio/dermaglo-2.png",
+        src: "/assets/Portfolio/dermaglo-2.webp",
         alt: "DermaGLO services grid",
       },
       {
-        src: "/assets/Portfolio/dermaglo-3.png",
+        src: "/assets/Portfolio/dermaglo-3.webp",
         alt: "DermaGLO doctor-led care section",
       },
     ],
@@ -457,16 +457,16 @@ export const PROJECTS: Project[] = [
     description:
       "A new professional association for aesthetic doctors needed a membership hub that builds credibility: education, safety and advocacy campaigns, CME programs and a community archive.",
     cover: {
-      src: "/assets/Portfolio/theaadi-1.png",
+      src: "/assets/Portfolio/theaadi-1.webp",
       alt: "The AADI homepage hero",
     },
     gallery: [
       {
-        src: "/assets/Portfolio/theaadi-2.png",
+        src: "/assets/Portfolio/theaadi-2.webp",
         alt: "The AADI campaigns section",
       },
       {
-        src: "/assets/Portfolio/theaadi-3.png",
+        src: "/assets/Portfolio/theaadi-3.webp",
         alt: "The AADI visual archive",
       },
     ],
@@ -507,16 +507,16 @@ export const PROJECTS: Project[] = [
     description:
       "A handcrafted gold-plated jewellery label needed an online store that looks as premium as the product: shop-the-look grids, curated collections and trust signals that turn browsing into orders.",
     cover: {
-      src: "/assets/Portfolio/theanayacollections-1.png",
+      src: "/assets/Portfolio/theanayacollections-1.webp",
       alt: "The Anaya Collections storefront hero",
     },
     gallery: [
       {
-        src: "/assets/Portfolio/theanayacollections-2.png",
+        src: "/assets/Portfolio/theanayacollections-2.webp",
         alt: "The Anaya Collections shop the look section",
       },
       {
-        src: "/assets/Portfolio/theanayacollections-3.png",
+        src: "/assets/Portfolio/theanayacollections-3.webp",
         alt: "The Anaya Collections collections grid",
       },
     ],
@@ -558,20 +558,20 @@ export const PROJECTS: Project[] = [
     description:
       "An overseas education consultancy needed a site that earns trust before the first call: destination pages, scholarship strategy, visa prep and a free counselling flow, all priced at zero.",
     cover: {
-      src: "/assets/Portfolio/thementorcircle-1.png",
+      src: "/assets/Portfolio/thementorcircle-1.webp",
       alt: "The Mentors Circle homepage hero",
     },
     gallery: [
       {
-        src: "/assets/Portfolio/thementorcircle-2.png",
+        src: "/assets/Portfolio/thementorcircle-2.webp",
         alt: "The Mentors Circle destinations overview",
       },
       {
-        src: "/assets/Portfolio/thementorcircle-3.png",
+        src: "/assets/Portfolio/thementorcircle-3.webp",
         alt: "The Mentors Circle application support section",
       },
       {
-        src: "/assets/Portfolio/thementorcircle-4.png",
+        src: "/assets/Portfolio/thementorcircle-4.webp",
         alt: "The Mentors Circle student stories",
       },
     ],
@@ -613,20 +613,20 @@ export const PROJECTS: Project[] = [
     description:
       "A 28-year Kalyan developer needed a site that sells Roman-grandeur living: project showcases with specs, inspirational themes, video galleries and enquiry CTAs on every card.",
     cover: {
-      src: "/assets/Portfolio/tharwaniinfrastructures-1.png",
+      src: "/assets/Portfolio/tharwaniinfrastructures-1.webp",
       alt: "Tharwani Infrastructures hero banner",
     },
     gallery: [
       {
-        src: "/assets/Portfolio/tharwaniinfrastructures-2.png",
+        src: "/assets/Portfolio/tharwaniinfrastructures-2.webp",
         alt: "Tharwani Infrastructures project showcase",
       },
       {
-        src: "/assets/Portfolio/tharwaniinfrastructures-3.png",
+        src: "/assets/Portfolio/tharwaniinfrastructures-3.webp",
         alt: "Tharwani Infrastructures inspiration themes",
       },
       {
-        src: "/assets/Portfolio/tharwaniinfrastructures-4.png",
+        src: "/assets/Portfolio/tharwaniinfrastructures-4.webp",
         alt: "Tharwani Infrastructures gallery and stats",
       },
     ],

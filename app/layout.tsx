@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/bg.jpg",
+        url: "/bg.webp",
         alt: "S-Sense Media — creative and digital marketing agency",
       },
     ],
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/bg.jpg"],
+    images: ["/bg.webp"],
   },
   robots: {
     index: true,
