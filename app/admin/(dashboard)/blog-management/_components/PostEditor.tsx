@@ -15,8 +15,6 @@ import {
   useMemo,
   useState,
 } from "react";
-import { toast } from "sonner";
-import { uploadInlineImage } from "../_lib/actions";
 import { toBlockNoteBlocks } from "../_lib/blocks";
 
 /**
@@ -84,18 +82,10 @@ function BlockNoteEditor({
   initialContent: PartialBlock[];
   onBodyChange: (body: unknown[], html: string) => void;
 }) {
+  // No `uploadFile` on purpose: images are inserted by URL. BlockNote drops its
+  // Upload tab entirely when this is undefined, leaving the Embed (URL) tab.
   const editor = useCreateBlockNote({
     initialContent: initialContent.length > 0 ? initialContent : undefined,
-    uploadFile: async (file) => {
-      const result = await uploadInlineImage(file);
-      if (!result.ok) {
-        toast.error("Image could not be uploaded", {
-          description: result.error,
-        });
-        throw new Error(result.error);
-      }
-      return result.url;
-    },
   });
 
   useEditorChange(() => {

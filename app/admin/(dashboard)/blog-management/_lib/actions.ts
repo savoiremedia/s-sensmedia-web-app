@@ -5,7 +5,6 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { blogs, blogTags, categories, media, tags } from "@/lib/db/schema";
 import { sanitizePostHtml } from "@/lib/sanitize";
-import { createServiceClient } from "@/lib/supabase/admin";
 import { requireUser } from "./auth";
 import { toBlockNoteBlocks } from "./blocks";
 import {
@@ -20,8 +19,6 @@ export type SaveResult =
   | { ok: true; id: string; slug: string }
   | { ok: false; error: string };
 
-const MAX_IMAGE_BYTES = 2 * 1024 * 1024; // 2 MB — inline editor images only.
-const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -233,56 +230,6 @@ export async function savePost(input: SavePostInput): Promise<SaveResult> {
 
   revalidateBlog();
   return { ok: true, id, slug: data.slug };
-}
-
-async function storeImage(
-  file: File,
-  folder: string,
-): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
-  if (!file || file.size === 0) {
-    return { ok: false, error: "Choose an image first." };
-  }
-  if (file.size > MAX_IMAGE_BYTES) {
-    return { ok: false, error: "Images must be 2 MB or smaller." };
-  }
-  if (!IMAGE_TYPES.includes(file.type)) {
-    return { ok: false, error: "Use a JPEG, PNG, WebP or AVIF image." };
-  }
-
-  const ext = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
-  const path = `${folder}/${crypto.randomUUID()}.${ext}`;
-  const supabase = createServiceClient();
-  if (!supabase) {
-    return {
-      ok: false,
-      error:
-        "Image uploads are not configured on this deployment — add SUPABASE_SERVICE_ROLE_KEY to the Vercel environment variables.",
-    };
-  }
-
-  const { error } = await supabase.storage
-    .from("blog-media")
-    .upload(path, file, { contentType: file.type, upsert: false });
-  if (error) return { ok: false, error: `Upload failed: ${error.message}` };
-
-  const {
-    data: { publicUrl },
-  } = supabase.storage.from("blog-media").getPublicUrl(path);
-  return { ok: true, url: publicUrl };
-}
-
-/** Inline images pasted into the BlockNote editor. Returns the public URL. */
-export async function uploadInlineImage(
-  file: File,
-): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
-  const user = await requireUser();
-  if (!user)
-    return {
-      ok: false,
-      error:
-        "Your session expired or could not be verified. Sign in again and retry.",
-    };
-  return storeImage(file, "inline");
 }
 
 export type DeleteResult = { ok: true } | { ok: false; error: string };

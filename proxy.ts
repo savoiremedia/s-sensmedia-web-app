@@ -5,6 +5,31 @@ import { createClient } from "@/lib/supabase/middleware";
 const LOGIN_PATH = "/admin/login";
 const BLOG_SLUG_PATTERN = /^\/blogs\/([^/]+)\/?$/;
 
+/** Routes where a scheduled post going live can change what is rendered. */
+function showsPostState(pathname: string): boolean {
+  return (
+    pathname === "/" ||
+    pathname === "/blogs" ||
+    pathname.startsWith("/blogs/") ||
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/")
+  );
+}
+
+/**
+ * Promote any post whose scheduled time has just passed, so `status` flips to
+ * `published` without a cron job. Imported lazily for the same reason as
+ * `isVisibleBlogSlug`: `lib/db` throws at module scope without DATABASE_URL.
+ */
+async function promoteDuePosts() {
+  try {
+    const { promoteDueScheduledPosts } = await import("@/lib/blogs/scheduler");
+    await promoteDueScheduledPosts();
+  } catch {
+    // Never let scheduling bookkeeping break a request.
+  }
+}
+
 /**
  * A blog slug is publicly visible when it is published, or scheduled and the
  * scheduled time has already passed — the same rule as `visiblePosts()` in
@@ -44,6 +69,13 @@ async function isVisibleBlogSlug(slug: string): Promise<boolean> {
 export async function proxy(request: NextRequest) {
   const { supabase, supabaseResponse } = createClient(request);
   const { pathname } = request.nextUrl;
+
+  // A scheduled post flips to `published` the first time someone loads a page
+  // that can show it. The public site already treats a due schedule as live,
+  // so this only keeps the admin status/badges in sync — no cron needed.
+  if (showsPostState(pathname)) {
+    await promoteDuePosts();
+  }
 
   // A missing or unpublished slug has to answer with a real 404 status. The
   // page itself calls notFound(), but by then the shell has already been
