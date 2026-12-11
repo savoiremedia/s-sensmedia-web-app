@@ -16,7 +16,54 @@ import WorksheetHead from "./WorksheetHead";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export default function TargetingControls() {
+export type TargetingControlsData = {
+  headTitle: string;
+  headSupport: string;
+  chip: string;
+  barLabel: string;
+  barStatus: string;
+  controls: typeof TARGET_CONTROLS;
+  arrow: string;
+  stopHeading: string;
+  stopDescription: string;
+  stopFootnote: string;
+  keywords: typeof NEGATIVE_KEYWORDS;
+};
+
+export const DEFAULT_DATA: TargetingControlsData = {
+  headTitle: "You decide who's worth paying for",
+  headSupport:
+    "Spend follows intent, not volume. Most of the savings we find come from the searches we turn off, not the ones we add.",
+  chip: "four dials · one rule",
+  barLabel: "campaign settings",
+  barStatus: "live — mumbai · office chairs",
+  controls: TARGET_CONTROLS,
+  arrow: "→",
+  stopHeading: "the stop list — never billed",
+  stopDescription:
+    "Searches that can’t end in a sale are crossed off at the keyword level — so they can never spend.",
+  stopFootnote: "every crossed-off search is budget kept",
+  keywords: NEGATIVE_KEYWORDS,
+};
+
+export default function TargetingControls({
+  data = DEFAULT_DATA,
+}: {
+  data?: TargetingControlsData;
+}) {
+  const {
+    headTitle,
+    headSupport,
+    chip,
+    barLabel,
+    barStatus,
+    controls,
+    arrow,
+    stopHeading,
+    stopDescription,
+    stopFootnote,
+    keywords,
+  } = data;
   const reduced = useReducedMotion();
 
   return (
@@ -29,10 +76,7 @@ export default function TargetingControls() {
         <Halftone className="absolute top-16 right-0 hidden size-16 text-[#132B3F]/10 lg:block" />
       </DoodleLayer>
 
-      <WorksheetHead
-        title="You decide who's worth paying for"
-        support="Spend follows intent, not volume. Most of the savings we find come from the searches we turn off, not the ones we add."
-      />
+      <WorksheetHead data={{ title: headTitle, support: headSupport }} />
 
       <div className="relative mt-14 grid gap-10 md:mt-16 lg:grid-cols-12 lg:items-start lg:gap-12">
         <motion.div
@@ -56,24 +100,24 @@ export default function TargetingControls() {
               }
               className="absolute -top-5 left-6 z-10 rotate-[-2.5deg] rounded-sm border-2 border-[#132B3F] bg-[#FFD84D] px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#132B3F] shadow-md"
             >
-              four dials &middot; one rule
+              {chip}
             </motion.span>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#132B3F]/15 px-5 py-3.5 md:px-8">
               <span className="font-mono text-[0.65rem] tracking-[0.18em] text-[#132B3F]/60 lowercase">
-                campaign settings
+                {barLabel}
               </span>
               <span className="flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.14em] text-[#132B3F]/55 lowercase">
                 <span aria-hidden="true" className="relative flex size-1.5">
                   <span className="motion-reduce:animate-none absolute inline-flex size-full animate-ping rounded-full bg-[#FF8A5C]/60" />
                   <span className="relative inline-flex size-1.5 rounded-full bg-[#FF8A5C]" />
                 </span>
-                live &mdash; mumbai &middot; office chairs
+                {barStatus}
               </span>
             </div>
 
             <div>
-              {TARGET_CONTROLS.map(({ label, options, active }, index) => (
+              {controls.map(({ label, options, active }, index) => (
                 <motion.div
                   key={label}
                   initial={
@@ -108,7 +152,7 @@ export default function TargetingControls() {
                       </h3>
                     </div>
                     <span className="font-mono text-[0.65rem] tracking-[0.12em] text-[#132B3F]/45 lowercase">
-                      &rarr; {options[active]}
+                      {arrow} {options[active]}
                     </span>
                   </div>
 
@@ -160,15 +204,14 @@ export default function TargetingControls() {
 
           <div className="relative overflow-hidden rounded-xl bg-[#132B3F] p-6 shadow-[0_40px_80px_-45px_rgba(19,43,63,0.65)] md:p-7">
             <p className="flex uppercase items-center gap-2.5 font-mono text-[0.65rem] font-semibold  text-[#FFF4DE]/70 ">
-              the stop list &mdash; never billed
+              {stopHeading}
             </p>
             <p className="mt-3 text-[1.05rem] leading-relaxed text-[#FFF4DE]/70">
-              Searches that can&rsquo;t end in a sale are crossed off at the
-              keyword level &mdash; so they can never spend.
+              {stopDescription}
             </p>
 
             <div className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-3.5">
-              {NEGATIVE_KEYWORDS.map((keyword, index) => (
+              {keywords.map((keyword, index) => (
                 <motion.span
                   key={keyword}
                   initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
@@ -207,7 +250,7 @@ export default function TargetingControls() {
             </div>
 
             <p className="mt-7 border-t border-dashed border-[#FFF4DE]/20 pt-4 font-mono text-[0.65rem] tracking-widest text-[#FFF4DE]/55 lowercase">
-              every crossed-off search is budget kept
+              {stopFootnote}
             </p>
           </div>
         </motion.div>

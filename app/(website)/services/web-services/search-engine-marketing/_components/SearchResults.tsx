@@ -34,7 +34,65 @@ function Tape({ className }: { className?: string }) {
   );
 }
 
-export default function SearchResults() {
+export type SearchResultsData = {
+  headTitle: string;
+  headSupport: string;
+  query: typeof SEM_QUERY;
+  resultCount: string;
+  results: typeof SPONSORED_RESULTS;
+  placeholder: typeof ORGANIC_PLACEHOLDER;
+  sponsoredBadge: string;
+  sponsoredInitial: string;
+  positionBadge: string;
+  organicInitial: string;
+  organicBadge: string;
+  sticker: string;
+  urlPrefix: string;
+  queryLabel: string;
+  statsLabel: string;
+};
+
+export const DEFAULT_DATA: SearchResultsData = {
+  headTitle: "Be the first name they see",
+  headSupport:
+    "When someone types a query with buying intent, there are two kinds of result. We work on the one at the very top - and on making the click worth paying for. The best company in Ambernath for search engine marketing.",
+  query: SEM_QUERY,
+  resultCount: "About 14,300 results (0.38 seconds)",
+  results: SPONSORED_RESULTS,
+  placeholder: ORGANIC_PLACEHOLDER,
+  sponsoredBadge: "Sponsored",
+  sponsoredInitial: "y",
+  positionBadge: "Position 01",
+  organicInitial: "d",
+  organicBadge: "Not seen",
+  sticker: "The click you’re buying",
+  urlPrefix: "google.com/search?q=",
+  queryLabel: "query —",
+  statsLabel: "14,300 results · 0.38 seconds",
+};
+
+export default function SearchResults({
+  data = DEFAULT_DATA,
+}: {
+  data?: SearchResultsData;
+}) {
+  const {
+    headTitle,
+    headSupport,
+    query,
+    resultCount,
+    results,
+    placeholder,
+    sponsoredBadge,
+    sponsoredInitial,
+    positionBadge,
+    organicInitial,
+    organicBadge,
+    sticker,
+    urlPrefix,
+    queryLabel,
+    statsLabel,
+  } = data;
   const reduced = useReducedMotion();
 
   return (
@@ -46,10 +104,7 @@ export default function SearchResults() {
         <PlusGrid className="absolute bottom-12 left-[3%] hidden size-12 text-[#132B3F]/12 xl:block" />
       </DoodleLayer>
 
-      <WorksheetHead
-        title="Be the first name they see"
-        support="When someone types a query with buying intent, there are two kinds of result. We work on the one at the very top - and on making the click worth paying for. The best company in Ambernath for search engine marketing."
-      />
+      <WorksheetHead data={{ title: headTitle, support: headSupport }} />
 
       <div className="relative mx-auto mt-16 ">
         <motion.div
@@ -77,7 +132,8 @@ export default function SearchResults() {
                 ))}
               </span>
               <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-[#132B3F]/55">
-                google.com/search?q={SEM_QUERY}
+                {urlPrefix}
+                {query}
               </span>
             </div>
 
@@ -88,16 +144,16 @@ export default function SearchResults() {
                   className="size-4 shrink-0 text-[#132B3F]/60"
                 />
                 <span className="truncate text-sm md:text-base font-medium text-[#132B3F]">
-                  {SEM_QUERY}
+                  {query}
                 </span>
               </div>
 
               <p className="mt-4 font-mono text-[11px] text-[#132B3F]/60">
-                About 14,300 results (0.38 seconds)
+                {resultCount}
               </p>
 
               <div role="list" className="mt-5">
-                {SPONSORED_RESULTS.map((result, index) => (
+                {results.map((result, index) => (
                   <motion.article
                     key={result.displayUrl}
                     role="listitem"
@@ -140,17 +196,17 @@ export default function SearchResults() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-[#132B3F]/20 text-[10px] font-semibold text-[#132B3F]/70">
-                          y
+                          {sponsoredInitial}
                         </span>
                         <span className="truncate font-mono text-[11px] text-[#132B3F]/60">
                           {result.displayUrl}
                         </span>
                         <span className="shrink-0 rounded-sm border border-[#132B3F]/20 px-1.5 py-0.5 font-mono text-[10px] text-[#132B3F]/60">
-                          Sponsored
+                          {sponsoredBadge}
                         </span>
                         {index === 0 && (
                           <span className="shrink-0 font-mono text-[10px] font-bold tracking-[0.1em] text-[#C2521F] uppercase">
-                            Position 01
+                            {positionBadge}
                           </span>
                         )}
                       </div>
@@ -197,20 +253,20 @@ export default function SearchResults() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-[#132B3F]/20 text-[10px] font-semibold text-[#132B3F]/50">
-                        d
+                        {organicInitial}
                       </span>
                       <span className="truncate font-mono text-[11px] text-[#132B3F]/50">
-                        {ORGANIC_PLACEHOLDER.displayUrl}
+                        {placeholder.displayUrl}
                       </span>
                       <span className="shrink-0 border-b border-dashed border-[#132B3F]/40 pb-px font-mono text-[10px] tracking-[0.08em] text-[#132B3F]/50 uppercase">
-                        Not seen
+                        {organicBadge}
                       </span>
                     </div>
                     <p className="mt-1.5 text-[1.0625rem] leading-snug font-bold text-[#132B3F]/80">
-                      {ORGANIC_PLACEHOLDER.headline}
+                      {placeholder.headline}
                     </p>
                     <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-[#132B3F]/60">
-                      {ORGANIC_PLACEHOLDER.description}
+                      {placeholder.description}
                     </p>
                   </div>
                 </motion.article>
@@ -229,17 +285,17 @@ export default function SearchResults() {
             }
             className="absolute -right-3 -bottom-4 z-10 rotate-3 rounded-sm border-2 border-[#132B3F] bg-[#FFD84D] px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[#132B3F] uppercase shadow-lg"
           >
-            The click you&rsquo;re buying
+            {sticker}
           </motion.span>
         </motion.div>
       </div>
 
       <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-[#132B3F]/15 pt-4">
         <span className="font-mono text-[11px] text-[#132B3F]/65">
-          query &mdash; {SEM_QUERY}
+          {queryLabel} {query}
         </span>
         <span className="font-mono text-[11px] text-[#132B3F]/65">
-          14,300 results &middot; 0.38 seconds
+          {statsLabel}
         </span>
       </div>
     </section>

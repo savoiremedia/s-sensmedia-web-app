@@ -22,28 +22,62 @@ import ScrollReveal, {
 import ScrollShape from "@/components/ScrollShape";
 import { cn } from "@/lib/utils";
 
-const NAV_LINKS = ["Work", "Services", "About", "Journal"];
-
-const CARD_NOTES = [
-  "Built to load quickly on a mid-range phone",
-  "Edited by your team without a developer",
-  "Structured so search engines can read it",
-];
-
-const BLOCK_TAGS = [
-  { index: "01", label: "Header" },
-  { index: "02", label: "Hero" },
-  { index: "03", label: "Action" },
-  { index: "04", label: "Cards" },
-] as const;
-
-const BLUEPRINT_FACTS = [
-  { value: "04", label: "Blocks" },
-  { value: "03", label: "Breakpoints" },
-  { value: "01", label: "Page" },
-] as const;
-
 const CROP_PATH = "M0 12V0h12M28 0h12v12M40 28v12H28M12 40H0V28";
+
+export type SiteSkeletonData = {
+  heading: string;
+  description: string;
+  frameUrl: string;
+  navLinks: string[];
+  cardNotes: string[];
+  blockTags: { index: string; label: string }[];
+  blockNotes: string[];
+  blueprintFacts: { value: string; label: string }[];
+  brandName: string;
+  enquireLabel: string;
+  heroLine: string;
+  primaryCta: string;
+  secondaryCta: string;
+  liveBadge: string;
+  buildSheetLabel: string;
+};
+
+export const DEFAULT_DATA: SiteSkeletonData = {
+  heading: "Structure first. Everything else follows.",
+  description:
+    "Before a single colour is chosen we settle what every page has to do - for the visitor, and for the business behind the site.",
+  frameUrl: "https://yourbrand.in",
+  navLinks: ["Work", "Services", "About", "Journal"],
+  cardNotes: [
+    "Built to load quickly on a mid-range phone",
+    "Edited by your team without a developer",
+    "Structured so search engines can read it",
+  ],
+  blockTags: [
+    { index: "01", label: "Header" },
+    { index: "02", label: "Hero" },
+    { index: "03", label: "Action" },
+    { index: "04", label: "Cards" },
+  ],
+  blockNotes: [
+    "Four links. The rest lives in the footer.",
+    "One sentence that says what you sell.",
+    "One action we want. The other is a way out.",
+    "Three cards that stack on a phone.",
+  ],
+  blueprintFacts: [
+    { value: "04", label: "Blocks" },
+    { value: "03", label: "Breakpoints" },
+    { value: "01", label: "Page" },
+  ],
+  brandName: "yourbrand",
+  enquireLabel: "Enquire",
+  heroLine: "Considered design for growing businesses",
+  primaryCta: "Start a project",
+  secondaryCta: "See our work",
+  liveBadge: "Live",
+  buildSheetLabel: "Build sheet",
+};
 
 function CropMarks({ className }: { className?: string }) {
   const reduced = useReducedMotion();
@@ -113,7 +147,28 @@ function Block({
   );
 }
 
-export default function SiteSkeleton() {
+export default function SiteSkeleton({
+  data = DEFAULT_DATA,
+}: {
+  data?: SiteSkeletonData;
+}) {
+  const {
+    heading,
+    description,
+    frameUrl,
+    navLinks,
+    cardNotes,
+    blockTags,
+    blockNotes,
+    blueprintFacts,
+    brandName,
+    enquireLabel,
+    heroLine,
+    primaryCta,
+    secondaryCta,
+    liveBadge,
+    buildSheetLabel,
+  } = data;
   const frameRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
@@ -179,13 +234,12 @@ export default function SiteSkeleton() {
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
-              Structure first. Everything else follows.
+              {heading}
             </h2>
             <Squiggle aria-hidden="true" className="mt-4 w-40 text-[#FF8A5C]" />
           </div>
           <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
-            Before a single colour is chosen we settle what every page has to do
-            - for the visitor, and for the business behind the site.
+            {description}
           </p>
         </div>
       </ScrollReveal>
@@ -197,7 +251,7 @@ export default function SiteSkeleton() {
             className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-4xl border-2 border-[#FF8A5C]"
           />
 
-          <BrowserFrame url="https://yourbrand.in" className="relative">
+          <BrowserFrame url={frameUrl} className="relative">
             <div className="relative bg-background px-5 py-9 md:px-8 md:py-11">
               <motion.span
                 aria-hidden="true"
@@ -232,17 +286,17 @@ export default function SiteSkeleton() {
 
               <div className="relative space-y-9">
                 <Block
-                  index={BLOCK_TAGS[0].index}
-                  label={BLOCK_TAGS[0].label}
-                  note="Four links. The rest lives in the footer."
+                  index={blockTags[0].index}
+                  label={blockTags[0].label}
+                  note={blockNotes[0]}
                   variants={blockVariants}
                 >
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-sm font-semibold tracking-tight">
-                      yourbrand
+                      {brandName}
                     </span>
                     <span className="hidden items-center gap-5 text-xs text-muted-foreground sm:flex">
-                      {NAV_LINKS.map((link) => (
+                      {navLinks.map((link) => (
                         <span key={link}>{link}</span>
                       ))}
                     </span>
@@ -255,19 +309,19 @@ export default function SiteSkeleton() {
                       <span className="block h-px w-4 bg-foreground" />
                     </span>
                     <span className="shrink-0 rounded-full bg-foreground px-3 py-1 text-xs font-medium text-background">
-                      Enquire
+                      {enquireLabel}
                     </span>
                   </div>
                 </Block>
 
                 <Block
-                  index={BLOCK_TAGS[1].index}
-                  label={BLOCK_TAGS[1].label}
-                  note="One sentence that says what you sell."
+                  index={blockTags[1].index}
+                  label={blockTags[1].label}
+                  note={blockNotes[1]}
                   variants={blockVariants}
                 >
                   <p className="max-w-sm text-2xl leading-[1.1] font-semibold tracking-tight md:text-4xl">
-                    Considered design for growing businesses
+                    {heroLine}
                   </p>
                   <div aria-hidden="true" className="mt-5 space-y-2">
                     <span className="block h-2 w-72 max-w-full rounded-full bg-muted" />
@@ -276,29 +330,29 @@ export default function SiteSkeleton() {
                 </Block>
 
                 <Block
-                  index={BLOCK_TAGS[2].index}
-                  label={BLOCK_TAGS[2].label}
-                  note="One action we want. The other is a way out."
+                  index={blockTags[2].index}
+                  label={blockTags[2].label}
+                  note={blockNotes[2]}
                   variants={blockVariants}
                 >
                   <div className="flex flex-wrap gap-2">
                     <span className="rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background">
-                      Start a project
+                      {primaryCta}
                     </span>
                     <span className="rounded-full border border-border px-4 py-1.5 text-xs font-medium">
-                      See our work
+                      {secondaryCta}
                     </span>
                   </div>
                 </Block>
 
                 <Block
-                  index={BLOCK_TAGS[3].index}
-                  label={BLOCK_TAGS[3].label}
-                  note="Three cards that stack on a phone."
+                  index={blockTags[3].index}
+                  label={blockTags[3].label}
+                  note={blockNotes[3]}
                   variants={blockVariants}
                 >
                   <ul className="grid gap-4 sm:grid-cols-3">
-                    {CARD_NOTES.map((note) => (
+                    {cardNotes.map((note) => (
                       <li key={note}>
                         <span className="block h-28 w-full rounded-md bg-muted sm:aspect-3/2 sm:h-auto animate-pulse" />
                         <span className="mt-2.5 block text-xs leading-snug text-muted-foreground">
@@ -320,7 +374,7 @@ export default function SiteSkeleton() {
               aria-hidden="true"
               className="size-1.5 rounded-full bg-[#FF8A5C]"
             />
-            Live
+            {liveBadge}
           </motion.span>
 
           <motion.div
@@ -328,10 +382,10 @@ export default function SiteSkeleton() {
             className="absolute -bottom-7 left-4 hidden -rotate-1 rounded-2xl border-2 border-dashed border-[#132B3F] bg-[#FFF4DE] px-5 py-3.5 shadow-xl md:block"
           >
             <p className="font-mono text-[0.6rem] font-extrabold tracking-[0.18em] text-[#132B3F]/60 uppercase">
-              Build sheet
+              {buildSheetLabel}
             </p>
             <ul className="mt-1.5 flex items-center gap-3">
-              {BLUEPRINT_FACTS.map(({ value, label }, index) => (
+              {blueprintFacts.map(({ value, label }, index) => (
                 <li key={label} className="flex items-center gap-3">
                   {index > 0 && (
                     <span

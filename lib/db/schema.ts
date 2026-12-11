@@ -11,6 +11,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import type { ServicePageContent } from "@/lib/services/types";
 
 /** Lifecycle of a blog post. `scheduled` posts go live on their own once `published_at` passes. */
 export const blogStatus = pgEnum("blog_status", [
@@ -102,6 +103,48 @@ export const blogTags = pgTable(
   (t) => ({
     pk: primaryKey({ columns: [t.blogId, t.tagId] }),
     tagIdx: index("blog_tags_tag_idx").on(t.tagId),
+  }),
+);
+
+/** Lifecycle of a location-specific service page. */
+export const servicePageStatus = pgEnum("service_page_status", [
+  "draft",
+  "published",
+]);
+
+export const locations = pgTable("locations", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  slug: text("slug").notNull().unique(),
+  name: text("name").notNull(),
+  createdAt,
+});
+
+export const servicePages = pgTable(
+  "service_pages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    locationId: uuid("location_id")
+      .notNull()
+      .references(() => locations.id, { onDelete: "cascade" }),
+    /** Registry key, e.g. `web-services/search-engine-optimization`. */
+    serviceKey: text("service_key").notNull(),
+    status: servicePageStatus("status").notNull().default("draft"),
+    /** Full ServicePageContent snapshot: seo / hero / cta / faqs / sections. */
+    content: jsonb("content")
+      .$type<ServicePageContent>()
+      .notNull()
+      .default(sql`'{}'`),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    createdAt,
+    updatedAt,
+  },
+  (t) => ({
+    locSvcIdx: uniqueIndex("service_pages_loc_svc_uq").on(
+      t.locationId,
+      t.serviceKey,
+    ),
+    keyIdx: index("service_pages_key_idx").on(t.serviceKey),
+    publicIdx: index("service_pages_public_idx").on(t.status),
   }),
 );
 

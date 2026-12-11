@@ -43,20 +43,35 @@ const TILE_DOODLES = [
   { Icon: Halftone, className: "text-white/30" },
 ] as const;
 
-export default function BeyondBasics() {
+export type BeyondBasicsData = {
+  headTitle: string;
+  headSupport: string;
+  items: typeof BEYOND_BASES;
+};
+
+export const DEFAULT_DATA: BeyondBasicsData = {
+  headTitle: "Beyond the basics",
+  headSupport:
+    " Three specialised services, for when the fundamentals are already\n            handled and you want the edge.",
+  items: BEYOND_BASES,
+};
+
+export default function BeyondBasics({
+  data = DEFAULT_DATA,
+}: {
+  data?: BeyondBasicsData;
+}) {
+  const { headTitle, headSupport, items } = data;
+
   return (
     <section
       className="relative border-t py-16 md:px-10 md:py-20"
       aria-label="Beyond the basics"
     >
-      <LedgerHead
-        title="Beyond the basics"
-        support=" Three specialised services, for when the fundamentals are already
-            handled and you want the edge."
-      />
+      <LedgerHead data={{ title: headTitle, support: headSupport }} />
 
       <div className="mt-10 grid gap-px overflow-hidden rounded-4xl border border-border bg-border md:grid-cols-2">
-        {BEYOND_BASES.map(({ title, detail }, index) => {
+        {items.map(({ title, detail }, index) => {
           const tile = TILES[index % TILES.length];
           const { Icon, className: doodleClass } =
             TILE_DOODLES[index % TILE_DOODLES.length];

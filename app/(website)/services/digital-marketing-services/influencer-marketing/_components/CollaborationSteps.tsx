@@ -4,7 +4,47 @@ import { DoodleLayer, Heart, Star } from "@/app/(website)/_components/Doodles";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import { STEPS } from "@/lib/constant/influencer-marketing";
 
-export default function CollaborationSteps() {
+export type CollaborationStepsData = {
+  eyebrow: string;
+  heading: string;
+  description: string;
+  steps: typeof STEPS;
+  agencyLabel: string;
+  brandLabel: string;
+  deliveredLabel: string;
+  readLabel: string;
+  footnote: string;
+};
+
+export const DEFAULT_DATA: CollaborationStepsData = {
+  eyebrow: "4 messages, start to finish",
+  heading: "How a collaboration runs",
+  description:
+    "Four steps from first shortlist to final report — no guesswork in between.",
+  steps: STEPS,
+  agencyLabel: "S-Sense",
+  brandLabel: "Your brand",
+  deliveredLabel: "Delivered",
+  readLabel: "Sent · read ✓",
+  footnote: "Finally report delivered",
+};
+
+export default function CollaborationSteps({
+  data = DEFAULT_DATA,
+}: {
+  data?: CollaborationStepsData;
+}) {
+  const {
+    eyebrow,
+    heading,
+    description,
+    steps,
+    agencyLabel,
+    brandLabel,
+    deliveredLabel,
+    readLabel,
+    footnote,
+  } = data;
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-[#FFFDF8]">
       <DoodleLayer>
@@ -21,15 +61,14 @@ export default function CollaborationSteps() {
         <ScrollStaggerItem y={20}>
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-sm font-semibold text-muted-foreground">
-              4 messages, start to finish
+              {eyebrow}
             </span>
           </div>
           <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight text-balance">
-            How a collaboration runs
+            {heading}
           </h2>
           <p className="mt-4 leading-relaxed text-muted-foreground max-w-[40ch]">
-            Four steps from first shortlist to final report — no guesswork in
-            between.
+            {description}
           </p>
         </ScrollStaggerItem>
 
@@ -40,7 +79,7 @@ export default function CollaborationSteps() {
           />
 
           <div className="relative flex flex-col gap-8">
-            {STEPS.map(
+            {steps.map(
               ({ number, title, description, from, avatar }, index) => {
                 const isAgency = from === "agency";
                 return (
@@ -70,7 +109,7 @@ export default function CollaborationSteps() {
                           <p
                             className={`text-[0.6rem] font-extrabold uppercase tracking-[0.16em] ${isAgency ? "text-white/70" : "text-[#132B3F]/50"}`}
                           >
-                            {number} · {isAgency ? "S-Sense" : "Your brand"}
+                            {number} · {isAgency ? agencyLabel : brandLabel}
                           </p>
                           <h3 className="mt-1.5 text-lg font-bold tracking-tight">
                             {title}
@@ -92,9 +131,9 @@ export default function CollaborationSteps() {
                         <p
                           className={`mt-3 text-[0.65rem] font-semibold text-muted-foreground ${isAgency ? "md:text-left" : "md:text-right"}`}
                         >
-                          {index === STEPS.length - 1
-                            ? "Sent · read ✓"
-                            : "Delivered"}
+                          {index === steps.length - 1
+                            ? readLabel
+                            : deliveredLabel}
                         </p>
                       </div>
                     </div>
@@ -106,7 +145,7 @@ export default function CollaborationSteps() {
 
           <ScrollStaggerItem y={16}>
             <p className="mt-10 text-center rotate-3 w-fit mx-auto   gap-2 rounded-full bg-[#FFD84D] px-4 py-2 text-[0.65rem] font-extrabold uppercase tracking-[0.18em] text-[#132B3F] shadow-md">
-              Finally report delivered
+              {footnote}
             </p>
           </ScrollStaggerItem>
         </div>

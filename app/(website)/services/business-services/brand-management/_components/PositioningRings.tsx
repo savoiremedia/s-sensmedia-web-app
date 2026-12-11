@@ -10,11 +10,22 @@ import { useRef } from "react";
 
 const RINGS = [54, 38, 22];
 
+export type PositioningRingsData = {
+  radii: typeof RINGS;
+};
+
+export const DEFAULT_DATA: PositioningRingsData = {
+  radii: RINGS,
+};
+
 export default function PositioningRings({
   className,
+  data = DEFAULT_DATA,
 }: {
   className?: string;
+  data?: PositioningRingsData;
 }) {
+  const { radii } = data;
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -41,7 +52,7 @@ export default function PositioningRings({
         className="size-full"
         style={{ opacity: fade }}
       >
-        {RINGS.map((r) => (
+        {radii.map((r) => (
           <motion.circle
             key={r}
             cx="60"

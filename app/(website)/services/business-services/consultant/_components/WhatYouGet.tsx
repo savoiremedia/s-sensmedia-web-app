@@ -21,7 +21,24 @@ import { DELIVERABLES } from "@/lib/constant/consultant";
 
 const PILLAR_ACCENTS = ["#FF8A5C", "#FFD84D", "#132B3F"] as const;
 
-export default function WhatYouGet() {
+export type WhatYouGetData = {
+  heading: string;
+  description: string;
+  deliverables: typeof DELIVERABLES;
+};
+
+export const DEFAULT_DATA: WhatYouGetData = {
+  heading: "What every engagement includes.",
+  description: "Three pillars, every engagement — no exceptions.",
+  deliverables: DELIVERABLES,
+};
+
+export default function WhatYouGet({
+  data = DEFAULT_DATA,
+}: {
+  data?: WhatYouGetData;
+}) {
+  const { heading, description, deliverables } = data;
   const ruleRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -55,7 +72,7 @@ export default function WhatYouGet() {
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
-                What every engagement includes.
+                {heading}
               </h2>
               <Squiggle
                 aria-hidden="true"
@@ -63,7 +80,7 @@ export default function WhatYouGet() {
               />
             </div>
             <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
-              Three pillars, every engagement — no exceptions.
+              {description}
             </p>
           </div>
         </ScrollStaggerItem>
@@ -77,7 +94,7 @@ export default function WhatYouGet() {
         </div>
 
         <div className="mt-10 grid gap-10 sm:grid-cols-2 gap-y-12 lg:grid-cols-3 lg:gap-y-0">
-          {DELIVERABLES.map(({ title, description }, index) => (
+          {deliverables.map(({ title, description }, index) => (
             <ScrollStaggerItem
               key={title}
               y={28}

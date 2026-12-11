@@ -22,7 +22,41 @@ const CHIP_INKS = [
   "bg-[#FF8A5C] text-white",
 ] as const;
 
-export default function ProgrammeIntro() {
+export type ProgrammeIntroData = {
+  heading: string;
+  description: string;
+  categories: typeof CATEGORIES;
+  partnerImage: typeof PARTNER_IMAGE;
+  imageBadge: string;
+  leftCaption: string;
+  rightCaption: string;
+};
+
+export const DEFAULT_DATA: ProgrammeIntroData = {
+  heading: "A programme with range",
+  description:
+    "Whether you’re a seasoned marketer or just starting, we equip you with the tools and support to maximize your earning potential - with affiliate programs across industries. The best company in Ambernath for affiliate marketing.",
+  categories: CATEGORIES,
+  partnerImage: PARTNER_IMAGE,
+  imageBadge: "Track every click and sale",
+  leftCaption: "Partner dashboard",
+  rightCaption: "Clicks, leads and commission",
+};
+
+export default function ProgrammeIntro({
+  data = DEFAULT_DATA,
+}: {
+  data?: ProgrammeIntroData;
+}) {
+  const {
+    heading,
+    description,
+    categories,
+    partnerImage,
+    imageBadge,
+    leftCaption,
+    rightCaption,
+  } = data;
   return (
     <section
       className="relative overflow-hidden border-t py-16 md:px-10 md:py-20"
@@ -45,7 +79,7 @@ export default function ProgrammeIntro() {
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
-                A programme with range
+                {heading}
               </h2>
               <Squiggle
                 aria-hidden="true"
@@ -53,17 +87,14 @@ export default function ProgrammeIntro() {
               />
             </div>
             <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
-              Whether you&rsquo;re a seasoned marketer or just starting, we
-              equip you with the tools and support to maximize your earning
-              potential - with affiliate programs across industries. The best
-              company in Ambernath for affiliate marketing.
+              {description}
             </p>
           </div>
         </ScrollStaggerItem>
 
         <ScrollStaggerItem y={26} className="mt-10">
           <ul className="flex flex-wrap items-center gap-3">
-            {CATEGORIES.map((category, index) => (
+            {categories.map((category, index) => (
               <li
                 key={category}
                 className={cn(
@@ -87,8 +118,8 @@ export default function ProgrammeIntro() {
 
             <div className="relative overflow-hidden rounded-3xl border-2 border-[#132B3F] bg-[#132B3F]">
               <ParallaxImage
-                src={PARTNER_IMAGE.src}
-                alt={PARTNER_IMAGE.alt}
+                src={partnerImage.src}
+                alt={partnerImage.alt}
                 className="aspect-4/3 sm:aspect-video"
                 sizes="(max-width: 1024px) 92vw, 80vw"
                 amount={8}
@@ -100,16 +131,16 @@ export default function ProgrammeIntro() {
 
               <div className="absolute bottom-4 left-4 inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FFF4DE] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.16em] text-[#132B3F] uppercase shadow-lg">
                 <Sparkle className="size-3 text-[#FF8A5C]" />
-                Track every click and sale
+                {imageBadge}
               </div>
             </div>
 
             <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-border pt-3">
               <span className="text-[0.68rem] font-extrabold tracking-[0.18em] text-foreground uppercase">
-                Partner dashboard
+                {leftCaption}
               </span>
               <span className="text-[0.68rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                Clicks, leads and commission
+                {rightCaption}
               </span>
             </div>
           </div>

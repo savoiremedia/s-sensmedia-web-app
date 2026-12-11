@@ -1,7 +1,9 @@
+import fs from "node:fs/promises";
 import type { MetadataRoute } from "next";
-import fs from "fs/promises";
-import path from "path";
+import path from "node:path";
 import { getPublicBlogData } from "@/lib/blogs/public";
+import { listPublishedServiceLocations } from "@/lib/services/load";
+import { listServiceDefinitions } from "@/lib/services/registry";
 
 const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.s-sensemedia.com";
@@ -74,5 +76,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: post.date,
   }));
 
-  return [...staticEntries, ...blogEntries];
+  // Published location variants come from Postgres (like blogs) so newly
+  // published service pages appear without a redeploy.
+  const definitionsByKey = new Map(
+    listServiceDefinitions().map((def) => [def.key, def]),
+  );
+  const serviceLocationEntries: MetadataRoute.Sitemap = (
+    await listPublishedServiceLocations()
+  ).flatMap((row) => {
+    const def = definitionsByKey.get(row.serviceKey);
+    if (!def) return [];
+    return [
+      {
+        url: `${baseUrl}${def.baseHref}/${row.locationSlug}`.replace(
+          /&/g,
+          "&amp;",
+        ),
+      },
+    ];
+  });
+
+  return [...staticEntries, ...blogEntries, ...serviceLocationEntries];
 }

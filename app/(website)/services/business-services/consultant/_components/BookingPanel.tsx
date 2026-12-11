@@ -25,7 +25,49 @@ import {
   CONSULTATION_NOTE,
 } from "@/lib/constant/consultant";
 
-export default function BookingPanel() {
+export type BookingPanelData = {
+  eyebrow: string;
+  heading: string;
+  note: typeof CONSULTATION_NOTE;
+  calendlyUrl: typeof CONSULTATION_CALENDLY_URL;
+  ctaLabel: string;
+  ctaHint: string;
+  badgeWords: string;
+  image: typeof BOOKING_IMAGE;
+  imageLabel: string;
+  imageMeta: string;
+};
+
+export const DEFAULT_DATA: BookingPanelData = {
+  eyebrow: "Free first call",
+  heading: "Start with a 30-minute conversation.",
+  note: CONSULTATION_NOTE,
+  calendlyUrl: CONSULTATION_CALENDLY_URL,
+  ctaLabel: "Book a 30-minute call",
+  ctaHint: "Opens Calendly — no card needed",
+  badgeWords: "Thirty minutes · Free first call · ",
+  image: BOOKING_IMAGE,
+  imageLabel: "The first conversation",
+  imageMeta: "No deck · Just your business",
+};
+
+export default function BookingPanel({
+  data = DEFAULT_DATA,
+}: {
+  data?: BookingPanelData;
+}) {
+  const {
+    eyebrow,
+    heading,
+    note,
+    calendlyUrl,
+    ctaLabel,
+    ctaHint,
+    badgeWords,
+    image,
+    imageLabel,
+    imageMeta,
+  } = data;
   const frameRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -59,13 +101,13 @@ export default function BookingPanel() {
             <ScrollStaggerItem y={20}>
               <span className="inline-flex -rotate-1 items-center gap-2 rounded-full border-2 border-dashed border-[#132B3F] bg-[#FFF4DE] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.18em] text-[#132B3F] uppercase">
                 <Sparkle aria-hidden="true" className="size-3 text-[#FF8A5C]" />
-                Free first call
+                {eyebrow}
               </span>
             </ScrollStaggerItem>
 
             <ScrollStaggerItem y={24}>
               <h2 className="mt-7 text-[clamp(2rem,5vw,3.5rem)] leading-[1.02] font-black tracking-tight text-[#132B3F] text-balance">
-                Start with a 30-minute conversation.
+                {heading}
               </h2>
               <Squiggle
                 aria-hidden="true"
@@ -75,23 +117,23 @@ export default function BookingPanel() {
 
             <ScrollStaggerItem y={24}>
               <p className="mt-7 max-w-[46ch] border-l-2 border-[#132B3F]/25 pl-5 leading-relaxed text-[#132B3F]/75">
-                {CONSULTATION_NOTE}
+                {note}
               </p>
             </ScrollStaggerItem>
 
             <ScrollStaggerItem y={24}>
               <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <a
-                  href={CONSULTATION_CALENDLY_URL}
+                  href={calendlyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#132B3F] px-6 py-3 text-xs font-extrabold tracking-[0.16em] text-[#FFF4DE] uppercase transition-colors duration-300 hover:bg-[#FF8A5C] focus-visible:ring-[3px] focus-visible:ring-[#132B3F]/50 outline-none active:scale-[0.98]"
                 >
-                  Book a 30-minute call
+                  {ctaLabel}
                   <ArrowUpRight className="size-3.5" />
                 </a>
                 <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-[#132B3F]/50 uppercase">
-                  Opens Calendly — no card needed
+                  {ctaHint}
                 </span>
               </div>
             </ScrollStaggerItem>
@@ -108,8 +150,8 @@ export default function BookingPanel() {
 
                 <div className="relative overflow-hidden rounded-3xl border-2 border-[#132B3F] bg-[#132B3F]">
                   <ParallaxImage
-                    src={BOOKING_IMAGE.src}
-                    alt={BOOKING_IMAGE.alt}
+                    src={image.src}
+                    alt={image.alt}
                     className="aspect-4/3 sm:aspect-16/10"
                     sizes="(max-width: 1024px) 92vw, 56vw"
                     amount={8}
@@ -122,7 +164,7 @@ export default function BookingPanel() {
 
                 <CircleTextBadge
                   id="consultation-seal"
-                  words="Thirty minutes · Free first call · "
+                  words={badgeWords}
                   textClass="fill-[#132B3F]"
                   size="size-24 md:size-28"
                   className="absolute bottom-13 left-4 rounded-full border-2 border-[#132B3F] bg-[#FFF4DE] drop-shadow-lg"
@@ -132,10 +174,10 @@ export default function BookingPanel() {
 
                 <div className="mt-5 ml-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-[#132B3F]/20 pt-4">
                   <span className="text-xs font-extrabold tracking-[0.18em] text-[#132B3F] uppercase">
-                    The first conversation
+                    {imageLabel}
                   </span>
                   <span className="text-xs tracking-[0.1em] text-[#132B3F]/55 uppercase">
-                    No deck · Just your business
+                    {imageMeta}
                   </span>
                 </div>
               </div>

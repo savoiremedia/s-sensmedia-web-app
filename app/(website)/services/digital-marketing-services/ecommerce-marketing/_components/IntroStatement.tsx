@@ -10,7 +10,47 @@ import ParallaxImage from "@/components/ParallaxImage";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import { REVEAL_IMAGE } from "@/lib/constant/ecommerce-marketing";
 
-export default function IntroStatement() {
+export type IntroStatementData = {
+  heading: string;
+  description: string;
+  chips: {
+    quote: string;
+    dataFirst: string;
+  };
+  revealImage: typeof REVEAL_IMAGE;
+  imageBadge: string;
+  leftCaption: string;
+  rightCaption: string;
+};
+
+export const DEFAULT_DATA: IntroStatementData = {
+  heading: "Your one-stop shop for e-commerce marketing.",
+  description:
+    "Campaigns, storytelling and conversion optimization — everything that moves product, under one roof. For e-commerce brands, we are the best company in Ambernath.",
+  chips: {
+    quote: "Free quote",
+    dataFirst: "Data-first",
+  },
+  revealImage: REVEAL_IMAGE,
+  imageBadge: "Everything under one roof",
+  leftCaption: "Full funnel, one team",
+  rightCaption: "Reach through to loyalty",
+};
+
+export default function IntroStatement({
+  data = DEFAULT_DATA,
+}: {
+  data?: IntroStatementData;
+}) {
+  const {
+    heading,
+    description,
+    chips,
+    revealImage,
+    imageBadge,
+    leftCaption,
+    rightCaption,
+  } = data;
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-white">
       <DoodleLayer>
@@ -28,7 +68,7 @@ export default function IntroStatement() {
           <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-x-14">
             <div className="lg:col-span-8">
               <h2 className="mt-6 text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.15] font-medium tracking-tight text-balance">
-                Your one-stop shop for e-commerce marketing.
+                {heading}
               </h2>
               <Squiggle
                 aria-hidden="true"
@@ -37,9 +77,7 @@ export default function IntroStatement() {
             </div>
             <div className="lg:col-span-4 lg:pt-2">
               <p className="leading-relaxed text-muted-foreground">
-                Campaigns, storytelling and conversion optimization — everything
-                that moves product, under one roof. For e-commerce brands, we
-                are the best company in Ambernath.
+                {description}
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#132B3F] px-3 py-1.5 text-[0.65rem] font-extrabold tracking-[0.12em] text-[#FFF4DE] uppercase shadow-md rotate-[0.5deg]">
@@ -47,10 +85,10 @@ export default function IntroStatement() {
                     aria-hidden="true"
                     className="size-3 text-[#FFD84D]"
                   />
-                  Free quote
+                  {chips.quote}
                 </span>
                 <span className="inline-flex items-center rounded-full border-2 border-dashed border-[#132B3F]/15 px-3 py-1.5 text-[0.65rem] font-extrabold tracking-[0.12em] text-[#132B3F] uppercase rotate-[-0.5deg]">
-                  Data-first
+                  {chips.dataFirst}
                 </span>
               </div>
             </div>
@@ -65,8 +103,8 @@ export default function IntroStatement() {
             />
             <div className="relative overflow-hidden rounded-3xl border-2 border-[#132B3F] bg-[#132B3F] shadow-2xl">
               <ParallaxImage
-                src={REVEAL_IMAGE.src}
-                alt={REVEAL_IMAGE.alt}
+                src={revealImage.src}
+                alt={revealImage.alt}
                 className="aspect-[4/3] lg:aspect-[21/9]"
                 sizes="(max-width: 1024px) 92vw, 80vw"
                 amount={10}
@@ -77,7 +115,7 @@ export default function IntroStatement() {
               />
               <div className="absolute bottom-5 left-5 inline-flex -rotate-2 items-center gap-2.5 rounded-full bg-[#FF8A5C] px-4 py-2.5 text-[0.65rem] font-extrabold tracking-[0.16em] text-white uppercase shadow-xl">
                 <Cart aria-hidden="true" className="size-4" />
-                Everything under one roof
+                {imageBadge}
               </div>
               <PriceTag
                 aria-hidden="true"
@@ -86,10 +124,10 @@ export default function IntroStatement() {
             </div>
             <div className="mt-4  flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-border pt-3">
               <span className="text-[0.68rem] font-extrabold tracking-[0.18em] text-foreground uppercase">
-                Full funnel, one team
+                {leftCaption}
               </span>
               <span className="text-[0.68rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                Reach through to loyalty
+                {rightCaption}
               </span>
             </div>
           </div>

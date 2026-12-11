@@ -12,12 +12,36 @@ import ScrollShape from "@/components/ScrollShape";
 import { PERKS, PROGRAMME } from "@/lib/constant/affiliate-marketing";
 import { cn } from "@/lib/utils";
 
-const GROUPS = [
-  { label: "The programme", items: PROGRAMME, accent: false },
-  { label: "The perks", items: PERKS, accent: true },
-] as const;
+export type ProgrammeLedgerData = {
+  heading: string;
+  description: string;
+  programmeLabel: string;
+  perksLabel: string;
+  programme: typeof PROGRAMME;
+  perks: typeof PERKS;
+};
 
-export default function ProgrammeLedger() {
+export const DEFAULT_DATA: ProgrammeLedgerData = {
+  heading: "Why partners choose us",
+  description:
+    "The programme on one side, the perks on the other - both built to compound your earnings.",
+  programmeLabel: "The programme",
+  perksLabel: "The perks",
+  programme: PROGRAMME,
+  perks: PERKS,
+};
+
+export default function ProgrammeLedger({
+  data = DEFAULT_DATA,
+}: {
+  data?: ProgrammeLedgerData;
+}) {
+  const { heading, description, programmeLabel, perksLabel, programme, perks } =
+    data;
+  const GROUPS = [
+    { label: programmeLabel, items: programme, accent: false },
+    { label: perksLabel, items: perks, accent: true },
+  ] as const;
   return (
     <section
       className="relative overflow-hidden border-t py-16 md:px-10 md:py-20"
@@ -44,7 +68,7 @@ export default function ProgrammeLedger() {
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
-                Why partners choose us
+                {heading}
               </h2>
               <Squiggle
                 aria-hidden="true"
@@ -52,8 +76,7 @@ export default function ProgrammeLedger() {
               />
             </div>
             <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
-              The programme on one side, the perks on the other - both built to
-              compound your earnings.
+              {description}
             </p>
           </div>
         </ScrollStaggerItem>

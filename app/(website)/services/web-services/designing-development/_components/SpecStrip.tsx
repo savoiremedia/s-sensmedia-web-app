@@ -1,8 +1,21 @@
 import { Sparkle } from "@/app/(website)/_components/Doodles";
 
-const SPEC_LINE = ["Responsive", "Fast", "Editable", "Accessible"] as const;
+export type SpecStripData = {
+  tagline: string;
+  specs: string[];
+};
 
-export default function SpecStrip() {
+export const DEFAULT_DATA: SpecStripData = {
+  tagline: "Design → Build → Ship",
+  specs: ["Responsive", "Fast", "Editable", "Accessible"],
+};
+
+export default function SpecStrip({
+  data = DEFAULT_DATA,
+}: {
+  data?: SpecStripData;
+}) {
+  const { tagline, specs } = data;
   return (
     <section
       aria-label="Design, build, ship"
@@ -14,10 +27,10 @@ export default function SpecStrip() {
             aria-hidden="true"
             className="size-3 shrink-0 text-[#FF8A5C]"
           />
-          Design &rarr; Build &rarr; Ship
+          {tagline}
         </p>
         <ul className="flex flex-wrap items-center gap-2">
-          {SPEC_LINE.map((item) => (
+          {specs.map((item) => (
             <li
               key={item}
               className="rounded-full border border-dashed border-foreground/30 px-3 py-1 font-mono text-[0.62rem] font-semibold tracking-[0.16em] text-foreground/70 uppercase"

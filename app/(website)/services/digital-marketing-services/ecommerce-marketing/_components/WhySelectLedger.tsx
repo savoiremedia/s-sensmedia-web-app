@@ -18,7 +18,39 @@ import {
   WHY_SELECT,
 } from "@/lib/constant/ecommerce-marketing";
 
-export default function WhySelectLedger() {
+export type WhySelectLedgerData = {
+  heading: string;
+  whySelect: typeof WHY_SELECT;
+  roiFeature: typeof ROI_FEATURE;
+  chips: {
+    measured: string;
+    optimized: string;
+    growing: string;
+  };
+  storeImage: typeof STORE_IMAGE;
+  imageCaption: string;
+};
+
+export const DEFAULT_DATA: WhySelectLedgerData = {
+  heading: "Why select S-Sense Media",
+  whySelect: WHY_SELECT,
+  roiFeature: ROI_FEATURE,
+  chips: {
+    measured: "Measured",
+    optimized: "Optimized",
+    growing: "Growing",
+  },
+  storeImage: STORE_IMAGE,
+  imageCaption: "Store analytics",
+};
+
+export default function WhySelectLedger({
+  data = DEFAULT_DATA,
+}: {
+  data?: WhySelectLedgerData;
+}) {
+  const { heading, whySelect, roiFeature, chips, storeImage, imageCaption } =
+    data;
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 md:bg-[#FFF4DE]">
       <DoodleLayer>
@@ -42,14 +74,14 @@ export default function WhySelectLedger() {
       <ScrollStagger className="relative">
         <ScrollStaggerItem y={20}>
           <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight text-balance">
-            Why select S-Sense Media
+            {heading}
           </h2>
           <Squiggle aria-hidden="true" className="mt-4 w-44 text-[#FF8A5C]" />
         </ScrollStaggerItem>
 
         <div className="mt-10 grid items-start gap-10 lg:grid-cols-12 lg:gap-x-14">
           <div className="lg:col-span-7 grid gap-3">
-            {WHY_SELECT.map(({ title, description }, index) => (
+            {whySelect.map(({ title, description }, index) => (
               <ScrollStaggerItem key={title} y={20}>
                 <div className="group relative overflow-hidden rounded-3xl border-2 border-[#132B3F]/10 bg-[#FFFDF8] px-6 py-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#FF8A5C]/40 hover:shadow-lg motion-reduce:transition-none md:px-8">
                   <div className="absolute -top-2 -right-2 rotate-12">
@@ -89,20 +121,20 @@ export default function WhySelectLedger() {
                   className="absolute top-4 right-4 size-20 text-[#FFF4DE]/10"
                 />
                 <h3 className="relative text-2xl font-bold tracking-tight md:text-3xl">
-                  {ROI_FEATURE.title}
+                  {roiFeature.title}
                 </h3>
                 <p className="relative mt-3 leading-relaxed text-[#FFF4DE]/75">
-                  {ROI_FEATURE.description}
+                  {roiFeature.description}
                 </p>
                 <div className="relative mt-6 flex flex-wrap gap-2">
                   <span className="inline-flex rotate-1 items-center rounded-full bg-[#FF8A5C] px-3 py-1 text-[0.65rem] font-extrabold tracking-[0.12em] text-white shadow-md">
-                    Measured
+                    {chips.measured}
                   </span>
                   <span className="inline-flex -rotate-1 items-center rounded-full bg-[#FFD84D] px-3 py-1 text-[0.65rem] font-extrabold tracking-[0.12em] text-[#132B3F] shadow-md">
-                    Optimized
+                    {chips.optimized}
                   </span>
                   <span className="inline-flex rotate-[0.5deg] items-center rounded-full bg-[#FFF4DE]/10 px-3 py-1 text-[0.65rem] font-extrabold tracking-[0.12em] text-[#FFF4DE]">
-                    Growing
+                    {chips.growing}
                   </span>
                 </div>
               </article>
@@ -111,8 +143,8 @@ export default function WhySelectLedger() {
             <ScrollStaggerItem y={28}>
               <div className="relative overflow-hidden rounded-3xl border-2 border-[#132B3F] shadow-2xl">
                 <Image
-                  src={STORE_IMAGE.src}
-                  alt={STORE_IMAGE.alt}
+                  src={storeImage.src}
+                  alt={storeImage.alt}
                   width={800}
                   height={600}
                   className="aspect-[4/3] w-full object-cover"
@@ -127,7 +159,7 @@ export default function WhySelectLedger() {
                     aria-hidden="true"
                     className="size-3 text-[#FF8A5C]"
                   />
-                  Store analytics
+                  {imageCaption}
                 </div>
                 <PriceTag
                   aria-hidden="true"

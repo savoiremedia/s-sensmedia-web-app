@@ -34,7 +34,50 @@ const ROW_ACCENTS = [
   "bg-white text-[#132B3F]",
 ];
 
-export default function WhatYouGet() {
+export type WhatYouGetData = {
+  eyebrow: string;
+  heading: string;
+  description: string;
+  windowTitle: string;
+  liveBadge: string;
+  includedLabel: string;
+  items: typeof DELIVERABLES;
+  footnote: string;
+  ctaLabel: string;
+  sticker: string;
+};
+
+export const DEFAULT_DATA: WhatYouGetData = {
+  eyebrow: "campaign-report · v4",
+  heading: "What you get from S-Sense Media",
+  description:
+    "Strategy through analysis — handled end to end, so you can focus on your business.",
+  windowTitle: "S-Sense · deliverables.txt",
+  liveBadge: "Live",
+  includedLabel: "Included",
+  items: DELIVERABLES,
+  footnote: "4 deliverables · 1 team · zero handoffs",
+  ctaLabel: "Get your report",
+  sticker: "Turned around",
+};
+
+export default function WhatYouGet({
+  data = DEFAULT_DATA,
+}: {
+  data?: WhatYouGetData;
+}) {
+  const {
+    eyebrow,
+    heading,
+    description,
+    windowTitle,
+    liveBadge,
+    includedLabel,
+    items,
+    footnote,
+    ctaLabel,
+    sticker,
+  } = data;
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 md:bg-[#132B3F]">
       <DoodleLayer>
@@ -56,15 +99,14 @@ export default function WhatYouGet() {
         <ScrollStaggerItem y={20}>
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-sm font-semibold text-muted-foreground md:text-[#FFF4DE]/60">
-              campaign-report · v4
+              {eyebrow}
             </span>
           </div>
           <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight md:text-[#FFF4DE]">
-            What you get from S-Sense Media
+            {heading}
           </h2>
           <p className="max-w-[40ch] mt-4 leading-relaxed  text-muted-foreground md:text-[#FFF4DE]/70">
-            Strategy through analysis — handled end to end, so you can focus on
-            your business.
+            {description}
           </p>
         </ScrollStaggerItem>
 
@@ -78,19 +120,19 @@ export default function WhatYouGet() {
                   <span className="size-2.5 rounded-full bg-[#FFF4DE]/40" />
                 </span>
                 <span className="truncate text-[0.65rem] font-extrabold uppercase tracking-[0.16em] text-[#FFF4DE]/70">
-                  S-Sense · deliverables.txt
+                  {windowTitle}
                 </span>
                 <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[#FF8A5C] px-2.5 py-1 text-[0.6rem] font-extrabold uppercase tracking-wider text-white shadow-sm">
                   <span
                     aria-hidden="true"
                     className="size-1.5 animate-pulse rounded-full bg-white motion-reduce:animate-none"
                   />
-                  Live
+                  {liveBadge}
                 </span>
               </div>
 
               <ul className="divide-y-2 divide-[#132B3F]/10">
-                {DELIVERABLES.map(({ title, description, icon }, index) => {
+                {items.map(({ title, description, icon }, index) => {
                   const Icon = ICONS[icon];
                   return (
                     <li
@@ -116,7 +158,7 @@ export default function WhatYouGet() {
                               aria-hidden="true"
                               className="size-3 text-green-500"
                             />
-                            Included
+                            {includedLabel}
                           </span>
                         </div>
                         <p className="mt-1 text-sm leading-relaxed text-[#132B3F]/65">
@@ -136,7 +178,7 @@ export default function WhatYouGet() {
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#132B3F]/10 bg-white/60 px-5 py-4 sm:px-6">
                 <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-[#132B3F]/50">
-                  4 deliverables · 1 team · zero handoffs
+                  {footnote}
                 </p>
                 <Link
                   href="/contact-us"
@@ -145,7 +187,7 @@ export default function WhatYouGet() {
                     "rounded-full bg-[#132B3F] text-[#FFF4DE] hover:bg-[#FF8A5C] hover:text-white",
                   )}
                 >
-                  Get your report{" "}
+                  {ctaLabel}{" "}
                   <SwooshArrow className="size-4 -rotate-45 text-[#FFF4DE] transition-colors group-hover:text-white" />
                 </Link>
               </div>
@@ -155,7 +197,7 @@ export default function WhatYouGet() {
               aria-hidden="true"
               className="absolute -top-4 right-0 md:-right-3 inline-flex rotate-6 items-center gap-1.5 rounded-full bg-[#FFD84D] px-3.5 py-1.5 text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-[#132B3F] shadow-md"
             >
-              <Heart className="size-3 text-[#FF8A5C]" /> Turned around
+              <Heart className="size-3 text-[#FF8A5C]" /> {sticker}
             </span>
           </div>
         </ScrollStaggerItem>

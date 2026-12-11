@@ -22,7 +22,30 @@ const ACCENTS = [
   },
 ];
 
-export default function WhyChoose() {
+export type WhyChooseData = {
+  eyebrow: string;
+  heading: string;
+  avatarInitials: string;
+  brandName: string;
+  cardMeta: string;
+  items: typeof WHY_CHOOSE;
+};
+
+export const DEFAULT_DATA: WhyChooseData = {
+  eyebrow: "@ssensemedia",
+  heading: "Why choose S-Sense Media",
+  avatarInitials: "SS",
+  brandName: "S-Sense Media",
+  cardMeta: "@ssensemedia · sponsored",
+  items: WHY_CHOOSE,
+};
+
+export default function WhyChoose({
+  data = DEFAULT_DATA,
+}: {
+  data?: WhyChooseData;
+}) {
+  const { eyebrow, heading, avatarInitials, brandName, cardMeta, items } = data;
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-white">
       <DoodleLayer>
@@ -39,16 +62,16 @@ export default function WhyChoose() {
         <ScrollStaggerItem y={20}>
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-sm font-semibold text-muted-foreground">
-              @ssensemedia
+              {eyebrow}
             </span>
           </div>
           <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight text-balance">
-            Why choose S-Sense Media
+            {heading}
           </h2>
         </ScrollStaggerItem>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {WHY_CHOOSE.map(({ title, description, hashtag, likes }, index) => (
+          {items.map(({ title, description, hashtag, likes }, index) => (
             <ScrollStaggerItem key={title} y={22}>
               <article
                 className={`group flex h-full flex-col overflow-hidden rounded-3xl border-2 border-[#132B3F]/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#FF8A5C]/40 hover:shadow-lg motion-reduce:transition-none ${
@@ -60,14 +83,14 @@ export default function WhyChoose() {
                     aria-hidden="true"
                     className={`flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${ACCENTS[index % ACCENTS.length].avatar}`}
                   >
-                    SS
+                    {avatarInitials}
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold tracking-tight text-foreground">
-                      S-Sense Media
+                      {brandName}
                     </p>
                     <p className="truncate text-[0.7rem] font-medium text-muted-foreground">
-                      @ssensemedia · sponsored
+                      {cardMeta}
                     </p>
                   </div>
                   <MoreHorizontal

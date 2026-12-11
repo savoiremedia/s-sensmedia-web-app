@@ -29,13 +29,30 @@ const PLATFORM_CHIP: Record<string, string> = {
   YouTube: "bg-red-600",
 };
 
-function PhoneFeed() {
+export type PhoneFeedData = {
+  time: string;
+  label: string;
+  posts: typeof PHONE_FEED;
+  stickerTop: string;
+  stickerBottom: string;
+};
+
+const DEFAULT_PHONE_FEED: PhoneFeedData = {
+  time: "9:41",
+  label: "feed",
+  posts: PHONE_FEED,
+  stickerTop: "Posting daily",
+  stickerBottom: "Followers → fans",
+};
+
+function PhoneFeed({ data = DEFAULT_PHONE_FEED }: { data?: PhoneFeedData }) {
+  const { time, label, posts, stickerTop, stickerBottom } = data;
   return (
     <div className="relative mx-auto w-full max-w-72">
       <div className="relative overflow-hidden rounded-[2.5rem] border-[10px] border-[#132B3F] bg-[#132B3F] shadow-md md:shadow-2xl">
         <div className="relative flex items-center justify-between bg-[#132B3F] px-5 pt-2 pb-1">
           <span className="text-[0.55rem] font-extrabold text-[#FFF4DE]">
-            9:41
+            {time}
           </span>
           <span
             aria-hidden="true"
@@ -49,7 +66,7 @@ function PhoneFeed() {
 
         <div className="flex items-center justify-between bg-white px-4 py-2.5 border-b border-border">
           <span className="text-sm font-black tracking-tight text-[#132B3F]">
-            feed
+            {label}
           </span>
           <span className="flex items-center gap-2 text-[#132B3F]">
             <FaRegHeart aria-hidden="true" className="size-4" />
@@ -73,7 +90,7 @@ function PhoneFeed() {
               animation: "phone-feed 26s linear infinite",
             }}
           >
-            {[...PHONE_FEED, ...PHONE_FEED].map((post, i) => (
+            {[...posts, ...posts].map((post, i) => (
               <article
                 key={`${post.caption}-${i}`}
                 className="border-b border-border px-4 py-3.5"
@@ -118,19 +135,53 @@ function PhoneFeed() {
         aria-hidden="true"
         className="absolute -top-4 right-0 md:-right-4 inline-flex rotate-6 items-center gap-1.5 rounded-full bg-[#FFD84D] px-3 py-1.5 text-[0.6rem] font-extrabold uppercase tracking-wider text-[#132B3F] shadow-md"
       >
-        <Sparkle className="size-3 text-[#FF8A5C]" /> Posting daily
+        <Sparkle className="size-3 text-[#FF8A5C]" /> {stickerTop}
       </span>
       <span
         aria-hidden="true"
         className="absolute -bottom-4 left-0 md:-left-4 inline-flex -rotate-3 items-center gap-1.5 rounded-full bg-[#FF8A5C] px-3 py-1.5 text-[0.6rem] font-extrabold uppercase tracking-wider text-white shadow-md"
       >
-        <Heart className="size-3" /> Followers → fans
+        <Heart className="size-3" /> {stickerBottom}
       </span>
     </div>
   );
 }
 
-export default function FeedList() {
+export type FeedListData = {
+  eyebrow: string;
+  heading: string;
+  description: string;
+  posts: typeof FEED_POSTS;
+  feedImage: typeof FEED_IMAGE;
+  followLabel: string;
+  phoneFeed: PhoneFeedData;
+};
+
+export const DEFAULT_DATA: FeedListData = {
+  eyebrow: "how we help on social media",
+  heading: "Four things a well-run presence does for your brand",
+  description:
+    "As the best company in Ambernath for social media marketing, we build the daily rhythm that keeps brands visible.",
+  posts: FEED_POSTS,
+  feedImage: FEED_IMAGE,
+  followLabel: "Follow",
+  phoneFeed: DEFAULT_PHONE_FEED,
+};
+
+export default function FeedList({
+  data = DEFAULT_DATA,
+}: {
+  data?: FeedListData;
+}) {
+  const {
+    eyebrow,
+    heading,
+    description,
+    posts,
+    feedImage,
+    followLabel,
+    phoneFeed,
+  } = data;
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-white">
       <DoodleLayer>
@@ -148,25 +199,24 @@ export default function FeedList() {
         <ScrollStaggerItem y={20}>
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-sm font-semibold text-muted-foreground">
-              how we help on social media
+              {eyebrow}
             </span>
           </div>
           <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
-            Four things a well-run presence does for your brand
+            {heading}
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-            As the best company in Ambernath for social media marketing, we
-            build the daily rhythm that keeps brands visible.
+            {description}
           </p>
         </ScrollStaggerItem>
 
         <div className="mt-10 gap-10 grid items-start  lg:grid-cols-12">
           <ScrollStaggerItem y={30} className="lg:col-span-4">
-            <PhoneFeed />
+            <PhoneFeed data={phoneFeed} />
           </ScrollStaggerItem>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
-            {FEED_POSTS.map(
+            {posts.map(
               (
                 {
                   platform,
@@ -184,8 +234,8 @@ export default function FeedList() {
                     {index === 0 ? (
                       <div className="relative aspect-video bg-muted">
                         <Image
-                          src={FEED_IMAGE.src}
-                          alt={FEED_IMAGE.alt}
+                          src={feedImage.src}
+                          alt={feedImage.alt}
                           fill
                           sizes="(max-width: 1024px) 92vw, 40vw"
                           className="object-cover"
@@ -220,7 +270,7 @@ export default function FeedList() {
                         </p>
                       </div>
                       <span className="inline-flex items-center rounded-full bg-[#132B3F] px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-wider text-[#FFF4DE] transition-colors duration-300 group-hover:bg-[#FF8A5C] motion-reduce:transition-none">
-                        Follow
+                        {followLabel}
                       </span>
                     </div>
 

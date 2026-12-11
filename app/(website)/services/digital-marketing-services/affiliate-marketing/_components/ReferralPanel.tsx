@@ -13,7 +13,38 @@ import ScrollShape from "@/components/ScrollShape";
 import { buttonVariants } from "@/components/ui/button";
 import { REFERRAL_LINK } from "@/lib/constant/affiliate-marketing";
 
-export default function ReferralPanel() {
+export type ReferralPanelData = {
+  eyebrow: string;
+  heading: string;
+  referralLink: typeof REFERRAL_LINK;
+  ctaLabel: string;
+  linkLabel: string;
+  chips: {
+    trackedLive: string;
+    everyChannel: string;
+    realtimeReports: string;
+  };
+};
+
+export const DEFAULT_DATA: ReferralPanelData = {
+  eyebrow: "How it works",
+  heading: "Share a link. Earn on every sale.",
+  referralLink: REFERRAL_LINK,
+  ctaLabel: "Become an affiliate",
+  linkLabel: "Your referral link",
+  chips: {
+    trackedLive: "Tracked live",
+    everyChannel: "Every channel",
+    realtimeReports: "Real-time reports",
+  },
+};
+
+export default function ReferralPanel({
+  data = DEFAULT_DATA,
+}: {
+  data?: ReferralPanelData;
+}) {
+  const { eyebrow, heading, referralLink, ctaLabel, linkLabel, chips } = data;
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20">
       <ScrollStagger className="relative">
@@ -45,11 +76,11 @@ export default function ReferralPanel() {
               <div className="px-6">
                 <span className="inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FF8A5C] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.18em] text-white uppercase shadow-md">
                   <Sparkle aria-hidden="true" className="size-3" />
-                  How it works
+                  {eyebrow}
                 </span>
 
                 <h2 className="mt-6 text-[clamp(1.875rem,4.5vw,3.25rem)] leading-[1.02] font-black tracking-tight text-[#FFF4DE] text-balance">
-                  Share a link. Earn on every sale.
+                  {heading}
                 </h2>
                 <Squiggle
                   aria-hidden="true"
@@ -57,7 +88,7 @@ export default function ReferralPanel() {
                 />
 
                 <p className="mt-6 max-w-[46ch] leading-relaxed text-[#FFF4DE]/75">
-                  {REFERRAL_LINK.caption}
+                  {referralLink.caption}
                 </p>
 
                 <Link
@@ -69,7 +100,7 @@ export default function ReferralPanel() {
                       "mt-8 bg-[#FF8A5C] text-[#132B3F] shadow-lg hover:bg-[#FFF4DE]",
                   })}
                 >
-                  Become an affiliate
+                  {ctaLabel}
                 </Link>
               </div>
 
@@ -81,26 +112,26 @@ export default function ReferralPanel() {
 
                 <div className="relative overflow-hidden rounded-3xl border-2 border-[#FFF4DE]/20 bg-[#FFF4DE]/5 px-6 py-8 backdrop-blur-xs">
                   <p className="text-[0.62rem] font-extrabold tracking-[0.18em] text-[#FFD84D] uppercase">
-                    Your referral link
+                    {linkLabel}
                   </p>
 
                   <p className="mt-4 text-[clamp(1.25rem,2.5vw,1.75rem)] font-bold tracking-tight break-all text-[#FFF4DE]">
-                    <span>{REFERRAL_LINK.example}</span>
+                    <span>{referralLink.example}</span>
                     <span className="text-[#FFF4DE]/50">
-                      {REFERRAL_LINK.parameter}
+                      {referralLink.parameter}
                     </span>
-                    <span className="text-[#FF8A5C]">{REFERRAL_LINK.slug}</span>
+                    <span className="text-[#FF8A5C]">{referralLink.slug}</span>
                   </p>
 
                   <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#FFF4DE]/15 pt-5">
                     <span className="inline-flex rotate-1 items-center rounded-full bg-[#FFD84D] px-3.5 py-1.5 text-[0.62rem] font-extrabold tracking-[0.16em] text-[#132B3F] uppercase shadow-md">
-                      Tracked live
+                      {chips.trackedLive}
                     </span>
                     <span className="inline-flex -rotate-1 items-center rounded-full border-2 border-dashed border-[#FFF4DE]/50 px-3.5 py-1.5 text-[0.62rem] font-extrabold tracking-[0.16em] text-[#FFF4DE] uppercase">
-                      Every channel
+                      {chips.everyChannel}
                     </span>
                     <span className="inline-flex items-center rounded-full bg-[#FFF4DE]/10 px-3.5 py-1.5 text-[0.62rem] font-extrabold tracking-[0.16em] text-[#FFF4DE] uppercase backdrop-blur-xs">
-                      Real-time reports
+                      {chips.realtimeReports}
                     </span>
                   </div>
                 </div>

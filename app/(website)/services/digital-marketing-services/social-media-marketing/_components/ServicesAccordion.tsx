@@ -11,7 +11,40 @@ import {
 } from "@/components/ui/accordion";
 import { ADDITIONAL_SERVICES } from "@/lib/constant/social-media-marketing";
 
-export default function ServicesAccordion() {
+export type ServicesAccordionData = {
+  heading: string;
+  description: string;
+  countLabel: string;
+  windowTitle: string;
+  statusLabel: string;
+  draftLabel: string;
+  services: typeof ADDITIONAL_SERVICES;
+};
+
+export const DEFAULT_DATA: ServicesAccordionData = {
+  heading: "Our additional services",
+  description: "Everything that keeps a presence alive between campaigns.",
+  countLabel: "unread messages",
+  windowTitle: "messages · services",
+  statusLabel: "All caught up ✓",
+  draftLabel: "Draft ✓",
+  services: ADDITIONAL_SERVICES,
+};
+
+export default function ServicesAccordion({
+  data = DEFAULT_DATA,
+}: {
+  data?: ServicesAccordionData;
+}) {
+  const {
+    heading,
+    description,
+    countLabel,
+    windowTitle,
+    statusLabel,
+    draftLabel,
+    services,
+  } = data;
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-white">
       <DoodleLayer>
@@ -25,17 +58,17 @@ export default function ServicesAccordion() {
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-x-14">
           <ScrollStaggerItem y={20} className="lg:col-span-5">
             <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
-              Our additional services
+              {heading}
             </h2>
             <p className="mt-4 max-w-[38ch] leading-relaxed text-muted-foreground">
-              Everything that keeps a presence alive between campaigns.
+              {description}
             </p>
             <p className="mt-6 inline-flex items-center gap-2 rounded-full border-4 border-dashed border-primary/20 px-4 py-2 text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-[#132B3F]/60">
               <span
                 aria-hidden="true"
                 className="size-2 animate-pulse rounded-full bg-[#FF8A5C]"
               />
-              {ADDITIONAL_SERVICES.length} unread messages
+              {services.length} {countLabel}
             </p>
           </ScrollStaggerItem>
 
@@ -48,15 +81,15 @@ export default function ServicesAccordion() {
                   <span className="size-2.5 rounded-full bg-[#132B3F]/25" />
                 </span>
                 <span className="text-[0.65rem] font-extrabold uppercase tracking-[0.16em] text-[#132B3F]/60">
-                  messages · services
+                  {windowTitle}
                 </span>
                 <span className="ml-auto text-[0.6rem] font-extrabold uppercase tracking-wider text-[#FF8A5C]">
-                  All caught up ✓
+                  {statusLabel}
                 </span>
               </div>
 
               <Accordion>
-                {ADDITIONAL_SERVICES.map(({ title, description }, index) => (
+                {services.map(({ title, description }, index) => (
                   <AccordionItem
                     key={title}
                     className="border-b border-dashed border-[#132B3F]/15 last:border-b-0"
@@ -84,7 +117,7 @@ export default function ServicesAccordion() {
                     </AccordionHeader>
                     <AccordionContent className="px-5 pb-5 pl-[3.4rem] text-sm leading-relaxed text-muted-foreground transition-opacity duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0 md:text-base">
                       <span className="mb-2 block w-max -rotate-1 rounded-full bg-[#FFD84D]/30 px-2.5 py-0.5 text-[0.55rem] font-extrabold uppercase tracking-wider text-[#132B3F]">
-                        Draft ✓
+                        {draftLabel}
                       </span>
                       {description}
                     </AccordionContent>

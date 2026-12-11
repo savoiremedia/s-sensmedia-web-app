@@ -19,7 +19,27 @@ import ScrollShape from "@/components/ScrollShape";
 import { IDENTITY_BAND, POSITIONING } from "@/lib/constant/brand-management";
 import PositioningRings from "./PositioningRings";
 
-export default function PositioningStatement() {
+export type PositioningStatementData = {
+  statement: string;
+  support: string;
+  supportTail: string;
+  identityBand: typeof IDENTITY_BAND;
+};
+
+export const DEFAULT_DATA: PositioningStatementData = {
+  statement: POSITIONING.statement,
+  support: POSITIONING.support,
+  supportTail:
+    "As the best company in Ambernath for brand work, we keep that support honest, weekly and accountable.",
+  identityBand: IDENTITY_BAND,
+};
+
+export default function PositioningStatement({
+  data = DEFAULT_DATA,
+}: {
+  data?: PositioningStatementData;
+}) {
+  const { statement, support, supportTail, identityBand } = data;
   const frameRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -59,13 +79,12 @@ export default function PositioningStatement() {
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-x-14">
           <div className="lg:col-span-8">
             <h2 className="text-[clamp(2.25rem,5.5vw,3.75rem)] leading-[1.05] font-black tracking-tight text-balance text-[#132B3F]">
-              {POSITIONING.statement}
+              {statement}
             </h2>
             <Squiggle aria-hidden="true" className="mt-6 w-44 text-[#FF8A5C]" />
           </div>
           <p className="leading-relaxed text-muted-foreground lg:col-span-4 lg:pt-2">
-            {POSITIONING.support} As the best company in Ambernath for brand
-            work, we keep that support honest, weekly and accountable.
+            {support} {supportTail}
           </p>
         </div>
 
@@ -75,8 +94,8 @@ export default function PositioningStatement() {
           className="relative mt-12  aspect-4/3 overflow-hidden rounded-4xl border-8 border-dashed bg-muted sm:aspect-video lg:aspect-21/9 border-primary"
         >
           <ParallaxImage
-            src={IDENTITY_BAND.src}
-            alt={IDENTITY_BAND.alt}
+            src={identityBand.src}
+            alt={identityBand.alt}
             className="absolute inset-0"
             sizes="(max-width: 768px) 100vw, 90vw"
             amount={8}

@@ -99,7 +99,64 @@ function LiftBar({ delay, index }: { delay: number; index: number }) {
   );
 }
 
-export default function WhyChooseSmo() {
+export type WhyChooseSmoData = {
+  eyebrow: string;
+  heading: string;
+  description: string;
+  checklistTitle: string;
+  countLabel: string;
+  items: typeof WHY_CHOOSE;
+  signOff: string;
+  stamp: string;
+  planningImage: typeof PLANNING_IMAGE;
+  planningCaption: string;
+  noteChip: string;
+  noteHeading: string;
+  noteBody: string;
+  noteSteps: string[];
+};
+
+export const DEFAULT_DATA: WhyChooseSmoData = {
+  eyebrow: "what we tune for you",
+  heading: "Why choose S-Sense Media for SMO",
+  description:
+    "The best company in Ambernath for social media optimization — reach, engagement and conversions tuned weekly.",
+  checklistTitle: "SMO checklist",
+  countLabel: "tuning areas",
+  items: WHY_CHOOSE,
+  signOff: "signed off · S-Sense media",
+  stamp: "audited",
+  planningImage: PLANNING_IMAGE,
+  planningCaption: "planning day",
+  noteChip: "note to self",
+  noteHeading:
+    "Optimization isn't a one-off - it's a checklist we run every single week.",
+  noteBody:
+    "Every row above gets reviewed, measured, and adjusted - so the numbers on your report only ever move one direction.",
+  noteSteps: ["Audit", "Tune", "Publish", "Report"],
+};
+
+export default function WhyChooseSmo({
+  data = DEFAULT_DATA,
+}: {
+  data?: WhyChooseSmoData;
+}) {
+  const {
+    eyebrow,
+    heading,
+    description,
+    checklistTitle,
+    countLabel,
+    items,
+    signOff,
+    stamp,
+    planningImage,
+    planningCaption,
+    noteChip,
+    noteHeading,
+    noteBody,
+    noteSteps,
+  } = data;
   const reduced = useReducedMotion();
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-white">
@@ -114,15 +171,14 @@ export default function WhyChooseSmo() {
         <ScrollStaggerItem y={20}>
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-sm font-semibold text-muted-foreground">
-              what we tune for you
+              {eyebrow}
             </span>
           </div>
           <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
-            Why choose S-Sense Media for SMO
+            {heading}
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-            The best company in Ambernath for social media optimization — reach,
-            engagement and conversions tuned weekly.
+            {description}
           </p>
         </ScrollStaggerItem>
 
@@ -139,15 +195,15 @@ export default function WhyChooseSmo() {
               <div className="rounded-2xl border-2 border-[#132B3F]/12 bg-[#FFFDF8] px-6 pt-10 pb-7 shadow-[0_18px_40px_-20px_rgba(19,43,63,0.35)] md:px-8 md:pb-9">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-dashed border-[#132B3F]/20 pb-3.5">
                   <span className="text-[0.65rem] font-black tracking-[0.2em] text-[#132B3F] uppercase">
-                    SMO checklist
+                    {checklistTitle}
                   </span>
                   <span className="text-[0.6rem] font-bold tracking-wider text-[#FF8A5C] uppercase">
-                    {WHY_CHOOSE.length} tuning areas
+                    {items.length} {countLabel}
                   </span>
                 </div>
 
                 <ul className="mt-5 space-y-5">
-                  {WHY_CHOOSE.map(({ title, description, lift }, index) => (
+                  {items.map(({ title, description, lift }, index) => (
                     <li key={title} className="flex gap-3.5">
                       {/* checkbox */}
                       <span
@@ -183,7 +239,7 @@ export default function WhyChooseSmo() {
                 </ul>
 
                 <div className="mt-6 flex items-center gap-2 border-t-2 border-dashed border-[#132B3F]/20 pt-4 text-[0.6rem] font-bold tracking-[0.16em] text-[#132B3F]/50 uppercase">
-                  signed off · S-Sense media
+                  {signOff}
                   <motion.span
                     initial={
                       reduced
@@ -204,7 +260,7 @@ export default function WhyChooseSmo() {
                     aria-hidden="true"
                     className="ml-auto rotate-[-6deg] rounded border-2 border-double border-[#FF8A5C] px-2 py-0.5 text-[0.55rem] font-black text-[#FF8A5C]"
                   >
-                    audited
+                    {stamp}
                   </motion.span>
                 </div>
               </div>
@@ -218,15 +274,15 @@ export default function WhyChooseSmo() {
                 <div className="rounded-md bg-white p-2 pb-6 shadow-[0_14px_30px_-14px_rgba(19,43,63,0.45)]">
                   <div className="relative aspect-square overflow-hidden rounded-sm bg-muted">
                     <Image
-                      src={PLANNING_IMAGE.src}
-                      alt={PLANNING_IMAGE.alt}
+                      src={planningImage.src}
+                      alt={planningImage.alt}
                       fill
                       sizes="(max-width: 1024px) 40vw, 180px"
                       className="object-cover"
                     />
                   </div>
                   <p className="mt-1.5 text-center text-[0.55rem] font-bold tracking-wider text-[#132B3F]/50 uppercase">
-                    planning day
+                    {planningCaption}
                   </p>
                 </div>
               </div>
@@ -239,19 +295,17 @@ export default function WhyChooseSmo() {
                 aria-hidden="true"
                 className="inline-flex rotate-2 rounded-full bg-[#FFD84D] px-3 py-1 text-[0.6rem] font-extrabold tracking-[0.14em] text-[#132B3F] uppercase shadow-sm"
               >
-                note to self
+                {noteChip}
               </span>
               <p className="mt-4 text-lg leading-snug font-semibold tracking-tight text-[#132B3F] md:text-xl">
-                Optimization isn&apos;t a one-off - it&apos;s a checklist we run
-                every single week.
+                {noteHeading}
               </p>
               <div className="mt-5 space-y-3 border-t border-dashed border-[#132B3F]/25 pt-4">
                 <p className="text-sm leading-relaxed text-[#132B3F]/70">
-                  Every row above gets reviewed, measured, and adjusted - so the
-                  numbers on your report only ever move one direction.
+                  {noteBody}
                 </p>
                 <div className="flex flex-wrap  gap-2 pt-1">
-                  {["Audit", "Tune", "Publish", "Report"].map((step, i) => (
+                  {noteSteps.map((step, i) => (
                     <span
                       key={step}
                       className={cn(

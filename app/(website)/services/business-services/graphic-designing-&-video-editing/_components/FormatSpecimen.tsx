@@ -49,19 +49,59 @@ function CropMarks({
   );
 }
 
-export default function FormatSpecimen() {
+export type FormatSpecimenData = {
+  heading: string;
+  description: string;
+  formats: typeof FORMATS;
+  designLabel: string;
+  motionLabel: string;
+  formatsLabel: string;
+  image: typeof TIMELINE_IMAGE;
+  imageLabel: string;
+  imageMeta: string;
+};
+
+export const DEFAULT_DATA: FormatSpecimenData = {
+  heading: "Everything we design and edit",
+  description:
+    "From the first logo to the final cut — it all ships from one team, the best company in Ambernath for design and video.",
+  formats: FORMATS,
+  designLabel: "Graphic design",
+  motionLabel: "Video & motion",
+  formatsLabel: "formats",
+  image: TIMELINE_IMAGE,
+  imageLabel: "Edit suite",
+  imageMeta: "Timeline to final cut",
+};
+
+export default function FormatSpecimen({
+  data = DEFAULT_DATA,
+}: {
+  data?: FormatSpecimenData;
+}) {
+  const {
+    heading,
+    description,
+    formats,
+    designLabel,
+    motionLabel,
+    formatsLabel,
+    image,
+    imageLabel,
+    imageMeta,
+  } = data;
   const groups = [
     {
-      label: "Graphic design",
-      formats: FORMATS.slice(0, DESIGN_COUNT).map((format, i) => ({
+      label: designLabel,
+      formats: formats.slice(0, DESIGN_COUNT).map((format, i) => ({
         format,
         index: i + 1,
       })),
       accent: false,
     },
     {
-      label: "Video & motion",
-      formats: FORMATS.slice(DESIGN_COUNT).map((format, i) => ({
+      label: motionLabel,
+      formats: formats.slice(DESIGN_COUNT).map((format, i) => ({
         format,
         index: DESIGN_COUNT + i + 1,
       })),
@@ -91,7 +131,7 @@ export default function FormatSpecimen() {
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
-                Everything we design and edit
+                {heading}
               </h2>
               <Squiggle
                 aria-hidden="true"
@@ -99,8 +139,7 @@ export default function FormatSpecimen() {
               />
             </div>
             <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
-              From the first logo to the final cut — it all ships from one team,
-              the best company in Ambernath for design and video.
+              {description}
             </p>
           </div>
         </ScrollStaggerItem>
@@ -118,7 +157,7 @@ export default function FormatSpecimen() {
                     {group.label}
                   </span>
                   <span className="text-[0.68rem] font-semibold tracking-[0.14em] text-muted-foreground/60 uppercase">
-                    {group.formats.length} formats
+                    {group.formats.length} {formatsLabel}
                   </span>
                 </div>
               </ScrollStaggerItem>
@@ -149,8 +188,8 @@ export default function FormatSpecimen() {
           <div className="relative">
             <div className="relative aspect-[12/6] overflow-hidden rounded-3xl border border-border bg-muted">
               <ParallaxImage
-                src={TIMELINE_IMAGE.src}
-                alt={TIMELINE_IMAGE.alt}
+                src={image.src}
+                alt={image.alt}
                 className="size-full"
                 sizes="(max-width: 768px) 100vw, 80vw"
                 amount={8}
@@ -176,10 +215,10 @@ export default function FormatSpecimen() {
 
             <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-border pt-3">
               <span className="text-[0.68rem] font-extrabold tracking-[0.18em] text-foreground uppercase">
-                Edit suite
+                {imageLabel}
               </span>
               <span className="text-[0.68rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                Timeline to final cut
+                {imageMeta}
               </span>
             </div>
           </div>

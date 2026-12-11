@@ -27,15 +27,61 @@ const STATUS_STYLE: Record<string, string> = {
   Queued: "bg-[#FFF4DE]/10 text-[#FFF4DE]/70 border-[#FFF4DE]/30",
 };
 
-function buildTicker() {
-  return CHANNELS.map(
-    (c) => `${c.channel.toUpperCase()} ${c.bid} ${c.unit} ▲`,
-  ).join("  ·  ");
-}
+export type ChannelTableData = {
+  eyebrow: string;
+  kicker: string;
+  heading: string;
+  tableHeaders: {
+    lot: string;
+    channel: string;
+    bestFor: string;
+    bid: string;
+    fit: string;
+    status: string;
+  };
+  channels: typeof CHANNELS;
+  footnote: string;
+  liveLabel: string;
+  totalLabel: string;
+};
 
-export default function ChannelTable() {
+export const DEFAULT_DATA: ChannelTableData = {
+  eyebrow: "Channels",
+  kicker: "live bid board",
+  heading: "Where we put your ads",
+  tableHeaders: {
+    lot: "Lot",
+    channel: "Channel",
+    bestFor: "Best for",
+    bid: "Bid",
+    fit: "Fit",
+    status: "Status",
+  },
+  channels: CHANNELS,
+  footnote: "Budget placed by research — not hope",
+  liveLabel: "live",
+  totalLabel: "total",
+};
+
+export default function ChannelTable({
+  data = DEFAULT_DATA,
+}: {
+  data?: ChannelTableData;
+}) {
+  const {
+    eyebrow,
+    kicker,
+    heading,
+    tableHeaders,
+    channels,
+    footnote,
+    liveLabel,
+    totalLabel,
+  } = data;
   const reduced = useReducedMotion();
-  const ticker = buildTicker();
+  const ticker = channels
+    .map((c) => `${c.channel.toUpperCase()} ${c.bid} ${c.unit} ▲`)
+    .join("  ·  ");
 
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-[#132B3F]">
@@ -54,14 +100,14 @@ export default function ChannelTable() {
         <ScrollStaggerItem y={20}>
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex -rotate-1 items-center gap-2 rounded-full bg-[#FF8A5C] px-3 py-1.5 text-[0.65rem] font-extrabold tracking-[0.18em] text-white uppercase shadow-md">
-              <Target aria-hidden="true" className="size-3" /> Channels
+              <Target aria-hidden="true" className="size-3" /> {eyebrow}
             </span>
             <span className="text-sm font-semibold text-[#FFF4DE]/60">
-              live bid board
+              {kicker}
             </span>
           </div>
           <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight text-balance text-[#FFF4DE]">
-            Where we put your ads
+            {heading}
           </h2>
         </ScrollStaggerItem>
 
@@ -90,27 +136,27 @@ export default function ChannelTable() {
           <div className="mt-8 ">
             <div className="hidden border-b border-[#FFF4DE]/15 px-2 pb-2.5 lg:flex lg:items-center lg:gap-4">
               <span className="w-14 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#FFF4DE]/40">
-                Lot
+                {tableHeaders.lot}
               </span>
               <span className="flex-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#FFF4DE]/40">
-                Channel
+                {tableHeaders.channel}
               </span>
               <span className="w-40 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#FFF4DE]/40">
-                Best for
+                {tableHeaders.bestFor}
               </span>
               <span className="w-24 text-right text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#FFF4DE]/40">
-                Bid
+                {tableHeaders.bid}
               </span>
               <span className="w-36 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#FFF4DE]/40">
-                Fit
+                {tableHeaders.fit}
               </span>
               <span className="w-20 text-right text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#FFF4DE]/40">
-                Status
+                {tableHeaders.status}
               </span>
             </div>
 
             <ul className="divide-y divide-[#FFF4DE]/10">
-              {CHANNELS.map((row, i) => (
+              {channels.map((row, i) => (
                 <li
                   key={row.channel}
                   className="group grid gap-3 rounded-xl px-2 py-4 transition-colors duration-300 hover:bg-[#FFF4DE]/5 motion-reduce:transition-none lg:grid-cols-[3.5rem_1fr_10rem_6rem_9rem_5rem] lg:items-center lg:gap-4"
@@ -205,15 +251,15 @@ export default function ChannelTable() {
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#FFF4DE]/15 px-2 pt-4">
               <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.16em] text-[#FFF4DE]/50">
-                Budget placed by research — not hope
+                {footnote}
               </p>
               <p className="inline-flex items-center gap-1.5 text-[0.65rem] font-extrabold uppercase tracking-[0.16em] text-[#FFD84D]">
                 <PriceTag
                   aria-hidden="true"
                   className="size-3.5 text-[#FF8A5C]"
                 />
-                {CHANNELS.filter((c) => c.status === "Live").length} live ·{" "}
-                {CHANNELS.length} total
+                {channels.filter((c) => c.status === "Live").length} {liveLabel}{" "}
+                · {channels.length} {totalLabel}
               </p>
             </div>
           </div>

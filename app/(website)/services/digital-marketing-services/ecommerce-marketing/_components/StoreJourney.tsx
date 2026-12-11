@@ -18,7 +18,24 @@ const WIDTHS = [
   "lg:max-w-[60%]",
 ];
 
-export default function StoreJourney() {
+export type StoreJourneyData = {
+  heading: string;
+  description: string;
+  funnel: typeof FUNNEL;
+};
+
+export const DEFAULT_DATA: StoreJourneyData = {
+  heading: "The journey from visitor to loyal buyer",
+  description: "Every stage, handled — and every stage measured.",
+  funnel: FUNNEL,
+};
+
+export default function StoreJourney({
+  data = DEFAULT_DATA,
+}: {
+  data?: StoreJourneyData;
+}) {
+  const { heading, description, funnel } = data;
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-[#FFFDF8]">
       <DoodleLayer>
@@ -38,16 +55,16 @@ export default function StoreJourney() {
       <ScrollStagger className="relative">
         <ScrollStaggerItem y={20}>
           <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight text-balance">
-            The journey from visitor to loyal buyer
+            {heading}
           </h2>
           <Squiggle aria-hidden="true" className="mt-4 w-44 text-[#FF8A5C]" />
           <p className="mt-4 leading-relaxed text-muted-foreground max-w-[30ch]">
-            Every stage, handled — and every stage measured.
+            {description}
           </p>
         </ScrollStaggerItem>
 
         <div className="mt-10 space-y-5">
-          {FUNNEL.map((stage, index) => (
+          {funnel.map((stage, index) => (
             <ScrollStaggerItem key={stage.number} y={22}>
               <article
                 className={`${WIDTHS[index]} relative mx-auto w-full rounded-3xl border-2 border-[#132B3F]/10 bg-white px-6 py-6 md:px-8 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 hover:border-[#FD8A5C]/40 motion-reduce:transition-none`}
