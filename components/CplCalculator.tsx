@@ -117,7 +117,7 @@ export default function CplCalculator({ open, onClose }: Props) {
             <button
               onClick={onClose}
               aria-label="Close calculator"
-              className="absolute right-0 md:-right-3 -top-4 flex size-8 cursor-pointer items-center justify-center rounded-full  bg-[#FFD84D] text-[#132B3F] transition-colors hover:bg-[#FF8A5C] hover:text-[#FFF4DE]"
+              className="absolute right-1 md:-right-3 -top-4 flex size-8 cursor-pointer items-center justify-center rounded-full  bg-[#FFD84D] text-[#132B3F] transition-colors hover:bg-[#FF8A5C] hover:text-[#FFF4DE]"
             >
               <X className="size-4" />
             </button>

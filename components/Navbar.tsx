@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "cn";
-import { Calculator, ChevronDown, Menu } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -37,129 +37,132 @@ export default function Navbar() {
 
   return (
     <>
-    <header className="">
-      <div className="flex  items-center justify-between gap-6 px-4 md:px-6">
-        <Link href="/" className="shrink-0">
-          <Image
-            src="/logo.avif"
-            height={100}
-            width={100}
-            alt="S-Sense Media logo"
-            priority
-            title="S-Sense Media"
-          />
-        </Link>
-
-        <div className="hidden items-center gap-2 lg:flex">
-        <nav aria-label="Main">
-          <NavigationMenu>
-            <NavigationMenuList>
-              {NAVBAR_MENU.map((item) =>
-                item.subMenu?.length ? (
-                  <NavigationMenuItem key={item.name}>
-                    <NavigationMenuTrigger>{item.name}</NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                      <ul
-                        className={cn(
-                          "flex p-3",
-                          item.subMenu.some((group) => group.subMenu?.length)
-                            ? "items-start gap-6"
-                            : "min-w-48 flex-col gap-0.5",
-                        )}
-                      >
-                        {item.subMenu.map((group) => (
-                          <li key={group.name} className="w-max min-w-40">
-                            <DesktopMenuGroup
-                              item={group}
-                              pathname={pathname}
-                            />
-                          </li>
-                        ))}
-                      </ul>
-                    </NavigationMenuContent>
-                  </NavigationMenuItem>
-                ) : (
-                  <NavigationMenuItem key={item.name}>
-                    <NavigationMenuLink
-                      render={<Link href={item.link ?? "#"} />}
-                      className={navigationMenuTriggerStyle()}
-                      active={pathname === item.link}
-                      closeOnClick
-                    >
-                      {item.name}
-                    </NavigationMenuLink>
-                  </NavigationMenuItem>
-                ),
-              )}
-            </NavigationMenuList>
-          </NavigationMenu>
-        </nav>
-          <button
-            onClick={() => setCplOpen(true)}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#FFD84D] px-4 py-2 text-[0.7rem] font-extrabold tracking-[0.14em] text-[#132B3F] uppercase shadow-sm transition-all duration-200 hover:bg-[#132B3F] hover:text-white hover:shadow-md"
-          >
-            <Calculator className="size-3" />
-            CPL Calculator
-          </button>
-        </div>
-
-        <div className="lg:hidden">
-          <Sheet open={isToggle} onOpenChange={setIsToggle}>
-            <SheetTrigger
-              aria-label="Open menu"
-              render={
-                <Button variant="ghost">
-                  <Menu />
-                </Button>
-              }
+      <header className="">
+        <div className="flex  items-center justify-between gap-6 px-4 md:px-6">
+          <Link href="/" className="shrink-0">
+            <Image
+              src="/logo.avif"
+              height={100}
+              width={100}
+              alt="S-Sense Media logo"
+              priority
+              title="S-Sense Media"
             />
-            <SheetContent
-              side="left"
-              className="gap-0 p-0 "
-              showCloseButton={false}
+          </Link>
+
+          <div className="hidden items-center gap-2 lg:flex">
+            <nav aria-label="Main">
+              <NavigationMenu>
+                <NavigationMenuList>
+                  {NAVBAR_MENU.map((item) =>
+                    item.subMenu?.length ? (
+                      <NavigationMenuItem key={item.name}>
+                        <NavigationMenuTrigger>
+                          {item.name}
+                        </NavigationMenuTrigger>
+                        <NavigationMenuContent>
+                          <ul
+                            className={cn(
+                              "flex p-3",
+                              item.subMenu.some(
+                                (group) => group.subMenu?.length,
+                              )
+                                ? "items-start gap-6"
+                                : "min-w-48 flex-col gap-0.5",
+                            )}
+                          >
+                            {item.subMenu.map((group) => (
+                              <li key={group.name} className="w-max min-w-40">
+                                <DesktopMenuGroup
+                                  item={group}
+                                  pathname={pathname}
+                                />
+                              </li>
+                            ))}
+                          </ul>
+                        </NavigationMenuContent>
+                      </NavigationMenuItem>
+                    ) : (
+                      <NavigationMenuItem key={item.name}>
+                        <NavigationMenuLink
+                          render={<Link href={item.link ?? "#"} />}
+                          className={navigationMenuTriggerStyle()}
+                          active={pathname === item.link}
+                          closeOnClick
+                        >
+                          {item.name}
+                        </NavigationMenuLink>
+                      </NavigationMenuItem>
+                    ),
+                  )}
+                </NavigationMenuList>
+              </NavigationMenu>
+            </nav>
+            <button
+              onClick={() => setCplOpen(true)}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#FFD84D] px-4 py-2 text-[0.7rem] font-extrabold tracking-[0.14em] text-[#132B3F] uppercase shadow-sm transition-all duration-200 hover:bg-[#132B3F] hover:text-white hover:shadow-md"
             >
-              <SheetHeader className="border-b border-border px-4 py-0">
-                <SheetTitle>
-                  <Link href="/" onClick={() => setIsToggle(false)}>
-                    <Image
-                      src="/logo.avif"
-                      height={70}
-                      width={70}
-                      alt="S-Sense Media logo"
-                      title="S-Sense Media"
-                      priority
-                    />
-                  </Link>
-                </SheetTitle>
-              </SheetHeader>
-              <nav
-                aria-label="Mobile"
-                className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-4 "
+              CPL Calculator
+            </button>
+          </div>
+
+          <div className="lg:hidden">
+            <Sheet open={isToggle} onOpenChange={setIsToggle}>
+              <SheetTrigger
+                aria-label="Open menu"
+                render={
+                  <Button variant="ghost">
+                    <Menu />
+                  </Button>
+                }
+              />
+              <SheetContent
+                side="left"
+                className="gap-0 p-0 "
+                showCloseButton={false}
               >
-                {NAVBAR_MENU.map((item) => (
-                  <MobileMenuItem
-                    key={item.name}
-                    item={item}
-                    pathname={pathname}
-                    onNavigate={() => setIsToggle(false)}
-                  />
-                ))}
-                <button
-                  onClick={() => { setIsToggle(false); setCplOpen(true); }}
-                  className="mt-2 flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-[#132B3F] hover:text-white"
+                <SheetHeader className="border-b border-border px-4 py-0">
+                  <SheetTitle>
+                    <Link href="/" onClick={() => setIsToggle(false)}>
+                      <Image
+                        src="/logo.avif"
+                        height={70}
+                        width={70}
+                        alt="S-Sense Media logo"
+                        title="S-Sense Media"
+                        priority
+                      />
+                    </Link>
+                  </SheetTitle>
+                </SheetHeader>
+                <nav
+                  aria-label="Mobile"
+                  className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-4 "
                 >
-                  <span className="flex size-6 items-center justify-center rounded-full bg-[#FFD84D]">
-                    <Calculator className="size-3 text-[#132B3F]" />
-                  </span>
-                  CPL Calculator
-                </button>
-              </nav>
-            </SheetContent>
-          </Sheet>
+                  {NAVBAR_MENU.map((item) => (
+                    <MobileMenuItem
+                      key={item.name}
+                      item={item}
+                      pathname={pathname}
+                      onNavigate={() => setIsToggle(false)}
+                    />
+                  ))}
+                  <button
+                    onClick={() => {
+                      setIsToggle(false);
+                      setCplOpen(true);
+                    }}
+                    className="mt-2 flex bg-[#FFD84D] cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-[#132B3F] hover:text-white"
+                  >
+                    CPL Calculator
+                  </button>
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
-      </div>
-    </header>
-    <CplCalculator open={cplOpen} onClose={() => setCplOpen(false)} />
+      </header>
+      <CplCalculator open={cplOpen} onClose={() => setCplOpen(false)} />
     </>
   );
 }
