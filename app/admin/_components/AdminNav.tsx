@@ -113,7 +113,7 @@ function NavItems({
         <span className="relative">Dashboard</span>
       </Link>
 
-      <Link
+      {/* <Link
         href="/admin/service-pages"
         onClick={onNavigate}
         aria-current={onService ? "page" : undefined}
@@ -134,7 +134,7 @@ function NavItems({
           className="relative size-[18px] shrink-0"
         />
         <span className="relative">Service pages</span>
-      </Link>
+      </Link> */}
 
       <div>
         <button

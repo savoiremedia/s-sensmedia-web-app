@@ -1,10 +1,11 @@
 "use client";
 import { cn } from "cn";
-import { ChevronDown, Menu } from "lucide-react";
+import { Calculator, ChevronDown, Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import CplCalculator from "@/components/CplCalculator";
 import { Button } from "@/components/ui/button";
 import {
   Collapsible,
@@ -31,9 +32,11 @@ import { NAVBAR_MENU, type NavbarItem } from "@/lib/constant";
 
 export default function Navbar() {
   const [isToggle, setIsToggle] = useState(false);
+  const [cplOpen, setCplOpen] = useState(false);
   const pathname = usePathname();
 
   return (
+    <>
     <header className="">
       <div className="flex  items-center justify-between gap-6 px-4 md:px-6">
         <Link href="/" className="shrink-0">
@@ -47,7 +50,8 @@ export default function Navbar() {
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
+        <nav aria-label="Main">
           <NavigationMenu>
             <NavigationMenuList>
               {NAVBAR_MENU.map((item) =>
@@ -90,6 +94,14 @@ export default function Navbar() {
             </NavigationMenuList>
           </NavigationMenu>
         </nav>
+          <button
+            onClick={() => setCplOpen(true)}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#FFD84D] px-4 py-2 text-[0.7rem] font-extrabold tracking-[0.14em] text-[#132B3F] uppercase shadow-sm transition-all duration-200 hover:bg-[#132B3F] hover:text-white hover:shadow-md"
+          >
+            <Calculator className="size-3" />
+            CPL Calculator
+          </button>
+        </div>
 
         <div className="lg:hidden">
           <Sheet open={isToggle} onOpenChange={setIsToggle}>
@@ -132,12 +144,23 @@ export default function Navbar() {
                     onNavigate={() => setIsToggle(false)}
                   />
                 ))}
+                <button
+                  onClick={() => { setIsToggle(false); setCplOpen(true); }}
+                  className="mt-2 flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-[#132B3F] hover:text-white"
+                >
+                  <span className="flex size-6 items-center justify-center rounded-full bg-[#FFD84D]">
+                    <Calculator className="size-3 text-[#132B3F]" />
+                  </span>
+                  CPL Calculator
+                </button>
               </nav>
             </SheetContent>
           </Sheet>
         </div>
       </div>
     </header>
+    <CplCalculator open={cplOpen} onClose={() => setCplOpen(false)} />
+    </>
   );
 }
 
