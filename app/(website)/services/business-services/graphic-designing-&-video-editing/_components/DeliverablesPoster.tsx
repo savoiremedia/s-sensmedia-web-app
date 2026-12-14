@@ -21,30 +21,10 @@ import {
   WORKSTATION_IMAGE,
 } from "@/lib/constant/graphic-designing";
 
-export type DeliverablesPosterData = {
-  heading: string;
-  description: string;
-  chipLabel: string;
-  deliverables: typeof DELIVERABLES;
-  image: typeof WORKSTATION_IMAGE;
-};
+const [design, video, awareness, connection] = DELIVERABLES;
+const LEDGER = [design, video, awareness, connection];
 
-export const DEFAULT_DATA: DeliverablesPosterData = {
-  heading: "What you get from us",
-  description: "Design and video, plus the reach they earn.",
-  chipLabel: "Design & video under one roof",
-  deliverables: DELIVERABLES,
-  image: WORKSTATION_IMAGE,
-};
-
-export default function DeliverablesPoster({
-  data = DEFAULT_DATA,
-}: {
-  data?: DeliverablesPosterData;
-}) {
-  const { heading, description, chipLabel, deliverables, image } = data;
-  const [design, video, awareness, connection] = deliverables;
-  const ledger = [design, video, awareness, connection];
+export default function DeliverablesPoster() {
   const frameRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -80,7 +60,7 @@ export default function DeliverablesPoster({
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
-                {heading}
+                What you get from us
               </h2>
               <Squiggle
                 aria-hidden="true"
@@ -88,7 +68,7 @@ export default function DeliverablesPoster({
               />
             </div>
             <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
-              {description}
+              Design and video, plus the reach they earn.
             </p>
           </div>
         </ScrollStaggerItem>
@@ -104,8 +84,8 @@ export default function DeliverablesPoster({
 
                 <div className="relative overflow-hidden rounded-3xl border-2 border-[#132B3F] bg-[#132B3F]">
                   <ParallaxImage
-                    src={image.src}
-                    alt={image.alt}
+                    src={WORKSTATION_IMAGE.src}
+                    alt={WORKSTATION_IMAGE.alt}
                     className="aspect-4/3 sm:aspect-16/10"
                     sizes="(max-width: 1024px) 92vw, 56vw"
                     amount={8}
@@ -117,7 +97,7 @@ export default function DeliverablesPoster({
 
                   <div className="absolute bottom-4 left-4 inline-flex -rotate-2 items-center gap-2 rounded-full bg-[#FFF4DE] px-4 py-2 text-[0.65rem] font-extrabold tracking-[0.16em] text-[#132B3F] uppercase shadow-lg">
                     <Sparkle className="size-3 text-[#FF8A5C]" />
-                    {chipLabel}
+                    Design & video under one roof
                   </div>
                 </div>
               </motion.div>
@@ -125,7 +105,7 @@ export default function DeliverablesPoster({
           </div>
 
           <ScrollStagger className="lg:col-span-5">
-            {ledger.map(({ title, description }, index) => (
+            {LEDGER.map(({ title, description }, index) => (
               <ScrollStaggerItem
                 key={title}
                 y={24}

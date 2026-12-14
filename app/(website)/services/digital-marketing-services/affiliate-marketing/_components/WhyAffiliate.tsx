@@ -14,27 +14,7 @@ import { WHY_AFFILIATE } from "@/lib/constant/affiliate-marketing";
 
 const SPROCKETS = Array.from({ length: 12 }, (_, i) => `sprocket-${i}`);
 
-export type WhyAffiliateData = {
-  heading: string;
-  description: string;
-  frameLabel: string;
-  whyAffiliate: typeof WHY_AFFILIATE;
-};
-
-export const DEFAULT_DATA: WhyAffiliateData = {
-  heading: "Why affiliate marketing works",
-  description:
-    "The model, honestly: reach and revenue without the usual spend.",
-  frameLabel: "Frame",
-  whyAffiliate: WHY_AFFILIATE,
-};
-
-export default function WhyAffiliate({
-  data = DEFAULT_DATA,
-}: {
-  data?: WhyAffiliateData;
-}) {
-  const { heading, description, frameLabel, whyAffiliate } = data;
+export default function WhyAffiliate() {
   return (
     <section
       className="relative overflow-hidden md:bg-[#FFF4DE] border-t py-16 md:px-10 md:py-20"
@@ -58,7 +38,7 @@ export default function WhyAffiliate({
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
-                {heading}
+                Why affiliate marketing works
               </h2>
               <Squiggle
                 aria-hidden="true"
@@ -66,13 +46,13 @@ export default function WhyAffiliate({
               />
             </div>
             <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
-              {description}
+              The model, honestly: reach and revenue without the usual spend.
             </p>
           </div>
         </ScrollStaggerItem>
 
         <div className="mt-14 grid border-t border-border md:grid-cols-2">
-          {whyAffiliate.map(({ title, description }, index) => (
+          {WHY_AFFILIATE.map(({ title, description }, index) => (
             <ScrollStaggerItem
               key={title}
               y={24}
@@ -92,7 +72,7 @@ export default function WhyAffiliate({
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="text-[0.62rem] font-bold tracking-[0.16em] text-muted-foreground/50 uppercase">
-                    {frameLabel} {String(index + 1).padStart(2, "0")}
+                    Frame {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
 

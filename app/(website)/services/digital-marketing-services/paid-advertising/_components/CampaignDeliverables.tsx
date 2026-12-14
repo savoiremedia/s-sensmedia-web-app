@@ -96,47 +96,7 @@ function PhaseIcon({ phase }: { phase: string }) {
   );
 }
 
-export type CampaignDeliverablesData = {
-  heading: string;
-  description: string;
-  scaleLabel: string;
-  specLabel: string;
-  specCode: string;
-  deliverables: typeof DELIVERABLES;
-  specChipLabel: string;
-  stampLabel: string;
-  stampNote: string;
-};
-
-export const DEFAULT_DATA: CampaignDeliverablesData = {
-  heading: "Campaign specification",
-  description:
-    "Every line below is built into every paid campaign we run — drawn up front, issued once, executed in full.",
-  scaleLabel: "SCALE 1 : 1",
-  specLabel: "SPECIFICATION",
-  specCode: "R·A",
-  deliverables: DELIVERABLES,
-  specChipLabel: "spec'd",
-  stampLabel: "ISSUED",
-  stampNote: "rev a · approved for build",
-};
-
-export default function CampaignDeliverables({
-  data = DEFAULT_DATA,
-}: {
-  data?: CampaignDeliverablesData;
-}) {
-  const {
-    heading,
-    description,
-    scaleLabel,
-    specLabel,
-    specCode,
-    deliverables,
-    specChipLabel,
-    stampLabel,
-    stampNote,
-  } = data;
+export default function CampaignDeliverables() {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const inView = useInView(wrapperRef, { once: true, amount: 0.2 });
 
@@ -173,10 +133,11 @@ export default function CampaignDeliverables({
       <ScrollStagger className="relative  px-4 md:px-0">
         <ScrollStaggerItem y={20}>
           <h2 className="text-[clamp(1.75rem,4vw,3rem)] leading-tight font-black tracking-tighter text-[#132B3F]">
-            {heading}
+            Campaign specification
           </h2>
           <p className="mt-3 max-w-[48ch] text-[#132B3F]/55 leading-relaxed md:text-lg">
-            {description}
+            Every line below is built into every paid campaign we run — drawn up
+            front, issued once, executed in full.
           </p>
         </ScrollStaggerItem>
 
@@ -193,7 +154,7 @@ export default function CampaignDeliverables({
               className="absolute top-2 md:top-5 left-2 md:left-7 flex items-center gap-1 text-[0.55rem] font-extrabold tracking-wider uppercase text-[#132B3F]/35"
             >
               <span className="h-px flex-1 border-t border-[#132B3F]/25" />
-              <span>{scaleLabel}</span>
+              <span>SCALE 1 : 1</span>
               <span className="h-px flex-1 border-t border-[#132B3F]/25" />
             </div>
 
@@ -202,15 +163,15 @@ export default function CampaignDeliverables({
               className="absolute top-0 md:top-3 right-2 md:right-7 flex items-center gap-1 text-right"
             >
               <span className="text-[0.55rem] font-extrabold tracking-wider uppercase text-[#132B3F]/35">
-                {specLabel}
+                SPECIFICATION
               </span>
               <span className="text-[1.1rem] font-black tracking-tight text-[#132B3F]/50">
-                {specCode}
+                R·A
               </span>
             </div>
 
             <ul className="space-y-6 md:space-y-8">
-              {deliverables.map(({ title, description, sku, phase }, index) => (
+              {DELIVERABLES.map(({ title, description, sku, phase }, index) => (
                 <li
                   key={sku}
                   className={cn(
@@ -245,7 +206,7 @@ export default function CampaignDeliverables({
                     <div className="mt-4 flex w-fit items-center gap-1.5 rounded-full border border-[#132B3F]/20 bg-[#FFF4DE]/30 px-3 py-1.5">
                       <PhaseIcon phase={phase} />
                       <span className="text-[0.55rem] font-bold tracking-wider text-[#132B3F]/40 uppercase">
-                        {specChipLabel}
+                        spec'd
                       </span>
                     </div>
                   </div>
@@ -264,10 +225,10 @@ export default function CampaignDeliverables({
                   inView && "stamp-in",
                 )}
               >
-                {stampLabel}
+                ISSUED
               </div>
               <span className="text-[0.6rem] font-extrabold tracking-wider text-[#132B3F]/35 uppercase">
-                {stampNote}
+                rev a · approved for build
               </span>
             </div>
 

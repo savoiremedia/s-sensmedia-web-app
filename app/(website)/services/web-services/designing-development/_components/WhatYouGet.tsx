@@ -30,25 +30,7 @@ const PILLAR_NUMBERS = [
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export type WhatYouGetData = {
-  heading: string;
-  description: string;
-  deliverables: typeof WEB_DELIVERABLES;
-};
-
-export const DEFAULT_DATA: WhatYouGetData = {
-  heading: "What you get from S-Sense Media",
-  description:
-    "Every build ships with the same three things, whether it's a landing page or a full e-commerce store.",
-  deliverables: WEB_DELIVERABLES,
-};
-
-export default function WhatYouGet({
-  data = DEFAULT_DATA,
-}: {
-  data?: WhatYouGetData;
-}) {
-  const { heading, description, deliverables } = data;
+export default function WhatYouGet() {
   const ruleRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -85,7 +67,7 @@ export default function WhatYouGet({
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
-                {heading}
+                What you get from S-Sense Media
               </h2>
               <motion.div
                 aria-hidden="true"
@@ -103,7 +85,8 @@ export default function WhatYouGet({
               </motion.div>
             </div>
             <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
-              {description}
+              Every build ships with the same three things, whether it's a
+              landing page or a full e-commerce store.
             </p>
           </div>
         </ScrollStaggerItem>
@@ -117,7 +100,7 @@ export default function WhatYouGet({
         </div>
 
         <div className="mt-10 grid gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-0">
-          {deliverables.map(({ title, description }, index) => (
+          {WEB_DELIVERABLES.map(({ title, description }, index) => (
             <ScrollStaggerItem
               key={title}
               y={28}

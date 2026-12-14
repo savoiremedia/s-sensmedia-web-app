@@ -8,22 +8,7 @@ import WorksheetHead from "./WorksheetHead";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export type WhyChooseData = {
-  headTitle: string;
-  items: typeof WHY_CHOOSE;
-};
-
-export const DEFAULT_DATA: WhyChooseData = {
-  headTitle: "How we work, and what you can expect once a campaign is live",
-  items: WHY_CHOOSE,
-};
-
-export default function WhyChoose({
-  data = DEFAULT_DATA,
-}: {
-  data?: WhyChooseData;
-}) {
-  const { headTitle, items } = data;
+export default function WhyChoose() {
   const reduced = useReducedMotion();
 
   return (
@@ -31,10 +16,13 @@ export default function WhyChoose({
       className="relative overflow-hidden border-t md:bg-[#FFF4DE] py-20 md:px-10 md:py-24"
       aria-label="Why choose S-Sense Media"
     >
-      <WorksheetHead data={{ title: headTitle }} tone="cream" />
+      <WorksheetHead
+        title="How we work, and what you can expect once a campaign is live"
+        tone="cream"
+      />
 
       <div className="mt-16">
-        {items.map(({ title, description, image }, index) => (
+        {WHY_CHOOSE.map(({ title, description, image }, index) => (
           <motion.div
             key={title}
             initial={reduced ? { opacity: 1 } : { opacity: 0, y: 32 }}

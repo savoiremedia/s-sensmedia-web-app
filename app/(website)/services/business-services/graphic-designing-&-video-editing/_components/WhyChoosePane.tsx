@@ -13,26 +13,7 @@ import { WHY_CHOOSE } from "@/lib/constant/graphic-designing";
 
 const SPROCKETS = Array.from({ length: 12 }, (_, i) => `sprocket-${i}`);
 
-export type WhyChoosePaneData = {
-  heading: string;
-  description: string;
-  frameLabel: string;
-  whyChoose: typeof WHY_CHOOSE;
-};
-
-export const DEFAULT_DATA: WhyChoosePaneData = {
-  heading: "Why choose S-Sense Media",
-  description: "Pretty is the floor. These are the outcomes we design for.",
-  frameLabel: "Frame",
-  whyChoose: WHY_CHOOSE,
-};
-
-export default function WhyChoosePane({
-  data = DEFAULT_DATA,
-}: {
-  data?: WhyChoosePaneData;
-}) {
-  const { heading, description, frameLabel, whyChoose } = data;
+export default function WhyChoosePane() {
   return (
     <section
       className="relative overflow-hidden border-t py-16 md:px-10 md:py-20"
@@ -59,7 +40,7 @@ export default function WhyChoosePane({
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
-                {heading}
+                Why choose S-Sense Media
               </h2>
               <Squiggle
                 aria-hidden="true"
@@ -67,13 +48,13 @@ export default function WhyChoosePane({
               />
             </div>
             <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
-              {description}
+              Pretty is the floor. These are the outcomes we design for.
             </p>
           </div>
         </ScrollStaggerItem>
 
         <div className="mt-14 grid border-t border-border md:grid-cols-2">
-          {whyChoose.map(({ title, description }, index) => (
+          {WHY_CHOOSE.map(({ title, description }, index) => (
             <ScrollStaggerItem
               key={title}
               y={24}
@@ -91,7 +72,7 @@ export default function WhyChoosePane({
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="text-[0.62rem] font-bold tracking-[0.16em] text-muted-foreground/50 uppercase">
-                    {frameLabel} {String(index + 1).padStart(2, "0")}
+                    Frame {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
 

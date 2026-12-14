@@ -10,52 +10,7 @@ import WorksheetHead from "./WorksheetHead";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export type AuctionFormulaData = {
-  headTitle: string;
-  lead: string;
-  note: string;
-  formula: string;
-  sheetLabel: string;
-  query: typeof SEM_QUERY;
-  slotLabel: string;
-  cells: typeof AUCTION_CELLS;
-  totalLabel: string;
-  totalValue: string;
-  sticker: string;
-};
-
-export const DEFAULT_DATA: AuctionFormulaData = {
-  headTitle: "Every click is priced by a formula",
-  lead: "You don’t win the top slot by paying the most. You win it by paying enough, for an ad that’s relevant enough.",
-  note: "That’s the half we write.",
-  formula: "bid × relevance = ad rank",
-  sheetLabel: "Search auction — estimate",
-  query: SEM_QUERY,
-  slotLabel: "No. 1 slot",
-  cells: AUCTION_CELLS,
-  totalLabel: "Total",
-  totalValue: "The click you pay for",
-  sticker: "#Rank 1",
-};
-
-export default function AuctionFormula({
-  data = DEFAULT_DATA,
-}: {
-  data?: AuctionFormulaData;
-}) {
-  const {
-    headTitle,
-    lead,
-    note,
-    formula,
-    sheetLabel,
-    query,
-    slotLabel,
-    cells,
-    totalLabel,
-    totalValue,
-    sticker,
-  } = data;
+export default function AuctionFormula() {
   const reduced = useReducedMotion();
 
   return (
@@ -63,7 +18,7 @@ export default function AuctionFormula({
       className="relative overflow-hidden border-t bg-[#132B3F] px-1 py-20 md:px-10 md:py-24"
       aria-label="The auction formula"
     >
-      <WorksheetHead data={{ title: headTitle }} tone="navy" />
+      <WorksheetHead title="Every click is priced by a formula" tone="navy" />
 
       <div className="relative mt-16 grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
         <div className="lg:col-span-5">
@@ -76,15 +31,16 @@ export default function AuctionFormula({
             }
             className="max-w-[24ch] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-snug font-bold text-[#FFF4DE]"
           >
-            {lead}
+            You don&rsquo;t win the top slot by paying the most. You win it by
+            paying enough, for an ad that&rsquo;s relevant enough.
           </motion.p>
           <Squiggle aria-hidden="true" className="mt-6 w-36 text-[#FFD84D]" />
           <p className="mt-8 max-w-md leading-relaxed text-[#FFF4DE]/70">
-            {note}
+            That&rsquo;s the half we write.
           </p>
 
           <p className="mt-10 border-t border-[#FFF4DE]/20 pt-5 font-mono text-[0.7rem] tracking-widest text-[#FFF4DE]/60">
-            {formula}
+            bid &times; relevance = ad rank
           </p>
         </div>
 
@@ -99,16 +55,18 @@ export default function AuctionFormula({
             <div className="flex items-baseline justify-between gap-4 border-b-2 border-dashed border-[#132B3F]/20 px-6 py-5 md:px-8">
               <div>
                 <p className="font-mono text-[0.6rem] tracking-[0.2em] text-[#132B3F]/55 uppercase">
-                  {sheetLabel}
+                  Search auction &mdash; estimate
                 </p>
-                <p className="mt-1.5 font-mono text-sm font-bold">{query}</p>
+                <p className="mt-1.5 font-mono text-sm font-bold">
+                  {SEM_QUERY}
+                </p>
               </div>
               <p className="shrink-0 font-mono text-[0.6rem] tracking-[0.16em] text-[#132B3F]/55 uppercase">
-                {slotLabel}
+                No. 1 slot
               </p>
             </div>
 
-            {cells.map(({ term, caption, detail }, index) => (
+            {AUCTION_CELLS.map(({ term, caption, detail }, index) => (
               <motion.div
                 key={term}
                 initial={reduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
@@ -140,10 +98,10 @@ export default function AuctionFormula({
 
             <div className="flex items-baseline justify-between gap-4 px-6 py-5 md:px-8">
               <span className="font-mono text-[0.6rem] tracking-[0.2em] text-[#132B3F]/55 uppercase">
-                {totalLabel}
+                Total
               </span>
               <span className="text-right text-lg font-black tracking-tight text-[#132B3F]">
-                {totalValue}
+                The click you pay for
               </span>
             </div>
 
@@ -176,7 +134,7 @@ export default function AuctionFormula({
             }
             className="absolute top-16 -right-2 z-10 rounded-sm border-[2.5px] border-[#FF8A5C] px-3 py-1 font-mono text-[0.7rem] font-bold tracking-[0.18em] text-[#C2521F] uppercase"
           >
-            {sticker}
+            #Rank 1
           </motion.span>
         </motion.div>
       </div>

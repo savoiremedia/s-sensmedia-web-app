@@ -16,52 +16,7 @@ const AVATARS = [
   "bg-[#FF8A5C]/85 text-white",
 ];
 
-export type DifferentiatorSheetData = {
-  avatarInitial: string;
-  brandName: string;
-  handle: string;
-  threadLabel: string;
-  chipLabel: string;
-  heading: string;
-  pinnedLikes: string;
-  differentiators: typeof DIFFERENTIATORS;
-  meta: typeof DIFF_META;
-  replyLabel: string;
-  shareLabel: string;
-};
-
-export const DEFAULT_DATA: DifferentiatorSheetData = {
-  avatarInitial: "S",
-  brandName: "S-Sense Media",
-  handle: "@ssensemedia",
-  threadLabel: "Pinned · Strategy thread",
-  chipLabel: "Why us",
-  heading: "What sets us apart",
-  pinnedLikes: "4,318",
-  differentiators: DIFFERENTIATORS,
-  meta: DIFF_META,
-  replyLabel: "Reply",
-  shareLabel: "Share",
-};
-
-export default function DifferentiatorSheet({
-  data = DEFAULT_DATA,
-}: {
-  data?: DifferentiatorSheetData;
-}) {
-  const {
-    avatarInitial,
-    brandName,
-    handle,
-    threadLabel,
-    chipLabel,
-    heading,
-    pinnedLikes,
-    differentiators,
-    meta: diffMeta,
-    replyLabel,
-    shareLabel,
-  } = data;
+export default function DifferentiatorSheet() {
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-[#FFFDF8]">
       <DoodleLayer>
@@ -83,28 +38,28 @@ export default function DifferentiatorSheet({
                 aria-hidden="true"
                 className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-black text-white ring-2 ring-primary/50"
               >
-                {avatarInitial}
+                S
               </span>
               <div className="min-w-0">
                 <p className="truncate text-sm font-bold tracking-tight">
-                  {brandName}
+                  S-Sense Media
                   <span className="ml-1.5 font-medium text-muted-foreground">
-                    {handle}
+                    @ssensemedia
                   </span>
                 </p>
                 <p className="text-[0.7rem] text-muted-foreground">
-                  {threadLabel}
+                  Pinned · Strategy thread
                 </p>
               </div>
               <span
                 aria-hidden="true"
                 className="ml-auto inline-flex rotate-2 items-center rounded-full bg-[#FFD84D] px-2.5 py-1 text-[0.6rem] font-extrabold uppercase tracking-wider text-[#132B3F] shadow-sm"
               >
-                {chipLabel}
+                Why us
               </span>
             </div>
             <p className="px-6 pt-4 text-lg font-bold leading-snug tracking-tight sm:text-xl">
-              {heading}
+              What sets us apart
             </p>
             <div className="flex items-center gap-4 border-t border-dashed border-[#132B3F]/10 mt-4 px-6 py-3 text-[0.7rem] font-bold text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
@@ -112,11 +67,11 @@ export default function DifferentiatorSheet({
                   aria-hidden="true"
                   className="size-4 fill-[#FF8A5C] text-[#FF8A5C]"
                 />
-                <CountUp value={pinnedLikes} />
+                <CountUp value="4,318" />
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <FaRegComment aria-hidden="true" className="size-4" />
-                {differentiators.length}
+                {DIFFERENTIATORS.length}
               </span>
               <FaShareSquare aria-hidden="true" className="size-4 ml-auto" />
             </div>
@@ -128,8 +83,8 @@ export default function DifferentiatorSheet({
             aria-hidden="true"
             className="absolute left-8 top-4 bottom-4 w-px border-l-2 border-dashed border-[#132B3F]/15"
           />
-          {differentiators.map(({ label, description }, i) => {
-            const meta = diffMeta[i % diffMeta.length];
+          {DIFFERENTIATORS.map(({ label, description }, i) => {
+            const meta = DIFF_META[i % DIFF_META.length];
             return (
               <ScrollStaggerItem key={label} y={18}>
                 <div className="group relative flex gap-3.5 rounded-2xl px-2 py-3.5 transition-colors duration-300 hover:bg-white motion-reduce:transition-none sm:px-3">
@@ -142,7 +97,9 @@ export default function DifferentiatorSheet({
 
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
-                      <span className="font-bold tracking-tight">{handle}</span>
+                      <span className="font-bold tracking-tight">
+                        @ssensemedia
+                      </span>
                       <span className="text-[0.7rem] text-muted-foreground">
                         {meta.time}
                       </span>
@@ -164,14 +121,14 @@ export default function DifferentiatorSheet({
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <FaRegComment aria-hidden="true" className="size-3.5" />
-                        {replyLabel}
+                        Reply
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <FaShareSquare
                           aria-hidden="true"
                           className="size-3.5"
                         />
-                        {shareLabel}
+                        Share
                       </span>
                     </div>
                   </div>

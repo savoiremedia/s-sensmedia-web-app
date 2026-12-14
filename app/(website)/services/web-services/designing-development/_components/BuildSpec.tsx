@@ -32,50 +32,7 @@ const CROP_PATH = "M0 12V0h12M28 0h12v12M40 28v12H28M12 40H0V28";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export type BuildSpecData = {
-  heading: string;
-  description: string;
-  image: typeof BUILD_IMAGE;
-  sticker: string;
-  sealWords: string;
-  captionLeft: string;
-  captionRight: string;
-  specs: typeof BUILD_SPEC;
-  toolkitLabel: string;
-  toolkit: typeof TOOLKIT;
-};
-
-export const DEFAULT_DATA: BuildSpecData = {
-  heading: "What “built properly” actually means",
-  description:
-    "The checks we run before a site goes live - and the toolkit we reach for to pass them.",
-  image: BUILD_IMAGE,
-  sticker: "Checked, then launched",
-  sealWords: "Six checks · Every build · ",
-  captionLeft: "Every page, every breakpoint",
-  captionRight: "Designed · Built · Handed over",
-  specs: BUILD_SPEC,
-  toolkitLabel: "Toolkit",
-  toolkit: TOOLKIT,
-};
-
-export default function BuildSpec({
-  data = DEFAULT_DATA,
-}: {
-  data?: BuildSpecData;
-}) {
-  const {
-    heading,
-    description,
-    image,
-    sticker,
-    sealWords,
-    captionLeft,
-    captionRight,
-    specs,
-    toolkitLabel,
-    toolkit,
-  } = data;
+export default function BuildSpec() {
   const posterRef = useRef<HTMLDivElement>(null);
   const ledgerRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -123,7 +80,7 @@ export default function BuildSpec({
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance text-[#132B3F]">
-              {heading}
+              What &ldquo;built properly&rdquo; actually means
             </h2>
             <motion.div
               aria-hidden="true"
@@ -141,7 +98,8 @@ export default function BuildSpec({
             </motion.div>
           </div>
           <p className="max-w-[42ch] leading-relaxed text-[#132B3F]/75 md:col-span-5">
-            {description}
+            The checks we run before a site goes live - and the toolkit we reach
+            for to pass them.
           </p>
         </div>
       </ScrollReveal>
@@ -156,8 +114,8 @@ export default function BuildSpec({
               />
               <div className="relative overflow-hidden rounded-3xl border-2 border-[#132B3F] bg-[#132B3F]">
                 <ParallaxImage
-                  src={image.src}
-                  alt={image.alt}
+                  src={BUILD_IMAGE.src}
+                  alt={BUILD_IMAGE.alt}
                   className="aspect-4/3 sm:aspect-16/10"
                   sizes="(max-width: 1024px) 92vw, 56vw"
                   amount={8}
@@ -171,12 +129,12 @@ export default function BuildSpec({
                     aria-hidden="true"
                     className="size-3 text-[#FF8A5C]"
                   />
-                  {sticker}
+                  Checked, then launched
                 </div>
 
                 <CircleTextBadge
                   id="build-spec-seal"
-                  words={sealWords}
+                  words="Six checks · Every build · "
                   textClass="fill-[#132B3F]"
                   size="size-20 md:size-24"
                   className="right-4 bottom-4 rounded-full border-2 border-[#132B3F] bg-[#FFF4DE] drop-shadow-lg"
@@ -216,10 +174,10 @@ export default function BuildSpec({
 
               <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-[#132B3F]/20 pt-4">
                 <span className="font-mono text-[0.68rem] font-extrabold tracking-[0.18em] text-[#132B3F] uppercase">
-                  {captionLeft}
+                  Every page, every breakpoint
                 </span>
                 <span className="font-mono text-[0.68rem] font-semibold tracking-[0.14em] text-[#132B3F]/55 uppercase">
-                  {captionRight}
+                  Designed &middot; Built &middot; Handed over
                 </span>
               </div>
             </motion.div>
@@ -238,7 +196,7 @@ export default function BuildSpec({
           />
 
           <ScrollStagger gap={0.07}>
-            {specs.map(({ code, label, description }) => (
+            {BUILD_SPEC.map(({ code, label, description }) => (
               <ScrollStaggerItem
                 key={code}
                 y={18}
@@ -278,10 +236,10 @@ export default function BuildSpec({
             aria-hidden="true"
             className="doodle-drift size-3.5 text-[#FF8A5C]"
           />
-          {toolkitLabel}
+          Toolkit
         </span>
         <ul className="flex flex-wrap gap-2.5">
-          {toolkit.map((tool, index) => (
+          {TOOLKIT.map((tool, index) => (
             <li
               key={tool}
               className={cn(

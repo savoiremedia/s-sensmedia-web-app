@@ -14,53 +14,7 @@ import LedgerHead from "./LedgerHead";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export type SearchResultsData = {
-  headTitle: string;
-  headSupport: string;
-  query: typeof SEO_QUERY;
-  rows: typeof SERP_ROWS;
-  resultImage: typeof SEO_RESULT_IMAGE;
-  organicTag: string;
-  urlPrefix: string;
-  resultCount: string;
-  earnedBadge: string;
-  queryLabel: string;
-  pageLabel: string;
-};
-
-export const DEFAULT_DATA: SearchResultsData = {
-  headTitle: "The result nobody has to know is bought",
-  headSupport:
-    "People scroll past the sponsored slots. They trust the first result that actually answers the question. Earning that position is slower than renting it - and a great deal cheaper over time.",
-  query: SEO_QUERY,
-  rows: SERP_ROWS,
-  resultImage: SEO_RESULT_IMAGE,
-  organicTag: "organic",
-  urlPrefix: "google.com/search?q=",
-  resultCount: "About 8,420,000 results · page one shown",
-  earnedBadge: "position 01 · earned, not rented",
-  queryLabel: "query —",
-  pageLabel: "page one · nothing on it is sponsored",
-};
-
-export default function SearchResults({
-  data = DEFAULT_DATA,
-}: {
-  data?: SearchResultsData;
-}) {
-  const {
-    headTitle,
-    headSupport,
-    query,
-    rows,
-    resultImage,
-    organicTag,
-    urlPrefix,
-    resultCount,
-    earnedBadge,
-    queryLabel,
-    pageLabel,
-  } = data;
+export default function SearchResults() {
   const reduced = useReducedMotion();
 
   return (
@@ -72,7 +26,10 @@ export default function SearchResults({
         <Halftone className="absolute top-16 right-0 hidden size-16 text-[#16261B]/10 lg:block" />
       </DoodleLayer>
 
-      <LedgerHead data={{ title: headTitle, support: headSupport }} />
+      <LedgerHead
+        title="The result nobody has to know is bought"
+        support="People scroll past the sponsored slots. They trust the first result that actually answers the question. Earning that position is slower than renting it - and a great deal cheaper over time."
+      />
 
       <div className="relative mx-auto mt-14  md:mt-16">
         <motion.div
@@ -89,11 +46,10 @@ export default function SearchResults({
                 className="size-1.5 shrink-0 rounded-full bg-[#2F7D46]"
               />
               <span className="truncate font-mono text-[11px] text-[#75857A]">
-                {urlPrefix}
-                {query.replaceAll(" ", "+")}
+                google.com/search?q={SEO_QUERY.replaceAll(" ", "+")}
               </span>
               <span className="ml-auto hidden shrink-0 font-mono text-[10px] tracking-[0.14em] text-[#75857A] uppercase sm:block">
-                {organicTag}
+                organic
               </span>
             </div>
 
@@ -104,16 +60,16 @@ export default function SearchResults({
                   className="size-4 shrink-0 text-[#16261B]/60"
                 />
                 <span className="truncate text-sm font-medium text-[#16261B] md:text-base">
-                  {query}
+                  {SEO_QUERY}
                 </span>
               </div>
 
               <p className="mt-4 font-mono text-[11px] text-[#75857A]">
-                {resultCount}
+                About 8,420,000 results &middot; page one shown
               </p>
 
               <ul className="mt-5">
-                {rows.map(
+                {SERP_ROWS.map(
                   (
                     { position, displayUrl, headline, description, isClient },
                     index,
@@ -190,7 +146,7 @@ export default function SearchResults({
                             }
                             className="mt-3 inline-block -rotate-2 border border-[#2F7D46] px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.14em] text-[#2F7D46] uppercase"
                           >
-                            {earnedBadge}
+                            position 01 &middot; earned, not rented
                           </motion.span>
                         ) : null}
                       </div>
@@ -212,8 +168,8 @@ export default function SearchResults({
                           className="relative hidden aspect-4/3 w-28 shrink-0 overflow-hidden rounded-[2px] border border-[#16261B]/15 bg-[#EEF2E6] sm:block md:w-36"
                         >
                           <Image
-                            src={resultImage.src}
-                            alt={resultImage.alt}
+                            src={SEO_RESULT_IMAGE.src}
+                            alt={SEO_RESULT_IMAGE.alt}
                             fill
                             sizes="144px"
                             className="object-cover"
@@ -230,10 +186,10 @@ export default function SearchResults({
 
         <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-[#CFD8C6] pt-4">
           <span className="font-mono text-[11px] text-[#75857A]">
-            {queryLabel} {query}
+            query &mdash; {SEO_QUERY}
           </span>
           <span className="font-mono text-[11px] text-[#75857A]">
-            {pageLabel}
+            page one &middot; nothing on it is sponsored
           </span>
         </div>
       </div>

@@ -7,41 +7,7 @@ import LedgerHead from "./LedgerHead";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export type PaidVsOrganicData = {
-  headTitle: string;
-  headSupport: string;
-  paidLabel: string;
-  paidTitle: string;
-  organicLabel: string;
-  organicTitle: string;
-  rows: typeof PAID_VS_ORGANIC;
-};
-
-export const DEFAULT_DATA: PaidVsOrganicData = {
-  headTitle: "Where paid search ends, this keeps working",
-  headSupport:
-    "We run both, and we’ll tell you which one your business needs more of right now. Usually it’s both - paid for the near term, organic for everything after.",
-  paidLabel: "paid search",
-  paidTitle: "Bought visibility",
-  organicLabel: "organic search",
-  organicTitle: "Pages you own outright",
-  rows: PAID_VS_ORGANIC,
-};
-
-export default function PaidVsOrganic({
-  data = DEFAULT_DATA,
-}: {
-  data?: PaidVsOrganicData;
-}) {
-  const {
-    headTitle,
-    headSupport,
-    paidLabel,
-    paidTitle,
-    organicLabel,
-    organicTitle,
-    rows,
-  } = data;
+export default function PaidVsOrganic() {
   const reduced = useReducedMotion();
 
   return (
@@ -49,16 +15,19 @@ export default function PaidVsOrganic({
       className="relative overflow-hidden border-t md:bg-[#EEF2E6] py-20 md:px-10 md:py-24"
       aria-label="Paid versus organic"
     >
-      <LedgerHead data={{ title: headTitle, support: headSupport }} />
+      <LedgerHead
+        title="Where paid search ends, this keeps working"
+        support="We run both, and we&rsquo;ll tell you which one your business needs more of right now. Usually it&rsquo;s both - paid for the near term, organic for everything after."
+      />
 
       <div className="mt-14 lg:mx-8 lg:rounded-lg lg:overflow-hidden lg:border lg:border-[#CFD8C6] lg:shadow-sm">
         <div className="grid md:grid-cols-[1fr_1fr] gap-0">
           <div className="px-5 py-4 bg-[#F5F8F0] border-b-2 border-[#16261B]/10 md:border-b-0 md:border-r-2 md:border-[#CFD8C6]">
             <span className="block font-mono text-[0.65rem] tracking-[0.22em] text-[#75857A] uppercase">
-              {paidLabel}
+              paid search
             </span>
             <span className="mt-1.5 block text-[0.95rem] font-bold text-[#47594B] leading-snug">
-              {paidTitle}
+              Bought visibility
               <span
                 aria-hidden="true"
                 className="ml-2 inline-block w-1.5 h-1.5 rounded-full bg-[#FF8A5C] align-middle"
@@ -67,10 +36,10 @@ export default function PaidVsOrganic({
           </div>
           <div className="px-5 py-4 bg-[#EEF2E6] border-l-2 border-[#2F7D46] md:border-l-4">
             <span className="block font-mono text-[0.65rem] tracking-[0.22em] text-[#2F7D46] uppercase">
-              {organicLabel}
+              organic search
             </span>
             <span className="mt-1.5 block text-[0.95rem] font-black text-[#16261B] leading-snug">
-              {organicTitle}
+              Pages you own outright
             </span>
           </div>
         </div>
@@ -78,8 +47,8 @@ export default function PaidVsOrganic({
 
       <div className="mt-8 lg:mx-8 lg:rounded-lg lg:overflow-hidden lg:border lg:border-[#CFD8C6] lg:shadow-sm">
         <div className="divide-y divide-[#CFD8C6]/60">
-          {rows.map(({ dimension, paid, organic }, index) => {
-            const isLast = index === rows.length - 1;
+          {PAID_VS_ORGANIC.map(({ dimension, paid, organic }, index) => {
+            const isLast = index === PAID_VS_ORGANIC.length - 1;
             return (
               <motion.div
                 key={dimension}

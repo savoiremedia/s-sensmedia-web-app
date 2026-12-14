@@ -10,26 +10,7 @@ import {
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import { CREATOR_IMAGE, MATCH } from "@/lib/constant/influencer-marketing";
 
-export type MatchBandData = {
-  eyebrow: string;
-  heading: string;
-  match: typeof MATCH;
-  creatorImage: typeof CREATOR_IMAGE;
-};
-
-export const DEFAULT_DATA: MatchBandData = {
-  eyebrow: "Match",
-  heading: "Strategically matched.",
-  match: MATCH,
-  creatorImage: CREATOR_IMAGE,
-};
-
-export default function MatchBand({
-  data = DEFAULT_DATA,
-}: {
-  data?: MatchBandData;
-}) {
-  const { eyebrow, heading, match, creatorImage } = data;
+export default function MatchBand() {
   return (
     <section className="relative overflow-hidden mt-10 rounded-4xl border-t py-16 md:px-10 md:py-20 bg-[#132B3F]">
       <DoodleLayer>
@@ -54,20 +35,20 @@ export default function MatchBand({
               <div>
                 <span className="inline-flex -rotate-1 items-center gap-2 rounded-full bg-[#FF8A5C] px-3 py-1.5 text-[0.65rem] font-extrabold tracking-[0.18em] text-white uppercase shadow-md">
                   <Star aria-hidden="true" className="size-3" />
-                  {eyebrow}
+                  Match
                 </span>
                 <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight text-[#FFF4DE]">
-                  {heading}
+                  Strategically matched.
                 </h2>
               </div>
               <p className="max-w-[46ch] leading-relaxed text-[#FFF4DE]/70 md:justify-self-end">
-                {match.caption}
+                {MATCH.caption}
               </p>
             </div>
 
             <div className="mt-14 flex flex-col items-center gap-5 md:flex-row md:justify-center md:gap-0">
               <span className="rounded-full border-2 border-dashed border-[#FFF4DE]/30 px-5 py-2.5 text-base font-extrabold text-[#FFF4DE] md:text-lg shadow-inner">
-                {match.left}
+                {MATCH.left}
               </span>
               <div
                 aria-hidden="true"
@@ -76,15 +57,15 @@ export default function MatchBand({
               <div className="group relative flex flex-col items-center gap-3">
                 <div className="relative size-24 overflow-hidden rounded-full ring-[3px] ring-[#FF8A5C] ring-offset-2 ring-offset-[#132B3F] shadow-2xl sm:size-32 md:size-44 bg-[#132B3F]">
                   <Image
-                    src={creatorImage.src}
-                    alt={creatorImage.alt}
+                    src={CREATOR_IMAGE.src}
+                    alt={CREATOR_IMAGE.alt}
                     fill
                     sizes="(max-width: 640px) 96px, (max-width: 768px) 128px, 176px"
                     className="object-cover"
                   />
                 </div>
                 <span className="text-sm font-extrabold tracking-tight text-[#FF8A5C] md:text-base">
-                  {match.overlap}
+                  {MATCH.overlap}
                 </span>
               </div>
               <div
@@ -92,7 +73,7 @@ export default function MatchBand({
                 className="h-10 w-px bg-[#FFF4DE]/25 md:h-px md:w-12 lg:w-32"
               />
               <span className="rounded-full border-2 border-dashed border-[#FFF4DE]/30 px-5 py-2.5 text-base font-extrabold text-[#FFF4DE] md:text-lg shadow-inner">
-                {match.right}
+                {MATCH.right}
               </span>
             </div>
           </div>

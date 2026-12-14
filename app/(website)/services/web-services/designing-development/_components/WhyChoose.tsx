@@ -10,27 +10,7 @@ import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { WHY_CHOOSE } from "@/lib/constant/designing-development";
 
-export type WhyChooseData = {
-  headingTop: string;
-  headingBottom: string;
-  description: string;
-  items: typeof WHY_CHOOSE;
-};
-
-export const DEFAULT_DATA: WhyChooseData = {
-  headingTop: "Three things",
-  headingBottom: "we hold to",
-  description:
-    "The story, the engineering and the person who answers afterwards - the best company in Ambernath for website designing & development.",
-  items: WHY_CHOOSE,
-};
-
-export default function WhyChoose({
-  data = DEFAULT_DATA,
-}: {
-  data?: WhyChooseData;
-}) {
-  const { headingTop, headingBottom, description, items } = data;
+export default function WhyChoose() {
   return (
     <section
       className="relative overflow-hidden border-t py-16 md:py-20"
@@ -52,14 +32,15 @@ export default function WhyChoose({
         <div className="relative grid items-end gap-5 md:grid-cols-2 md:gap-12">
           <div>
             <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-black tracking-tight text-balance">
-              {headingTop}
+              Three things
               <br />
-              {headingBottom}
+              we hold to
             </h2>
             <Squiggle aria-hidden="true" className="mt-4 w-32 text-[#FFD84D]" />
           </div>
           <p className="max-w-lg leading-relaxed text-background/70">
-            {description}
+            The story, the engineering and the person who answers afterwards -
+            the best company in Ambernath for website designing & development.
           </p>
         </div>
 
@@ -67,7 +48,7 @@ export default function WhyChoose({
           gap={0.1}
           className="relative mt-12 border-t border-background/15"
         >
-          {items.map(({ title, description }, index) => (
+          {WHY_CHOOSE.map(({ title, description }, index) => (
             <ScrollStaggerItem
               key={title}
               y={26}

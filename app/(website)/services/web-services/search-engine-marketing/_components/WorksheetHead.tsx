@@ -21,25 +21,17 @@ const TONES: Record<Tone, { dash: string; title: string; support: string }> = {
   },
 };
 
-export type WorksheetHeadData = {
-  title: ReactNode;
-  support?: ReactNode;
-};
-
-export const DEFAULT_DATA: WorksheetHeadData = {
-  title: "",
-};
-
 export default function WorksheetHead({
-  data = DEFAULT_DATA,
+  title,
+  support,
   tone = "paper",
   className,
 }: {
-  data?: WorksheetHeadData;
+  title: ReactNode;
+  support?: ReactNode;
   tone?: Tone;
   className?: string;
 }) {
-  const { title, support } = data;
   const t = TONES[tone];
 
   return (

@@ -7,35 +7,11 @@ import { cn } from "@/lib/utils";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 // viewBox is 700 x 520
+const XS = RANK_CLIMB.map((_, i) => (i / (RANK_CLIMB.length - 1)) * 700);
 const YS = [447, 291, 156, 72] as const;
 
-export type RankClimbData = {
-  chip: string;
-  heading: string;
-  description: string;
-  climb: typeof RANK_CLIMB;
-  footnote: string;
-};
-
-export const DEFAULT_DATA: RankClimbData = {
-  chip: "growth curve",
-  heading: "What the first eight months tend to look like",
-  description:
-    "SEO is a curve, not a switch. Nothing much happens in month one - then the work starts compounding, and it keeps going after you stop paying anyone. The best company in Ambernath for SEO.",
-  climb: RANK_CLIMB,
-  footnote:
-    "This is the part ads can’t do. Position one compounds - you stop paying for the click once you own the page.",
-};
-
-export default function RankClimb({
-  data = DEFAULT_DATA,
-}: {
-  data?: RankClimbData;
-}) {
-  const { chip, heading, description, climb, footnote } = data;
+export default function RankClimb() {
   const reduced = useReducedMotion();
-
-  const XS = climb.map((_, i) => (i / (climb.length - 1)) * 700);
 
   // cubic curve through all four points
   const [x0, x1, x2, x3] = XS;
@@ -59,14 +35,16 @@ export default function RankClimb({
             aria-hidden="true"
             className="absolute -top-8 left-0 rotate-[-3deg] rounded-[2px] border border-[#A9D96B]/30 bg-[#A9D96B]/10 px-3 py-1 font-mono text-[0.65rem] font-semibold uppercase tracking-tight text-[#A9D96B] shadow-lg"
           >
-            {chip}
+            growth curve
           </span>
 
           <h2 className="max-w-[26ch] text-balance text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.04] font-black tracking-[-0.02em] text-[#F1F4E9]">
-            {heading}
+            What the first eight months tend to look like
           </h2>
           <p className="mt-5 max-w-[48ch] leading-relaxed text-[#F1F4E9]/70">
-            {description}
+            SEO is a curve, not a switch. Nothing much happens in month one -
+            then the work starts compounding, and it keeps going after you stop
+            paying anyone. The best company in Ambernath for SEO.
           </p>
 
           <motion.div
@@ -138,7 +116,7 @@ export default function RankClimb({
               </svg>
 
               <div className="mt-10 flex flex-col gap-8 md:flex-row md:justify-between md:gap-10 md:px-2">
-                {climb.map(({ month, position }, i) => {
+                {RANK_CLIMB.map(({ month, position }, i) => {
                   const isTop = position === "1";
                   return (
                     <motion.div
@@ -200,7 +178,8 @@ export default function RankClimb({
             }
             className="block mt-8  mx-auto  font-mono text-[0.85rem] leading-relaxed text-[#F1F4E9]/75 md:text-[1rem] md:mt-10"
           >
-            {footnote}
+            This is the part ads can&rsquo;t do. Position one compounds - you
+            stop paying for the click once you own the page.
           </motion.span>
         </motion.div>
       </div>

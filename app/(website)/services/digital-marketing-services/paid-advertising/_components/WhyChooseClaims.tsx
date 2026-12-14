@@ -33,29 +33,7 @@ const SPARKS = [
   "M0,30 L18,25 L36,26 L54,20 L72,14 L90,16 L90,16 L108,11 L126,6 L144,8 L162,2",
 ];
 
-export type WhyChooseClaimsData = {
-  eyebrow: string;
-  kicker: string;
-  heading: string;
-  description: string;
-  claims: typeof CLAIMS;
-};
-
-export const DEFAULT_DATA: WhyChooseClaimsData = {
-  eyebrow: "Why us",
-  kicker: "performance snapshot",
-  heading: "Why choose S-Sense Media",
-  description:
-    "The best company in Ambernath for paid advertising — performance snapshots, not promises.",
-  claims: CLAIMS,
-};
-
-export default function WhyChooseClaims({
-  data = DEFAULT_DATA,
-}: {
-  data?: WhyChooseClaimsData;
-}) {
-  const { eyebrow, kicker, heading, description, claims } = data;
+export default function WhyChooseClaims() {
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-white">
       <DoodleLayer>
@@ -72,22 +50,23 @@ export default function WhyChooseClaims({
         <ScrollStaggerItem y={20}>
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex -rotate-1 items-center gap-2 rounded-full bg-[#FF8A5C] px-3 py-1.5 text-[0.65rem] font-extrabold tracking-[0.18em] text-white uppercase shadow-md">
-              <Star aria-hidden="true" className="size-3" /> {eyebrow}
+              <Star aria-hidden="true" className="size-3" /> Why us
             </span>
             <span className="text-sm font-semibold text-muted-foreground">
-              {kicker}
+              performance snapshot
             </span>
           </div>
           <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
-            {heading}
+            Why choose S-Sense Media
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-            {description}
+            The best company in Ambernath for paid advertising — performance
+            snapshots, not promises.
           </p>
         </ScrollStaggerItem>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {claims.map(({ title, description, status, kpi, delta }, i) => {
+          {CLAIMS.map(({ title, description, status, kpi, delta }, i) => {
             const accent = ACCENTS[i % ACCENTS.length];
             return (
               <ScrollStaggerItem key={title} y={22}>

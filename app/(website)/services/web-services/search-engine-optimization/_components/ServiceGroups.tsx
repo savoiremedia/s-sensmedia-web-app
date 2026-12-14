@@ -12,25 +12,7 @@ const CHAPTERS = [
   { ink: "#164E2A", mark: "#EEF2E6" },
 ] as const;
 
-export type ServiceGroupsData = {
-  headTitle: string;
-  headSupport: string;
-  groups: typeof SERVICE_GROUPS;
-};
-
-export const DEFAULT_DATA: ServiceGroupsData = {
-  headTitle: "The full suite, in three parts",
-  headSupport:
-    "SEO is not a single task - it is work done in an order that compounds. The site gets crawlable first, then the rest of the web points at it, then the pages themselves earn the click.",
-  groups: SERVICE_GROUPS,
-};
-
-export default function ServiceGroups({
-  data = DEFAULT_DATA,
-}: {
-  data?: ServiceGroupsData;
-}) {
-  const { headTitle, headSupport, groups } = data;
+export default function ServiceGroups() {
   const reduced = useReducedMotion();
 
   return (
@@ -38,10 +20,13 @@ export default function ServiceGroups({
       className="relative overflow-hidden border-t md:bg-[#F8FAF6] py-24 md:px-12 "
       aria-label="The full suite"
     >
-      <LedgerHead data={{ title: headTitle, support: headSupport }} />
+      <LedgerHead
+        title="The full suite, in three parts"
+        support="SEO is not a single task - it is work done in an order that compounds. The site gets crawlable first, then the rest of the web points at it, then the pages themselves earn the click."
+      />
 
       <div className="mt-16 grid gap-8 md:grid-cols-3 md:gap-10 lg:gap-14">
-        {groups.map(({ title, blurb, items }, index) => {
+        {SERVICE_GROUPS.map(({ title, blurb, items }, index) => {
           const { ink, mark } = CHAPTERS[index % CHAPTERS.length];
           return (
             <motion.div

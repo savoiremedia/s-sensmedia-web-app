@@ -1,25 +1,17 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export type LedgerHeadData = {
-  title: ReactNode;
-  support?: ReactNode;
-};
-
-export const DEFAULT_DATA: LedgerHeadData = {
-  title: "",
-};
-
 export default function LedgerHead({
-  data = DEFAULT_DATA,
+  title,
+  support,
   tone = "paper",
   className,
 }: {
-  data?: LedgerHeadData;
+  title: ReactNode;
+  support?: ReactNode;
   tone?: "paper" | "dark";
   className?: string;
 }) {
-  const { title, support } = data;
   const dark = tone === "dark";
 
   return (

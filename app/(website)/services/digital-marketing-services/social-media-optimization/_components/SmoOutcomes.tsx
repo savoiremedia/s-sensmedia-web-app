@@ -64,29 +64,7 @@ const METRIC_LABEL = [
   "return on spend",
 ];
 
-export type SmoOutcomesData = {
-  eyebrow: string;
-  heading: string;
-  outcomes: typeof OUTCOMES;
-  metricLabels: typeof METRIC_LABEL;
-  footnote: string;
-};
-
-export const DEFAULT_DATA: SmoOutcomesData = {
-  eyebrow: "what you get with SMO",
-  heading: "What you get with SMO",
-  outcomes: OUTCOMES,
-  metricLabels: METRIC_LABEL,
-  footnote:
-    "Decorative metrics - your numbers get their own sticker after the first report.",
-};
-
-export default function SmoOutcomes({
-  data = DEFAULT_DATA,
-}: {
-  data?: SmoOutcomesData;
-}) {
-  const { eyebrow, heading, outcomes, metricLabels, footnote } = data;
+export default function SmoOutcomes() {
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-[#FFFDF8]">
       <DoodleLayer>
@@ -104,11 +82,11 @@ export default function SmoOutcomes({
         <ScrollStaggerItem y={20}>
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-sm font-semibold text-muted-foreground">
-              {eyebrow}
+              what you get with SMO
             </span>
           </div>
           <h2 className="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight">
-            {heading}
+            What you get with SMO
           </h2>
         </ScrollStaggerItem>
 
@@ -120,7 +98,7 @@ export default function SmoOutcomes({
             />
 
             <div className="relative grid gap-7 p-7 sm:grid-cols-2 md:gap-9 md:p-10">
-              {outcomes.map(({ title, description, metric, icon }, index) => {
+              {OUTCOMES.map(({ title, description, metric, icon }, index) => {
                 const shape = SHAPES[index % SHAPES.length];
                 const Icon = ICONS[icon] ?? FaStar;
                 return (
@@ -165,7 +143,7 @@ export default function SmoOutcomes({
                       aria-hidden="true"
                       className="relative mt-0.5 text-[0.6rem] font-extrabold tracking-[0.18em] uppercase opacity-70"
                     >
-                      {metricLabels[index % metricLabels.length]}
+                      {METRIC_LABEL[index % METRIC_LABEL.length]}
                     </span>
 
                     <h3 className="relative mt-3.5 text-base leading-snug font-bold tracking-tight">
@@ -189,7 +167,8 @@ export default function SmoOutcomes({
 
         <ScrollStaggerItem y={18}>
           <p className="mt-5 text-center text-xs text-muted-foreground">
-            {footnote}
+            Decorative metrics - your numbers get their own sticker after the
+            first report.
           </p>
         </ScrollStaggerItem>
       </ScrollStagger>

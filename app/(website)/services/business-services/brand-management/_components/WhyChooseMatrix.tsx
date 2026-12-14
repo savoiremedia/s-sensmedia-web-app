@@ -18,29 +18,7 @@ const TILES_DOODLES = [
   { Icon: Orbit, className: "text-[#FFF4DE]/60" },
 ] as const;
 
-export type WhyChooseMatrixData = {
-  heading: string;
-  description: string;
-  whyChoose: typeof WHY_CHOOSE;
-  ctaLabel: string;
-  ctaDescription: string;
-};
-
-export const DEFAULT_DATA: WhyChooseMatrixData = {
-  heading: "Why choose S-Sense Media",
-  description:
-    "The difference shows up in how we work - not just what we deliver.",
-  whyChoose: WHY_CHOOSE,
-  ctaLabel: "Start a project",
-  ctaDescription: "Tell us what you’re building - we’ll reply with a plan.",
-};
-
-export default function WhyChooseMatrix({
-  data = DEFAULT_DATA,
-}: {
-  data?: WhyChooseMatrixData;
-}) {
-  const { heading, description, whyChoose, ctaLabel, ctaDescription } = data;
+export default function WhyChooseMatrix() {
   return (
     <section
       className="relative border-t py-16 md:px-10 md:py-20"
@@ -56,15 +34,15 @@ export default function WhyChooseMatrix({
       <ScrollStagger className="relative">
         <ScrollStaggerItem y={20}>
           <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight text-balance">
-            {heading}
+            Why choose S-Sense Media
           </h2>
           <p className="mt-4 max-w-[58ch] leading-relaxed text-muted-foreground">
-            {description}
+            The difference shows up in how we work - not just what we deliver.
           </p>
         </ScrollStaggerItem>
 
         <div className="mt-10 grid gap-px overflow-hidden rounded-4xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {whyChoose.map(({ title, description }, index) => {
+          {WHY_CHOOSE.map(({ title, description }, index) => {
             const tile = TILES[index % TILES.length];
             const { Icon, className: doodleClassName } =
               TILES_DOODLES[index % TILES_DOODLES.length];
@@ -105,9 +83,12 @@ export default function WhyChooseMatrix({
                 href="/contact-us"
                 className="group flex h-full flex-col justify-between text-primary-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                <span className="font-semibold tracking-tight">{ctaLabel}</span>
+                <span className="font-semibold tracking-tight">
+                  Start a project
+                </span>
                 <span className="mt-2 text-sm text-primary-foreground/80">
-                  {ctaDescription}
+                  Tell us what you&rsquo;re building - we&rsquo;ll reply with a
+                  plan.
                 </span>
               </Link>
             </div>
