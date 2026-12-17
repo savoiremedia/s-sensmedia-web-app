@@ -4,7 +4,6 @@ import { getService } from "@/lib/constant/services";
 import {
   buildLocationMetadata,
   getLocationPageData,
-  getLocationSlugsForService,
 } from "@/lib/locations/public";
 import ServicePage from "../_components/ServicePage";
 
@@ -22,16 +21,6 @@ async function resolve(locationSlug: string) {
   } catch {
     // Unreachable database → 404 instead of a 500.
     return undefined;
-  }
-}
-
-export async function generateStaticParams() {
-  if (!SERVICE) return [];
-  try {
-    const slugs = await getLocationSlugsForService(SERVICE.slug);
-    return slugs.map((location) => ({ location }));
-  } catch {
-    return [];
   }
 }
 
