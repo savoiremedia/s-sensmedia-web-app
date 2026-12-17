@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import fs from "fs/promises";
 import path from "path";
 import { getPublicBlogData } from "@/lib/blogs/public";
+import { getAllLocationPairs } from "@/lib/locations/public";
 
 const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.s-sensemedia.com";
@@ -74,5 +75,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: post.date,
   }));
 
-  return [...staticEntries, ...blogEntries];
+  // Location pages (service × city) come from Postgres too. An unreachable
+  // database must not take the whole sitemap down, so failures degrade to the
+  // static + blog entries only.
+  let locationEntries: MetadataRoute.Sitemap = [];
+  try {
+    const pairs = await getAllLocationPairs();
+    locationEntries = await Promise.all(
+      pairs.map(async ({ service, locationSlug }) => {
+        let lastModified: Date | undefined;
+        const rel = staticPages[service.path];
+        if (rel) {
+          try {
+            const stat = await fs.stat(path.join(websiteDir, rel));
+            lastModified = stat.mtime;
+          } catch {
+            // file missing: omit lastmod
+          }
+        }
+        return {
+          url: `${baseUrl}${service.path}/${locationSlug}`.replace(
+            /&/g,
+            "&amp;",
+          ),
+          ...(lastModified ? { lastModified } : {}),
+        };
+      }),
+    );
+  } catch {
+    // no location URLs this render
+  }
+
+  return [...staticEntries, ...blogEntries, ...locationEntries];
 }

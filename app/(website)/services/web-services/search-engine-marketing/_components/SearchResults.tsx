@@ -34,7 +34,11 @@ function Tape({ className }: { className?: string }) {
   );
 }
 
-export default function SearchResults() {
+export default function SearchResults({
+  location = "Ambernath",
+}: {
+  location?: string;
+}) {
   const reduced = useReducedMotion();
 
   return (
@@ -48,7 +52,7 @@ export default function SearchResults() {
 
       <WorksheetHead
         title="Be the first name they see"
-        support="When someone types a query with buying intent, there are two kinds of result. We work on the one at the very top - and on making the click worth paying for. The best company in Ambernath for search engine marketing."
+        support={`When someone types a query with buying intent, there are two kinds of result. We work on the one at the very top - and on making the click worth paying for. The best company in ${location} for search engine marketing.`}
       />
 
       <div className="relative mx-auto mt-16 ">

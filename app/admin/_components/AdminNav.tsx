@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, FileText, LayoutDashboard } from "lucide-react";
+import { ChevronDown, FileText, LayoutDashboard, MapPin } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -71,6 +71,7 @@ function NavItems({
   const reduce = useReducedMotion();
 
   const onBlog = pathname.startsWith("/admin/blog-management");
+  const onLocations = pathname.startsWith("/admin/locations");
   const activeStatus = (searchParams.get("status") ?? "all") as NavStatus;
   const q = searchParams.get("q") ?? "";
 
@@ -92,16 +93,16 @@ function NavItems({
       <Link
         href="/admin/dashboard"
         onClick={onNavigate}
-        aria-current={!onBlog ? "page" : undefined}
+        aria-current={!onBlog && !onLocations ? "page" : undefined}
         className={cn(
           "relative flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[0.95rem] transition-colors outline-none",
           "focus-visible:ring-2 focus-visible:ring-[#132B3F]/30",
-          onBlog
-            ? "text-[#132B3F]/70 hover:bg-[#132B3F]/5 hover:text-[#132B3F]"
-            : "font-semibold text-[#132B3F]",
+          !onBlog && !onLocations
+            ? "font-semibold text-[#132B3F]"
+            : "text-[#132B3F]/70 hover:bg-[#132B3F]/5 hover:text-[#132B3F]",
         )}
       >
-        {!onBlog && (
+        {!onBlog && !onLocations && (
           <Pill id={pillId} reduce={reduce} transition={transition} />
         )}
         <LayoutDashboard
@@ -110,6 +111,29 @@ function NavItems({
           className="relative size-[18px] shrink-0"
         />
         <span className="relative">Dashboard</span>
+      </Link>
+
+      <Link
+        href="/admin/locations"
+        onClick={onNavigate}
+        aria-current={onLocations ? "page" : undefined}
+        className={cn(
+          "relative flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[0.95rem] transition-colors outline-none",
+          "focus-visible:ring-2 focus-visible:ring-[#132B3F]/30",
+          onLocations
+            ? "font-semibold text-[#132B3F]"
+            : "text-[#132B3F]/70 hover:bg-[#132B3F]/5 hover:text-[#132B3F]",
+        )}
+      >
+        {onLocations && (
+          <Pill id={pillId} reduce={reduce} transition={transition} />
+        )}
+        <MapPin
+          aria-hidden="true"
+          strokeWidth={1.75}
+          className="relative size-[18px] shrink-0"
+        />
+        <span className="relative">Locations</span>
       </Link>
 
       <div>

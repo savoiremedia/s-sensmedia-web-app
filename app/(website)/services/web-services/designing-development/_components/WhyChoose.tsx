@@ -10,7 +10,11 @@ import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import ScrollShape from "@/components/ScrollShape";
 import { WHY_CHOOSE } from "@/lib/constant/designing-development";
 
-export default function WhyChoose() {
+export default function WhyChoose({
+  location = "Ambernath",
+}: {
+  location?: string;
+}) {
   return (
     <section
       className="relative overflow-hidden border-t py-16 md:py-20"
@@ -40,7 +44,7 @@ export default function WhyChoose() {
           </div>
           <p className="max-w-lg leading-relaxed text-background/70">
             The story, the engineering and the person who answers afterwards -
-            the best company in Ambernath for website designing & development.
+            the best company in {location} for website designing & development.
           </p>
         </div>
 

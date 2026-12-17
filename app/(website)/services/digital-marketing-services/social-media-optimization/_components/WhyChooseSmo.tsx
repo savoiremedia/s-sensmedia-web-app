@@ -99,7 +99,11 @@ function LiftBar({ delay, index }: { delay: number; index: number }) {
   );
 }
 
-export default function WhyChooseSmo() {
+export default function WhyChooseSmo({
+  location = "Ambernath",
+}: {
+  location?: string;
+}) {
   const reduced = useReducedMotion();
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-white">
@@ -121,8 +125,8 @@ export default function WhyChooseSmo() {
             Why choose S-Sense Media for SMO
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-            The best company in Ambernath for social media optimization — reach,
-            engagement and conversions tuned weekly.
+            The best company in {location} for social media optimization —
+            reach, engagement and conversions tuned weekly.
           </p>
         </ScrollStaggerItem>
 

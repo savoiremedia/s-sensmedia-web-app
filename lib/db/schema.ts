@@ -105,6 +105,65 @@ export const blogTags = pgTable(
   }),
 );
 
+/**
+ * A city/area the agency serves. Published per service through
+ * `locationServices`; each location×service pair gets its own SEO row in
+ * `locationSeo` so every location page can target its own keywords.
+ */
+export const locations = pgTable(
+  "locations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    name: text("name").notNull(),
+    slug: text("slug").notNull(),
+    createdAt,
+    updatedAt,
+  },
+  (t) => ({
+    slugIdx: uniqueIndex("locations_slug_uq").on(t.slug),
+  }),
+);
+
+/** Which of the 12 services a location is published for (many-to-many). */
+export const locationServices = pgTable(
+  "location_services",
+  {
+    locationId: uuid("location_id")
+      .notNull()
+      .references(() => locations.id, { onDelete: "cascade" }),
+    serviceSlug: text("service_slug").notNull(),
+  },
+  (t) => ({
+    pk: primaryKey({ columns: [t.locationId, t.serviceSlug] }),
+    serviceIdx: index("location_services_service_idx").on(t.serviceSlug),
+  }),
+);
+
+/** Per location×service SEO overrides — blank fields fall back to templates. */
+export const locationSeo = pgTable(
+  "location_seo",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    locationId: uuid("location_id")
+      .notNull()
+      .references(() => locations.id, { onDelete: "cascade" }),
+    serviceSlug: text("service_slug").notNull(),
+    metaTitle: text("meta_title"),
+    metaDescription: text("meta_description"),
+    keywords: text("keywords"),
+    /** Absolute or site-relative canonical override; empty = self-canonical. */
+    canonicalUrl: text("canonical_url"),
+    createdAt,
+    updatedAt,
+  },
+  (t) => ({
+    pairIdx: uniqueIndex("location_seo_pair_uq").on(
+      t.locationId,
+      t.serviceSlug,
+    ),
+  }),
+);
+
 export const redirects = pgTable(
   "redirects",
   {

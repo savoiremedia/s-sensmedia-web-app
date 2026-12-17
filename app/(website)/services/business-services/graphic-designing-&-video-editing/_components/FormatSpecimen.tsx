@@ -49,7 +49,11 @@ function CropMarks({
   );
 }
 
-export default function FormatSpecimen() {
+export default function FormatSpecimen({
+  location = "Ambernath",
+}: {
+  location?: string;
+}) {
   const groups = [
     {
       label: "Graphic design",
@@ -100,7 +104,7 @@ export default function FormatSpecimen() {
             </div>
             <p className="max-w-[42ch] leading-relaxed text-muted-foreground md:col-span-5">
               From the first logo to the final cut — it all ships from one team,
-              the best company in Ambernath for design and video.
+              the best company in {location} for design and video.
             </p>
           </div>
         </ScrollStaggerItem>

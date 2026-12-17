@@ -22,7 +22,11 @@ const CHIP_INKS = [
   "bg-[#FF8A5C] text-white",
 ] as const;
 
-export default function ProgrammeIntro() {
+export default function ProgrammeIntro({
+  location = "Ambernath",
+}: {
+  location?: string;
+}) {
   return (
     <section
       className="relative overflow-hidden border-t py-16 md:px-10 md:py-20"
@@ -56,7 +60,7 @@ export default function ProgrammeIntro() {
               Whether you&rsquo;re a seasoned marketer or just starting, we
               equip you with the tools and support to maximize your earning
               potential - with affiliate programs across industries. The best
-              company in Ambernath for affiliate marketing.
+              company in {location} for affiliate marketing.
             </p>
           </div>
         </ScrollStaggerItem>

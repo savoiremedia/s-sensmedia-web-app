@@ -130,7 +130,11 @@ function PhoneFeed() {
   );
 }
 
-export default function FeedList() {
+export default function FeedList({
+  location = "Ambernath",
+}: {
+  location?: string;
+}) {
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-white">
       <DoodleLayer>
@@ -155,7 +159,7 @@ export default function FeedList() {
             Four things a well-run presence does for your brand
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-            As the best company in Ambernath for social media marketing, we
+            As the best company in {location} for social media marketing, we
             build the daily rhythm that keeps brands visible.
           </p>
         </ScrollStaggerItem>

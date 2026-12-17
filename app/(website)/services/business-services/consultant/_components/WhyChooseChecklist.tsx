@@ -66,7 +66,11 @@ const RIBBON_WORDS = [
   "Creative that converts",
 ];
 
-export default function WhyChooseChecklist() {
+export default function WhyChooseChecklist({
+  location = "Ambernath",
+}: {
+  location?: string;
+}) {
   const frameRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -136,7 +140,7 @@ export default function WhyChooseChecklist() {
           <ScrollStaggerItem y={26}>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
               Most agencies hand you a 60-page PDF and disappear. We operate as
-              the best company in Ambernath for media strategy — an embedded
+              the best company in {location} for media strategy — an embedded
               growth engine combining deep media algorithm intel, thumb-stopping
               creative, and relentless execution from day one.
             </p>

@@ -10,7 +10,11 @@ import ParallaxImage from "@/components/ParallaxImage";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import { REVEAL_IMAGE } from "@/lib/constant/ecommerce-marketing";
 
-export default function IntroStatement() {
+export default function IntroStatement({
+  location = "Ambernath",
+}: {
+  location?: string;
+}) {
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-white">
       <DoodleLayer>
@@ -39,7 +43,7 @@ export default function IntroStatement() {
               <p className="leading-relaxed text-muted-foreground">
                 Campaigns, storytelling and conversion optimization — everything
                 that moves product, under one roof. For e-commerce brands, we
-                are the best company in Ambernath.
+                are the best company in {location}.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#132B3F] px-3 py-1.5 text-[0.65rem] font-extrabold tracking-[0.12em] text-[#FFF4DE] uppercase shadow-md rotate-[0.5deg]">

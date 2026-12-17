@@ -4,7 +4,11 @@ import { DoodleLayer, Heart, Star } from "@/app/(website)/_components/Doodles";
 import { ScrollStagger, ScrollStaggerItem } from "@/components/ScrollReveal";
 import { NETWORK_CATEGORIES } from "@/lib/constant/influencer-marketing";
 
-export default function TheNetwork() {
+export default function TheNetwork({
+  location = "Ambernath",
+}: {
+  location?: string;
+}) {
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-[#FFFDF8]">
       <DoodleLayer>
@@ -26,8 +30,8 @@ export default function TheNetwork() {
           <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted-foreground">
             We work with a diverse range of influencers — from micro-creators
             with loyal niche followings to established voices — so the right one
-            exists for your audience, whatever you sell. The best company in
-            Ambernath for influencer campaigns.
+            exists for your audience, whatever you sell. The best company in{" "}
+            {location} for influencer campaigns.
           </p>
         </ScrollStaggerItem>
 

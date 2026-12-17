@@ -10,7 +10,11 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const XS = RANK_CLIMB.map((_, i) => (i / (RANK_CLIMB.length - 1)) * 700);
 const YS = [447, 291, 156, 72] as const;
 
-export default function RankClimb() {
+export default function RankClimb({
+  location = "Ambernath",
+}: {
+  location?: string;
+}) {
   const reduced = useReducedMotion();
 
   // cubic curve through all four points
@@ -44,7 +48,7 @@ export default function RankClimb() {
           <p className="mt-5 max-w-[48ch] leading-relaxed text-[#F1F4E9]/70">
             SEO is a curve, not a switch. Nothing much happens in month one -
             then the work starts compounding, and it keeps going after you stop
-            paying anyone. The best company in Ambernath for SEO.
+            paying anyone. The best company in {location} for SEO.
           </p>
 
           <motion.div

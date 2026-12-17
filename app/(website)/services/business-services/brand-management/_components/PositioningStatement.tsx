@@ -19,7 +19,11 @@ import ScrollShape from "@/components/ScrollShape";
 import { IDENTITY_BAND, POSITIONING } from "@/lib/constant/brand-management";
 import PositioningRings from "./PositioningRings";
 
-export default function PositioningStatement() {
+export default function PositioningStatement({
+  location = "Ambernath",
+}: {
+  location?: string;
+}) {
   const frameRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -64,7 +68,7 @@ export default function PositioningStatement() {
             <Squiggle aria-hidden="true" className="mt-6 w-44 text-[#FF8A5C]" />
           </div>
           <p className="leading-relaxed text-muted-foreground lg:col-span-4 lg:pt-2">
-            {POSITIONING.support} As the best company in Ambernath for brand
+            {POSITIONING.support} As the best company in {location} for brand
             work, we keep that support honest, weekly and accountable.
           </p>
         </div>

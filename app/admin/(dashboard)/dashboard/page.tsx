@@ -1,10 +1,16 @@
 import { count, desc, eq, sql } from "drizzle-orm";
-import { FileText, PenLine } from "lucide-react";
+import { FileText, MapPin, PenLine } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { db } from "@/lib/db";
-import { blogs, categories } from "@/lib/db/schema";
+import {
+  blogs,
+  categories,
+  locationSeo,
+  locations,
+  locationServices,
+} from "@/lib/db/schema";
 import StatusBadge from "../../_components/StatusBadge";
 
 export const metadata: Metadata = {
@@ -76,6 +82,19 @@ export default async function DashboardPage() {
     .orderBy(desc(sql`coalesce(${blogs.publishedAt}, ${blogs.createdAt})`))
     .limit(5);
 
+  // Location pages status: how many locations publish, how many live
+  // location×service pages they produce, and how many have custom SEO.
+  const [locationRows, pairRows, seoRows] = await Promise.all([
+    db.select({ n: count() }).from(locations),
+    db.select({ n: count() }).from(locationServices),
+    db.select({ n: count() }).from(locationSeo),
+  ]);
+  const locationCount = locationRows[0]?.n ?? 0;
+  const pairCount = pairRows[0]?.n ?? 0;
+  const seoCount = seoRows[0]?.n ?? 0;
+  const seoCoverage =
+    pairCount > 0 ? Math.round((seoCount / pairCount) * 100) : 0;
+
   return (
     <div className="grid gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -117,6 +136,85 @@ export default async function DashboardPage() {
           </div>
         ))}
       </div>
+
+      <section className="rounded-3xl border border-[#132B3F]/8 bg-white p-5 sm:p-7">
+        <div className="flex items-center justify-between gap-4">
+          <h2 className="text-lg font-black tracking-tight text-[#132B3F]">
+            Location pages
+          </h2>
+          <Link
+            href="/admin/locations"
+            className="text-sm font-bold text-[#FF8A5C] underline-offset-4 hover:underline"
+          >
+            Manage locations
+          </Link>
+        </div>
+
+        {locationCount === 0 ? (
+          <div className="mt-6 grid justify-items-start gap-3 rounded-2xl border border-dashed border-[#132B3F]/20 bg-[#F7F4EC] p-6">
+            <MapPin
+              aria-hidden="true"
+              className="size-6 text-[#132B3F]/40"
+              strokeWidth={1.75}
+            />
+            <p className="font-bold text-[#132B3F]">No locations yet</p>
+            <p className="max-w-[46ch] text-sm leading-relaxed text-[#132B3F]/60">
+              Add a city or area to publish location-targeted service pages with
+              their own title, description and canonical settings.
+            </p>
+            <Link
+              href="/admin/locations/new"
+              className="mt-1 inline-flex h-10 items-center rounded-xl bg-[#132B3F] px-4 text-sm font-bold text-[#FFF4DE] transition-colors hover:bg-[#FF8A5C]"
+            >
+              Add your first location
+            </Link>
+          </div>
+        ) : (
+          <>
+            <div className="mt-5 grid grid-cols-3 gap-4">
+              {[
+                { label: "Locations", value: locationCount },
+                { label: "Pages live", value: pairCount },
+                { label: "Custom SEO", value: seoCount },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-2xl border border-[#132B3F]/8 bg-[#F7F4EC] p-4"
+                >
+                  <p className="text-[0.65rem] font-bold tracking-[0.16em] text-[#132B3F]/55 uppercase">
+                    {stat.label}
+                  </p>
+                  <p className="mt-2 text-3xl leading-none font-black tabular-nums text-[#132B3F]">
+                    {stat.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5">
+              <div className="flex items-center justify-between text-xs font-bold text-[#132B3F]">
+                <span>SEO coverage</span>
+                <span className="tabular-nums">{seoCoverage}%</span>
+              </div>
+              <div
+                aria-hidden="true"
+                className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#132B3F]/10"
+              >
+                <div
+                  className="h-full rounded-full bg-[#FF8A5C] transition-all"
+                  style={{ width: `${seoCoverage}%` }}
+                />
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-[#132B3F]/55">
+                {seoCount} of {pairCount} live{" "}
+                {pairCount === 1 ? "page has" : "pages have"} a custom SEO row —
+                the rest use the auto-generated template. Each location can
+                publish up to 12 service pages.
+              </p>
+            </div>
+          </>
+        )}
+      </section>
 
       <section className="rounded-3xl border border-[#132B3F]/8 bg-white p-5 sm:p-7">
         <div className="flex items-center justify-between gap-4">

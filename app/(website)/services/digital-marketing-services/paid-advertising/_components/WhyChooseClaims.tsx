@@ -33,7 +33,11 @@ const SPARKS = [
   "M0,30 L18,25 L36,26 L54,20 L72,14 L90,16 L90,16 L108,11 L126,6 L144,8 L162,2",
 ];
 
-export default function WhyChooseClaims() {
+export default function WhyChooseClaims({
+  location = "Ambernath",
+}: {
+  location?: string;
+}) {
   return (
     <section className="relative overflow-hidden border-t py-16 md:px-10 md:py-20 bg-white">
       <DoodleLayer>
@@ -60,7 +64,7 @@ export default function WhyChooseClaims() {
             Why choose S-Sense Media
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-            The best company in Ambernath for paid advertising — performance
+            The best company in {location} for paid advertising — performance
             snapshots, not promises.
           </p>
         </ScrollStaggerItem>
