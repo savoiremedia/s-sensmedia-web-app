@@ -94,6 +94,8 @@ export const NAVBAR_MENU: NavbarItem[] = [
   },
   { name: "Blogs", link: "/blogs" },
   { name: "Contact Us", link: "/contact-us" },
+  { name: "Privacy Policy", link: "/privacy-policy" },
+  { name: "Terms and Conditions", link: "/terms-and-conditions" }
 ];
 
 export const SOCIALS = [

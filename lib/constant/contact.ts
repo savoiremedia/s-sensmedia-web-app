@@ -1,5 +1,5 @@
 export const CONTACT_EMAIL = "info@s-sensemedia.com";
-export const CONTACT_PHONE = "+91 844666 1417";
+export const CONTACT_PHONE = "+91 84466 61417";
 export const CONTACT_TEL = "tel:+918446661417";
 export const RESPONSE_TIME = "within hours";
 export const OFFICE_HOURS = "Monday – Friday, 09:00 AM – 06:00 PM";

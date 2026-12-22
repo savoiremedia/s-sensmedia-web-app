@@ -54,7 +54,7 @@ export default function Navbar() {
             <nav aria-label="Main">
               <NavigationMenu>
                 <NavigationMenuList>
-                  {NAVBAR_MENU.map((item) =>
+                  {NAVBAR_MENU.slice(0, 6).map((item) =>
                     item.subMenu?.length ? (
                       <NavigationMenuItem key={item.name}>
                         <NavigationMenuTrigger>
@@ -139,7 +139,7 @@ export default function Navbar() {
                   aria-label="Mobile"
                   className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-4 "
                 >
-                  {NAVBAR_MENU.map((item) => (
+                  {NAVBAR_MENU.slice(0, 6).map((item) => (
                     <MobileMenuItem
                       key={item.name}
                       item={item}

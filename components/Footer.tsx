@@ -109,7 +109,10 @@ export default function Footer({ year }: { year: number }) {
             }}
             className="mt-8 flex w-full max-w-sm items-center gap-2 rounded-4xl border border-background/15 bg-background/5 p-1.5 pl-4 transition-colors focus-within:border-background/40"
           >
-            <FaPhoneAlt aria-hidden="true" className="size-4 text-background/50" />
+            <FaPhoneAlt
+              aria-hidden="true"
+              className="size-4 text-background/50"
+            />
             <label htmlFor="footer-phone" className="sr-only">
               Phone number
             </label>
@@ -175,6 +178,7 @@ export default function Footer({ year }: { year: number }) {
                   </Link>
                 </li>
               ))}
+              
             </ul>
           </nav>
         ))}
@@ -190,12 +194,13 @@ export default function Footer({ year }: { year: number }) {
       </div>
 
       <div className="flex flex-col items-center justify-between gap-4 border-t border-background/10 px-6 py-6 text-xs text-background/50 md:flex-row md:px-10">
-        <p>© {year} S-sensemedia. All rights reserved.</p>
+        <p>© {year} S-SENSEMEDIA. All rights reserved.</p>
         <div className="flex items-center gap-6">
           <span className="hidden items-center gap-1.5 sm:inline-flex">
             <MapPin aria-hidden="true" className="size-3.5" />
             Ambernath, Mumbai, India
           </span>
+        
           <Button
             type="button"
             onClick={scrollToTop}
